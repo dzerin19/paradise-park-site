@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Райська зима в Paradise Park — вогні, Миколай і тюбінг біля Ужгорода</title>
-<meta name="description" content="«Райська зима» в ландшафтному парку Paradise біля Тийглаша, 15 км від Ужгорода. З 11 грудня: тисячі вогнів, хатинка Миколая, тюбінгова гірка «Сніжка», ковзанка, снігопад-шоу щовечора у вихідні. Дорослий 300 грн, дитячий 200 грн, діти до 120 см безкоштовно.">
+<meta name="description" content="«Райська зима» в ландшафтному парку Paradise біля Тийглаша, 15 км від Ужгорода. З 11 грудня: тисячі вогнів, хатинка Миколая, тюбінгова гірка «Сніжка», ковзанка, снігопад-шоу щовечора у вихідні. Будні: дорослий 350 грн, дитячий 250 грн. Вихідні: 450 / 300 грн. Діти до 120 см безкоштовно.">
 <meta property="og:title" content="Райська зима в Paradise Park · з 11 грудня">
 <meta property="og:description" content="Зайчик парку Paradise запалює вогні, Миколай чекає в хатинці, діти катаються на «Сніжці». Щовихідних казка, ліхтарикова хода і снігопад-шоу. 15 км від Ужгорода.">
 <meta property="og:image" content="https://parkparadise.com.ua/photos/hero.jpg">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Marck+Script&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AmusementPark","name":"Ландшафтний парк «Paradise» — Райська зима","url":"https://parkparadise.com.ua","image":"https://parkparadise.com.ua/photos/hero.jpg","telephone":["+380668408135","+380506715853"],"email":"parkmyparadise@gmail.com","address":{"@type":"PostalAddress","streetAddress":"траса М06 Київ – Чоп","addressLocality":"Тийглаш","addressRegion":"Закарпатська область","postalCode":"89439","addressCountry":"UA"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"12:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"16:00","closes":"21:00"}],"priceRange":"0–300 грн","petsAllowed":true,"sameAs":["https://www.instagram.com/paradise.park.uzh","https://www.facebook.com/paradise.park.uzh"],"event":{"@type":"Event","name":"Райська зима: відкриття сезону","startDate":"2026-12-11T16:00+02:00","endDate":"2026-12-13T21:00+02:00","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Paradise Park","address":"траса М06, Тийглаш, Закарпатська область"}}}
+{"@context":"https://schema.org","@type":"AmusementPark","name":"Ландшафтний парк «Paradise» — Райська зима","url":"https://parkparadise.com.ua","image":"https://parkparadise.com.ua/photos/hero.jpg","telephone":["+380668408135","+380506715853"],"email":"parkmyparadise@gmail.com","address":{"@type":"PostalAddress","streetAddress":"траса М06 Київ – Чоп","addressLocality":"Тийглаш","addressRegion":"Закарпатська область","postalCode":"89439","addressCountry":"UA"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"12:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"16:00","closes":"21:00"}],"priceRange":"0–450 грн","petsAllowed":true,"sameAs":["https://www.instagram.com/paradise.park.uzh","https://www.facebook.com/paradise.park.uzh"],"event":{"@type":"Event","name":"Райська зима: відкриття сезону","startDate":"2026-12-11T16:00+02:00","endDate":"2026-12-13T21:00+02:00","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Paradise Park","address":"траса М06, Тийглаш, Закарпатська область"}}}
 </script>
 <style>
 :root{
@@ -160,6 +160,14 @@ section{padding:96px 0;scroll-margin-top:60px}
 .plist li b{white-space:nowrap}
 .plist small{display:block;color:var(--pine-soft);font-size:15px}
 
+.tariffs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.tf{border-radius:var(--r);padding:26px 26px 14px;background:var(--bg)}
+.tf.hl{background:#FBEBC0}
+.tf h3{font-size:22px}
+.tf .plist li{font-size:18px}
+.tf .plist li b{font:700 22px var(--serif)}
+.ubd{margin-top:16px;display:inline-block;background:var(--night2);color:#fff;border-radius:999px;padding:10px 22px;font-weight:700}
+@media (max-width:760px){.tariffs{grid-template-columns:1fr}.tf{padding:20px 18px 8px}}
 /* food */
 .food{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:40px}
 .house{background:var(--card);border-radius:var(--r);padding:22px 20px;border-top:6px solid var(--ember)}
@@ -324,7 +332,7 @@ fbq('init','1653307293033637');fbq('track','PageView');
       <a class="now" href="#vidkryttia"><i></i>11 грудня · відкриття сезону · 12–13 грудня перші вихідні</a>
       <h1>Райська <em>зима</em></h1>
       <p class="lead">Тисячі вогнів, хатинка Миколая, тюбінгова гірка «Сніжка» і снігопад-шоу щовечора у вихідні. 15 км від Ужгорода.</p>
-      <p class="hprice"><span><b>300</b>грн дорослий</span><span><b>250</b>грн дитячий</span><span>до 120 см — безкоштовно</span></p>
+      <p class="hprice"><span><b>350</b>грн дорослий у будні</span><span><b>450</b>грн у вихідні</span><span>до 120 см — безкоштовно</span></p>
       <div class="hero-actions">
         <a class="btn main" href="https://www.google.com/maps/search/?api=1&query=Paradise+Park+%D0%A2%D0%B8%D0%B9%D0%B3%D0%BB%D0%B0%D1%88" target="_blank" rel="noopener">Прокласти маршрут</a>
         <a class="btn ghost" href="#vykhidni">Програма вихідних</a>
@@ -428,20 +436,27 @@ fbq('init','1653307293033637');fbq('track','PageView');
     <div class="wrap">
       <p class="kicker">Ціни</p>
       <h2>Один квиток — <em>на весь вечір</em></h2>
-      <div class="price-cards">
-        <div class="pc hl"><b>300 <small>грн</small></b><span>Дорослий</span><em>від 12 років</em></div>
-        <div class="pc"><b>250 <small>грн</small></b><span>Дитячий</span><em>для дітей від 120 см</em></div>
-        <div class="pc"><b>0 <small>грн</small></b><span>Діти до 120 см</span><em>у супроводі батьків</em></div>
+      <div class="tariffs">
+        <div class="tf"><h3>Будні дні</h3><ul class="plist">
+          <li><span>Дорослий квиток<small>від 12 років</small></span><b>350 грн</b></li>
+          <li><span>Діти<small>до 120 см — безкоштовно, у супроводі батьків</small></span><b>250 грн</b></li>
+          <li><span>Пенсіонери</span><b>250 грн</b></li>
+          <li><span>Шкільні групи<small>за попереднім узгодженням</small></span><b>250 грн</b></li>
+        </ul></div>
+        <div class="tf hl"><h3>Вихідні та святкові дні</h3><ul class="plist">
+          <li><span>Дорослий квиток<small>від 12 років</small></span><b>450 грн</b></li>
+          <li><span>Діти<small>до 120 см — безкоштовно, у супроводі батьків</small></span><b>300 грн</b></li>
+          <li><span>Пенсіонери</span><b>300 грн</b></li>
+          <li><span>Шкільні групи<small>за попереднім узгодженням</small></span><b>250 грн</b></li>
+        </ul></div>
       </div>
+      <p class="ubd">Учасникам бойових дій — знижка 50% за посвідченням</p>
       <div class="price-more">
         <div>
-          <h3>Пільги та групи</h3>
+          <h3>Пільги та послуги</h3>
           <ul class="plist">
-            <li><span>Пенсіонери</span><b>250 грн</b></li>
-            <li><span>Учасники бойових дій<small>за посвідченням</small></span><b>−50%</b></li>
             <li><span>Особи з інвалідністю з дитинства<small>за посвідченням</small></span><b>безкоштовно</b></li>
             <li><span>Сім'ї загиблих воїнів<small>за посвідченням</small></span><b>безкоштовно</b></li>
-            <li><span>Шкільний клас<small>за дитину, у будні за записом</small></span><b>250 грн</b></li>
             <li><span>Фотозйомка з професійним обладнанням<small>до вартості входу</small></span><b>+500 грн</b></li>
           </ul>
           <p class="small">Оплата на касі біля входу — готівкою або за QR-кодом.</p>
