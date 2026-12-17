@@ -14,7 +14,7 @@ module.exports = async (req, res) => {
   }
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.status(200).send(`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>Записи до Миколая</title>
+  res.status(200).send(`<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>Квитки онлайн і Миколай</title>
 <style>body{font:16px/1.4 system-ui;margin:16px;color:#17301F}table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #ddd;padding:8px 6px;vertical-align:top}tr.h td{background:#0E1F16;color:#F6C945;font-weight:700}</style>
-<h2>Записи до Миколая — оплачено: ${list.length}</h2><p>Код у кінці рядка = код на екрані в гостя.</p><table>${rows || '<tr><td>Поки немає</td></tr>'}</table>`);
+<h2>Онлайн-квитки і запис до Миколая — оплачено: ${list.length}</h2><p>Код у кінці рядка = код на екрані в гостя.</p><table>${rows || '<tr><td>Поки немає</td></tr>'}</table>`);
 };

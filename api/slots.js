@@ -5,7 +5,7 @@ module.exports = async (req, res) => {
   catch (e) { online = false; }
   const now = Date.now();
   const days = L.DAYS.map(d => ({
-    date: d.date, label: d.label,
+    date: d.date, label: d.label, prices: L.pricesFor(d.date),
     slots: L.slotsOf(d).map(t => {
       const used = counts[L.key(d.date, t)] || 0;
       const past = L.slotStart(d.date, t) - now < 10 * 60 * 1000;
@@ -13,5 +13,5 @@ module.exports = async (req, res) => {
     }),
   }));
   res.setHeader('Cache-Control', 's-maxage=15, stale-while-revalidate=30');
-  res.status(200).json({ online, price: L.PRICE, cap: L.CAP, maxKids: L.MAX_KIDS, days });
+  res.status(200).json({ online, cap: L.CAP, max: L.MAX, days });
 };

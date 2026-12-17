@@ -6,8 +6,11 @@ const DAYS = [
 ];
 const STEP = 15;           // хвилин на слот
 const CAP = 5;             // родин на слот
-const PRICE = 250;         // грн за дитину (Миколай вручає ваш подарунок)
-const MAX_KIDS = 4;
+// Вхідні квитки (Миколай і вручення подарунка — у ціні квитка)
+const WEEKDAY = { adult: 350, child: 250 };
+const WEEKEND = { adult: 450, child: 300 };
+function pricesFor(date) { const d = new Date(date + 'T12:00:00+02:00').getUTCDay(); return (d === 0 || d === 6) ? WEEKEND : WEEKDAY; }
+const MAX = { adults: 8, kids: 6, small: 6 };
 const API = 'https://api.monobank.ua/api/merchant';
 const FROM_TS = Math.floor(Date.parse('2026-12-15T00:00:00+02:00') / 1000);
 
@@ -43,4 +46,4 @@ function countBySlot(list) {
   for (const x of list) { const k = String(x.reference).split('-').slice(1, 3).join('-'); c[k] = (c[k] || 0) + 1; }
   return c;
 }
-module.exports = { DAYS, STEP, CAP, PRICE, MAX_KIDS, slotsOf, slotStart, key, mono, paidBookings, countBySlot };
+module.exports = { DAYS, STEP, CAP, pricesFor, MAX, slotsOf, slotStart, key, mono, paidBookings, countBySlot };
