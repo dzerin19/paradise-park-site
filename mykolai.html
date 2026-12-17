@@ -12,9 +12,9 @@
 <link rel="canonical" href="https://parkparadise.com.ua/mykolai">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--night:#0E1F16;--night2:#17301F;--gold:#F6C945;--ember:#EF7F1A;--bg:#F4F2EC;--card:#fff;--ink:#14231A;--mute:#5C6B61;--line:rgba(20,35,26,.12);--sans:"Manrope",system-ui,sans-serif;--serif:"Playfair Display",Georgia,serif}
+:root{--night:#0E1F16;--night2:#17301F;--gold:#F6C945;--ember:#EF7F1A;--bg:#F4F2EC;--card:#fff;--ink:#14231A;--mute:#5C6B61;--line:rgba(20,35,26,.12);--sans:"Inter",system-ui,sans-serif;--serif:"Geologica",system-ui,sans-serif;--head:"Geologica",system-ui,sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:110px}
 a{color:inherit}button{font-family:inherit}
@@ -25,15 +25,15 @@ a{color:inherit}button{font-family:inherit}
 .top::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,16,10,.35),rgba(5,16,10,.92))}
 .top .in{position:relative;z-index:2;padding:18px 18px 30px}
 .nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:56px}
-.logo{font:800 19px var(--sans);text-decoration:none;letter-spacing:-.01em}.logo span{color:var(--gold)}
+.logo{font:700 19px var(--head);text-decoration:none;letter-spacing:-.01em}.logo span{color:var(--gold)}
 .nav a.b{font-size:14px;opacity:.8;text-decoration:none}
 .badge{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--night);font-weight:800;font-size:13px;letter-spacing:.02em;padding:7px 13px;border-radius:999px}
 .badge i{width:7px;height:7px;border-radius:50%;background:var(--ember);animation:p 1.6s infinite}@keyframes p{to{box-shadow:0 0 0 10px rgba(239,127,26,0)}}
-h1{font:900 clamp(40px,11vw,58px)/1 var(--serif);margin:16px 0 12px;letter-spacing:-.01em}
+h1{font:800 clamp(38px,10vw,54px)/1.02 var(--serif);letter-spacing:-.03em;margin:16px 0 12px;letter-spacing:-.01em}
 h1 em{font-style:italic;color:var(--gold)}
 .top p{margin:0;font-size:17px;opacity:.9;max-width:460px}
 .card{background:var(--card);border-radius:24px;padding:22px 18px;margin-top:14px;box-shadow:0 1px 0 var(--line),0 10px 30px -18px rgba(20,35,26,.25)}
-.card h2{font:800 19px/1.2 var(--sans);margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.card h2{font:700 19px/1.2 var(--head);margin:0 0 4px;display:flex;align-items:center;gap:10px}
 .card h2 b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--night);color:var(--gold);font-size:13px}
 .hint{color:var(--mute);font-size:14px;margin:0 0 14px}
 .days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -68,7 +68,7 @@ input:focus{border-color:var(--night);outline:none}
 .small{color:var(--mute);font-size:13px;margin-top:12px}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
 .bar .wrap{display:flex;align-items:center;gap:14px}
-.bar .sum{flex:1;min-width:0}.bar .sum b{display:block;font:800 24px/1 var(--sans)}.bar .sum small{color:var(--ember);font-weight:800;font-size:13px}
+.bar .sum{flex:1;min-width:0}.bar .sum b{display:block;font:700 24px/1 var(--head)}.bar .sum small{color:var(--ember);font-weight:800;font-size:13px}
 .pay{flex:none;border:0;border-radius:16px;background:var(--night);color:#fff;font:800 17px var(--sans);padding:16px 22px;cursor:pointer;display:flex;align-items:center;gap:8px}
 .pay:disabled{opacity:.5;cursor:wait}
 .pay span{color:var(--gold)}
@@ -78,7 +78,7 @@ input:focus{border-color:var(--night);outline:none}
 .ticket::before,.ticket::after{content:'';position:absolute;top:58%;width:26px;height:26px;border-radius:50%;background:var(--bg)}
 .ticket::before{left:-13px}.ticket::after{right:-13px}
 .ticket .k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:800}
-.ticket h3{font:900 28px/1.1 var(--serif);margin:8px 0 4px}
+.ticket h3{font:700 28px/1.1 var(--serif);margin:8px 0 4px}
 .ticket .qr{background:#fff;border-radius:18px;padding:14px;display:inline-block;margin:16px 0 8px}
 .ticket .code{font:800 30px var(--sans);letter-spacing:.2em;color:var(--gold)}
 .ticket .who{opacity:.85;font-size:15px;margin-top:6px}
