@@ -74,7 +74,7 @@ input:focus{border-color:var(--night);outline:none}
 .pay span{color:var(--gold)}
 .trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .trust span{font-size:12px;font-weight:700;background:#F1EFE8;border-radius:999px;padding:5px 10px;color:var(--mute)}
-.ticket{background:var(--night);color:#fff;border-radius:26px;padding:24px 20px;margin-top:18px;text-align:center;position:relative;overflow:hidden}
+.tscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px}.tscroll .ticket{flex:0 0 86%;scroll-snap-align:center}.tscroll .ticket:only-child{flex-basis:100%}.ticket{background:var(--night);color:#fff;border-radius:26px;padding:24px 20px;margin-top:18px;text-align:center;position:relative;overflow:hidden}
 .ticket::before,.ticket::after{content:'';position:absolute;top:58%;width:26px;height:26px;border-radius:50%;background:var(--bg)}
 .ticket::before{left:-13px}.ticket::after{right:-13px}
 .ticket .k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:800}
@@ -205,9 +205,11 @@ mixpanel.init("c41c1dcff5cba9cc97cb7d909ecb5eec",{api_host:"https://api-eu.mixpa
   });
   // ---- квиток ----
   function saved(){try{return JSON.parse(localStorage.getItem('pp_tickets')||'[]')}catch(e){return[]}}
-  function ticketHTML(t){var p=t.ref.split('-'),code=p[3].toUpperCase(),dd=p[1].slice(2)+'.'+p[1].slice(0,2),mk=p[0]==='MK';
-    var who=String(t.destination||'').split(' · ').filter(function(s){return /дор\.|Подарунок/.test(s)}).join(' · ');
-    return '<div class="ticket"><div class="k">Paradise Park · квиток</div><h3>'+(+p[1].slice(2))+' грудня'+(mk?' · Миколай о '+p[2].slice(0,2)+':'+p[2].slice(2):'')+'</h3><div class="who">'+who+'</div><div class="qr" data-qr="PP:'+t.ref+'"></div><div class="code">'+code+'</div><div class="dash"></div><p>Покажіть QR на касі — його відскануємо, і ви проходите. Один QR — один вхід для всієї вашої групи.'+(mk?' Свій подарунок з ім’ям дитини залиште на касі.':'')+'</p></div>'}
+  function guests(t){var d=String(t.destination||''),g=function(re){var m=d.match(re);return m?+m[1]:0},a=g(/(\d+) дор\./),k=g(/(\d+) діт\./),out=[];for(var i=1;i<=a+k;i++)out.push({i:i,n:a+k,type:i<=a?'Дорослий':'Дитина'});return {list:out,small:g(/(\d+) до 120/)};}
+  function ticketHTML(t){var p=t.ref.split('-'),code=p[3].toUpperCase(),mk=p[0]==='MK',G=guests(t);
+    var head=(+p[1].slice(2))+' грудня'+(mk?' · Миколай о '+p[2].slice(0,2)+':'+p[2].slice(2):'');
+    var cards=G.list.map(function(x){return '<div class="ticket"><div class="k">Квиток '+x.i+' / '+x.n+'</div><h3>'+head+'</h3><div class="who">'+x.type+'</div><div class="qr" data-qr="PP:'+t.ref+'/'+x.i+'"></div><div class="code">'+code+'-'+x.i+'</div><div class="dash"></div><p>Один QR — одна людина. Можна переслати кожному його квиток.'+(mk&&x.i===1?' Свій подарунок з ім’ям дитини залиште на касі.':'')+'</p></div>'}).join('');
+    return '<div class="tset"><p class="hint" style="margin:14px 0 0">'+head+' · '+G.list.length+' QR'+(G.small?' · малюки до 120 см проходять без квитка':'')+(G.list.length>1?' · гортайте →':'')+'</p><div class="tscroll">'+cards+'</div></div>'}
   function drawQR(root){root.querySelectorAll('[data-qr]').forEach(function(el){if(el.firstChild)return;try{var q=qrcode(0,'M');q.addData(el.dataset.qr);q.make();el.innerHTML=q.createSvgTag({cellSize:5,margin:0,scalable:true});var sv=el.querySelector('svg');sv.setAttribute('width','180');sv.setAttribute('height','180');}catch(e){el.textContent=el.dataset.qr}})}
   function showMine(){var t=saved();if(!t.length)return;$('mine').innerHTML='<div class="card"><h2>Ваші квитки</h2><p class="hint">Збережені на цьому телефоні.</p>'+t.map(ticketHTML).join('')+'</div>';drawQR($('mine'));}
   function checkReturn(){var q=new URLSearchParams(location.search);if(!q.get('ref'))return false;

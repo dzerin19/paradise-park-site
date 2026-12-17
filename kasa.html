@@ -19,7 +19,7 @@ a{color:#F6C945}
 <h1>Сканер квитків · Paradise Park</h1>
 <div id="reader"></div>
 <div id="res" class="wait"><p>Наведіть камеру на QR-код гостя</p></div>
-<div class="man"><input id="code" maxlength="6" placeholder="КОД"><button class="sec" id="chk">Перевірити</button></div>
+<div class="man"><input id="code" maxlength="9" placeholder="A3F9C2-1"><button class="sec" id="chk">Перевірити</button></div>
 <div class="log" id="log"></div>
 <p class="log"><a id="list" href="#">Список усіх оплачених →</a></p>
 </div>
@@ -29,20 +29,22 @@ var KEY=new URLSearchParams(location.search).get('key')||'';document.getElementB
 var res=document.getElementById('res'),busy=false,lastRef='',lastAt=0;
 function used(){try{return JSON.parse(localStorage.getItem('pp_used')||'{}')}catch(e){return{}}}
 function setUsed(ref){var u=used();u[ref]=new Date().toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});localStorage.setItem('pp_used',JSON.stringify(u));renderLog();}
-function renderLog(){var u=used(),k=Object.keys(u);document.getElementById('log').innerHTML=k.length?('Пройшли сьогодні: '+k.length+'<br>'+k.slice(-8).reverse().map(function(r){return r.split('-').pop().toUpperCase()+' — '+u[r]}).join('<br>')):'';}
+function renderLog(){var u=used(),k=Object.keys(u);document.getElementById('log').innerHTML=k.length?('Пройшли сьогодні: '+k.length+'<br>'+k.slice(-8).reverse().map(function(r){return r.split('-').pop().replace('/','-').toUpperCase()+' — '+u[r]}).join('<br>')):'';}
 function show(cls,html){res.className=cls;res.innerHTML=html;}
 function check(ref){if(busy)return;var now=Date.now();if(ref===lastRef&&now-lastAt<4000)return;lastRef=ref;lastAt=now;busy=true;
   show('wait','<p>Перевіряю…</p>');
   fetch('/api/verify?key='+encodeURIComponent(KEY)+'&ref='+encodeURIComponent(ref)).then(function(r){return r.json()}).then(function(j){
     if(j.error==='key'){show('bad','<h2>Немає доступу</h2><p>Відкрийте сторінку з правильним ключем</p>');return;}
     if(!j.ok){show('bad','<h2>✗ НЕ ПУСКАТИ</h2><p>'+(j.reason||'Квиток не знайдено')+'</p>');if(navigator.vibrate)navigator.vibrate([200,100,200]);return;}
-    var u=used();var det=String(j.destination||'').split(' · ');
-    var info='<p><b>'+det.slice(0,3).join(' · ')+'</b></p><p>'+det.slice(3).join(' · ')+'</p><p>Код '+j.ref.split('-').pop().toUpperCase()+' · '+j.amount+' грн</p>';
-    if(u[j.ref]){show('used','<h2>⚠ ВЖЕ ПРОЙШЛИ</h2><p>о '+u[j.ref]+' — це повторний скан або скріншот</p>'+info);if(navigator.vibrate)navigator.vibrate([300,100,300]);return;}
+    var u=used();var det=String(j.destination||'').split(' · ');var key=j.i?j.ref+'/'+j.i:j.ref;
+    var passed=Object.keys(u).filter(function(x){return x.indexOf(j.ref)===0}).length;
+    var who=j.i?'<p style="font-size:22px"><b>'+j.type+' · квиток '+j.i+' з '+j.n+'</b></p>':'<p style="font-size:20px"><b>Старий квиток на всю групу</b></p>';
+    var info=who+'<p>'+det.slice(0,3).join(' · ')+'</p><p>'+det.slice(3).join(' · ')+'</p><p>Код '+j.ref.split('-').pop().toUpperCase()+(j.i?'-'+j.i:'')+' · з цього замовлення вже пройшли: '+passed+(j.small?' · малюків до 120 см: '+j.small+' (без QR)':'')+'</p>';
+    if(u[key]){show('used','<h2>⚠ ВЖЕ ПРОЙШОВ</h2><p>о '+u[key]+' — цей QR уже сканували</p>'+info);if(navigator.vibrate)navigator.vibrate([300,100,300]);return;}
     var today=new Date();var dd=('0'+today.getDate()).slice(-2)+'.'+('0'+(today.getMonth()+1)).slice(-2);
     var warn=j.day!==dd?'<p style="background:#0006;border-radius:10px;padding:6px">Увага: квиток на '+j.day+', сьогодні '+dd+'</p>':'';
-    show('ok','<h2>✓ ОПЛАЧЕНО</h2>'+warn+info+'<button class="go" id="pass">Пропустити групу</button>');
-    document.getElementById('pass').onclick=function(){setUsed(j.ref);show('wait','<p>Пройшли ✓ Наступний гість</p>');};
+    show('ok','<h2>✓ ОПЛАЧЕНО</h2>'+warn+info+'<button class="go" id="pass">Пропустити</button>');
+    document.getElementById('pass').onclick=function(){setUsed(key);show('wait','<p>Пройшов ✓ Наступний</p>');};
   }).catch(function(){show('bad','<h2>Немає зв’язку</h2><p>Перевірте інтернет і скануйте ще раз</p>')}).then(function(){busy=false});}
 document.getElementById('chk').onclick=function(){var c=document.getElementById('code').value.trim().toLowerCase();if(c)check(c);};
 renderLog();

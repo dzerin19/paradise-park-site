@@ -108,7 +108,7 @@ section{padding:96px 0;scroll-margin-top:60px}
 .opening .lead{color:rgba(255,255,255,.82);margin-top:18px}
 .tl{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.22)}
 .tl li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.22)}
-.tl time{font:700 26px/1.1 var(--head);color:var(--gold)}
+.tl time{font:700 26px/1.1 var(--head);color:var(--gold);color:var(--gold)}
 .tl strong{font-size:20px;line-height:1.3;display:block}
 .tl p{margin:4px 0 0;color:rgba(255,255,255,.8);font-size:17px}
 @media (max-width:560px){.tl li{grid-template-columns:72px 1fr;gap:12px}.tl time{font-size:21px}}
@@ -346,7 +346,7 @@ fbq('init','1653307293033637');fbq('track','PageView');
     <a class="logo" href="#">Paradise<span>.</span>Park</a>
     <nav aria-label="Розділи">
       <a href="#zyma">Що тут є</a>
-      <a href="#vykhidni">Програма</a>
+      <a href="#zyma">Що є</a>
       <a href="/mykolai">Миколай</a>
       <a href="#tsiny">Ціни</a>
       <a href="#doroha">Як доїхати</a>
@@ -363,7 +363,7 @@ fbq('init','1653307293033637');fbq('track','PageView');
         <a class="logo" href="#">Paradise<span>.</span>Park</a>
         <nav aria-label="Розділи">
           <a href="#zyma">Що тут є</a>
-          <a href="#vykhidni">Програма</a>
+          <a href="#zyma">Що є</a>
           <a href="/mykolai">Миколай</a>
           <a href="#tsiny">Ціни</a>
           <a href="#doroha">Як доїхати</a>
@@ -405,20 +405,19 @@ fbq('init','1653307293033637');fbq('track','PageView');
 <section id="vidkryttia" class="opening">
     <div class="wrap op-grid">
       <div>
-        <p class="kicker">Як проходить вечір</p>
-        <h2>Відчиняємось о 16:00 — <em>і запалюємо вогні</em></h2>
-        <p class="lead">Приїжджайте до сутінків: о пів на п'яту парк спалахує, і далі можна гуляти, кататися й грітися до 21:00. Один квиток — на весь вечір.</p>
+        <p class="kicker">Щодня 16:00–21:00</p>
+        <h2>Вогні горять увесь вечір — <em>ось що на вас чекає</em></h2>
+        <p class="lead">Один квиток — на весь вечір. Гуляйте скільки хочете, грійтеся біля вогню і фотографуйте все підряд.</p>
         <div class="hero-actions">
           <a class="btn main" href="/mykolai">Купити квитки −10%</a>
           <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Paradise+Park+%D0%A2%D0%B8%D0%B9%D0%B3%D0%BB%D0%B0%D1%88" target="_blank" rel="noopener">Прокласти маршрут</a>
         </div>
       </div>
       <ul class="tl">
-        <li><time>16:00</time><div><strong>Відчиняємось</strong><p>Каса, мангал і гарячі будиночки вже працюють. Ще видно — встигнете зробити денні фото.</p></div></li>
-        <li><time>≈16:30</time><div><strong>Спалахують вогні</strong><p>Сяюча лаванда, жирафи, олені з санями, верби, золотий місяць — весь парк світиться.</p></div></li>
-        <li><time>16:00–20:00</time><div><strong>Миколай у хатинці</strong><p>10 хвилин лише для вашої родини — за записом онлайн. Можна принести свій подарунок або дитина обере з мішка Миколая.</p></div></li>
-        <li><time>Весь вечір</time><div><strong>Сніжка, гойдалки й мангал</strong><p>Спуск на тюбі, гойдалки в лаванді, глінтвейн і какао біля вогню, бограч і шашлик з мангалу.</p></div></li>
-        <li><time>21:00</time><div><strong>Закриваємось</strong><p>Останній вхід — до 20:00.</p></div></li>
+        <li><time>✦</time><div><strong>Світлові фігури</strong><p>Поле сяючої лаванди, жирафи, олені з санями, паровозик, ведмідь у подарунковій коробці, золотий місяць, білі дерева й верби, що міняють колір.</p></div></li>
+        <li><time>✦</time><div><strong>Фотозони</strong><p>Гойдалки посеред лаванди, будиночок з вогнів, у який можна зайти, теплиця з Сантою, що грає на саксофоні.</p></div></li>
+        <li><time>✦</time><div><strong>Миколай</strong><p>Хатинка Миколая: 10 хвилин лише для вашої родини за записом онлайн. Свій подарунок або подарунок з мішка.</p></div></li>
+        <li><time>✦</time><div><strong>Тепло і смачно</strong><p>Живий вогонь, глінтвейн і какао в будиночках, бограч і шашлик з мангалу, екокафе в теплі.</p></div></li>
       </ul>
     </div>
   </section>
@@ -434,24 +433,6 @@ fbq('init','1653307293033637');fbq('track','PageView');
       </div>
       <div class="tiles"><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_lavanda.jpg" data-src="/video/z3/t_lavanda.mp4"></video><div class="cap"><h3>Сяюча лаванда</h3><p>Поле вогнів аж до горизонту</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_hoidalky.jpg" data-src="/video/z3/t_hoidalky.mp4"></video><div class="cap"><h3>Гойдалки в лаванді</h3><p>Найкраще місце для фото</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_zhyrafy.jpg" data-src="/video/z3/t_zhyrafy.mp4"></video><div class="cap"><h3>Жирафи з вогнів</h3><p>Діти біжать до них першими</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_verby.jpg" data-src="/video/z3/t_verby.mp4"></video><div class="cap"><h3>Верби, що міняють колір</h3><p>Фіолетові, зелені, бірюзові</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_budynochok.jpg" data-src="/video/z3/t_budynochok.mp4"></video><div class="cap"><h3>Будиночок з вогнів</h3><p>Можна зайти всередину</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_vedmid.jpg" data-src="/video/z3/t_vedmid.mp4"></video><div class="cap"><h3>Ведмідь у подарунку</h3><p>Фото просто в коробці</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_potiah.jpg" data-src="/video/z3/t_potiah.mp4"></video><div class="cap"><h3>Паровозик</h3><p>Червоно-зелений, у вогнях</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_oleni.jpg" data-src="/video/z3/t_oleni.mp4"></video><div class="cap"><h3>Олені й сани</h3><p>Світна стежка між ними</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_misiats.jpg" data-src="/video/z3/t_misiats.mp4"></video><div class="cap"><h3>Золотий місяць</h3><p>У теплій теплиці</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_santa.jpg" data-src="/video/z3/t_santa.mp4"></video><div class="cap"><h3>Санта з саксофоном</h3><p>Теплиця, повна подарунків</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_vohon.jpg" data-src="/video/z3/t_vohon.mp4"></video><div class="cap"><h3>Живий вогонь</h3><p>Погріти руки з глінтвейном</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_derevo.jpg" data-src="/video/z3/t_derevo.mp4"></video><div class="cap"><h3>Білі дерева</h3><p>Світяться, як іній</p></div></article></div>
       <div class="also"><span><b>Сніжка</b> · тюбінг 50 грн</span><span><b>Мангал</b> · бограч, шашлик</span><span><b>5 будиночків</b> · глінтвейн, какао, кюртошкалач</span><span><b>Екокафе</b> в теплі</span><span><b>Хатинка Миколая</b></span></div>
-    </div>
-  </section>
-
-  <section id="vykhidni" class="prices">
-    <div class="wrap">
-      <p class="kicker">Програма</p>
-      <h2>Щовихідних — <em>своя казка</em></h2>
-      <p class="lead" style="margin-top:18px">Парк працює щодня з 16:00 до 21:00. А в кожних вихідних — своя тема.</p>
-      <ul class="cal">
-        <li><time datetime="2026-12-19">19–20 грудня</time><div><h3>«Миколай у Раю»</h3><p>Миколай у хатинці за записом онлайн: 10 хвилин лише для вашої родини. Квитки на сайті на 10% дешевше.</p></div></li>
-        <li><time datetime="2026-12-24">24 грудня – 11 січня</time><div><h3>«Різдвяні вогні Раю»</h3><p>Колядники й вертеп, ватра і вогні щодня на канікулах.</p></div></li>
-        <li><time datetime="2027-01-16">16–17 січня</time><div><h3>«Щедрий Василь»</h3><p>Щедрівки й посівальники.</p></div></li>
-        <li><time datetime="2027-01-23">23–24 та 30–31 січня</time><div><h3>«Снігові вихідні на Сніжці»</h3><p>Тюбінг-змагання для дітей і конкурс сніговиків. Якщо снігу не буде — снігопад-шоу.</p></div></li>
-        <li><time datetime="2027-02-06">6–7 лютого</time><div><h3>«Фаршанг у Раю»</h3><p>Маски, костюми й танці.</p></div></li>
-        <li><time datetime="2027-02-13">13–14 лютого</time><div><h3>«Сад закоханих»</h3><p>Вечір для пар і фотозона-серце.</p></div></li>
-        <li><time datetime="2027-02-27">27–28 лютого</time><div><h3>Закриття зими</h3><p>Проводи зими, спалювання опудала й перші новини про тюльпанову весну.</p></div></li>
-      </ul>
-      <p class="small">Програма може змінюватися через погоду. Анонс вихідних — щочетверга в <a href="https://www.instagram.com/paradise.park.uzh" target="_blank" rel="noopener">Instagram</a>.</p>
     </div>
   </section>
 
@@ -545,7 +526,7 @@ fbq('init','1653307293033637');fbq('track','PageView');
       <p class="kicker">Коли приїжджати</p>
       <h2>Найкраще — <em>коли темніє</em></h2>
       <div class="hours">
-        <div class="hr"><b>16:00–21:00</b><span>Щодня</span><p>Вогні запалюються з сутінками, близько 16:30. Останній вхід о 20:00. У вихідні — Миколай за записом, Сніжка й мангал.</p></div>
+        <div class="hr"><b>16:00–21:00</b><span>Щодня</span><p>Вогні горять увесь вечір. Останній вхід о 20:00. У вихідні — Миколай за записом, Сніжка й мангал.</p></div>
                 <div class="hr alt"><b>10:00–15:00</b><span>Будні вдень</span><p>Шкільні групи за записом: «В гості до Миколая».</p></div>
       </div>
     </div>
@@ -603,7 +584,7 @@ fbq('init','1653307293033637');fbq('track','PageView');
       <p class="kicker">Питання</p>
       <h2 style="margin-bottom:24px">Перед поїздкою</h2>
       <div class="faq">
-        <details><summary>Коли краще приїхати?</summary><p>До 16:30 — щоб побачити, як спалахують вогні. Парк працює до 21:00, останній вхід о 20:00.</p></details>
+        <details><summary>Коли краще приїхати?</summary><p>Будь-коли з 16:00 до 20:00 — вогні горять увесь вечір. Найменше людей у будні та в п'ятницю до 18:00. Парк працює до 21:00.</p></details>
         <details><summary>А якщо немає снігу?</summary><p>Вогні, Миколай, гарячі будиночки й мангал працюють за будь-якої погоди. Про роботу Сніжки в день приїзду можна дізнатися за телефоном 066 840 81 35.</p></details>
         <details><summary>Що вдягнути?</summary><p>Теплий одяг і взуття, яке не промокає, рукавички для дітей. Погрітися можна біля вогняних чаш, у теплиці з Миколаєм та в екокафе.</p></details>
         <details><summary>Як записатися на подарунок від Миколая?</summary><p>Онлайн на сторінці <a href="/mykolai">квитків</a>: оберіть день, час у Миколая і за бажанням «Подарунок з мішка» (500 грн, дитина обирає сама). Свій подарунок з ім'ям дитини можна залишити на касі — Миколай вручить його в ціні квитка.</p></details>
