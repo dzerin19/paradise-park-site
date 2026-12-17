@@ -7,7 +7,7 @@
 <meta name="description" content="«Райська зима» в ландшафтному парку Paradise біля Тийглаша, 15 км від Ужгорода. З 11 грудня: тисячі вогнів, хатинка Миколая, тюбінгова гірка «Сніжка», ковзанка, снігопад-шоу щовечора у вихідні. Будні: дорослий 350 грн, дитячий 250 грн. Вихідні: 450 / 300 грн. Діти до 120 см безкоштовно.">
 <meta property="og:title" content="Райська зима в Paradise Park · з 11 грудня">
 <meta property="og:description" content="Зайчик парку Paradise запалює вогні, Миколай чекає в хатинці, діти катаються на «Сніжці». Щовихідних казка, ліхтарикова хода і снігопад-шоу. 15 км від Ужгорода.">
-<meta property="og:image" content="https://parkparadise.com.ua/photos/hero.jpg">
+<meta property="og:image" content="https://parkparadise.com.ua/video/z/hero_h.jpg">
 <meta property="og:url" content="https://parkparadise.com.ua/">
 <link rel="canonical" href="https://parkparadise.com.ua/">
 <meta property="og:locale" content="uk_UA">
@@ -270,6 +270,67 @@ footer b{color:var(--pine);font:700 22px var(--serif)}
  .map{height:260px}
  .cta{padding:32px 24px}
 }
+
+/* ===== Відео-hero під скрол (шаблон курсу, адаптовано) ===== */
+.bar{position:fixed;left:0;right:0;transform:translateY(-100%);transition:transform .35s ease}
+.bar.on{transform:none}
+#scroll-container{position:relative;height:calc(var(--vh,100vh)*3);background:#000}
+#vhero{position:sticky;top:0;height:var(--vh,100vh);overflow:hidden;background:#05100a;z-index:1}
+#bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#vhero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.05) 26%,rgba(0,0,0,.15) 50%,rgba(5,16,10,.92) 100%),radial-gradient(70% 60% at 0% 100%,rgba(5,16,10,.75),rgba(5,16,10,0) 70%);pointer-events:none;z-index:1}
+#hnav{position:absolute;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;gap:28px;padding:22px 40px;color:#fff}
+#hnav .logo{color:#fff}
+#hnav nav{display:flex;gap:24px;margin-left:auto}
+#hnav nav a{color:rgba(255,255,255,.8);text-decoration:none;font-size:16px;position:relative}
+#hnav nav a::after{content:'';position:absolute;left:0;bottom:-4px;height:1.5px;width:0;background:var(--gold);transition:width .3s}
+#hnav nav a:hover::after{width:100%}
+.glass{color:#fff;text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 20px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
+#hero-content{position:absolute;left:40px;right:40px;bottom:64px;z-index:5;color:#fff;will-change:transform,opacity}
+.pill{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--night);text-decoration:none;border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;margin-bottom:22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 0 rgba(239,127,26,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{to{box-shadow:0 0 0 12px rgba(239,127,26,0)}}
+#hero-content h1{font-size:clamp(58px,10vw,138px);line-height:.92;letter-spacing:-.02em;color:#fff}
+#hero-content h1 em{color:var(--gold)}
+#hero-content .sub{font-size:clamp(18px,1.6vw,22px);max-width:560px;margin:20px 0 26px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+#hero-content h1{text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.hint{position:absolute;right:40px;bottom:64px;z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;opacity:.6;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.hint span{writing-mode:vertical-rl}
+.hint b{display:block;width:1px;height:48px;background:linear-gradient(#fff,transparent);animation:sl 1.8s ease-in-out infinite}
+@keyframes sl{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#hero-overlay{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;opacity:0;pointer-events:none;padding:0 24px}
+#hero-overlay small{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+#hero-overlay p{font:900 clamp(40px,6.5vw,92px)/1 var(--serif);margin:0;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+#hero-overlay p em{font-family:var(--script);font-weight:400;color:var(--gold);font-style:normal}
+#section-2{position:sticky;top:0;height:var(--vh,100vh);z-index:20;will-change:transform;transform:translateY(var(--vh,100vh));border-radius:44px 44px 0 0;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#1F4A3A 0%,var(--night) 70%);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 -30px 80px rgba(0,0,0,.4)}
+.s2in{max-width:880px;padding:40px 24px;text-align:center}
+.s2in .tag{display:inline-block;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:700}
+.s2in h2{font-size:clamp(34px,5vw,64px);color:#fff}
+.s2in h2 em{color:var(--gold)}
+.tix{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:32px 0}
+.tix div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px 12px}
+.tix b{display:block;font:900 30px/1 var(--serif);color:var(--gold)}
+.tix s{opacity:.5;font-size:15px}
+.tix small{display:block;margin-top:6px;opacity:.8;font-size:14px}
+.s2in .hero-actions{justify-content:center}
+.marq{overflow:hidden;background:var(--gold);color:var(--night);padding:14px 0;white-space:nowrap}
+.marq div{display:inline-block;animation:mq 28s linear infinite;font:700 20px var(--serif)}
+.marq span{margin:0 22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.tile{position:relative;aspect-ratio:9/14;border-radius:22px;overflow:hidden;background:#0E1F16;transform:translateY(24px);opacity:0;transition:opacity .7s ease,transform .7s ease}
+.tile.in{transform:none;opacity:1}
+.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.tile:hover video{transform:scale(1.06)}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.78) 100%)}
+.tile .cap{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;color:#fff}
+.tile .cap h3{font-size:21px;line-height:1.1;color:#fff}
+.tile .cap p{margin:4px 0 0;font-size:14px;opacity:.85;line-height:1.3}
+.also{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.also span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:16px}
+.also b{color:var(--ember)}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr);gap:10px}.tile .cap h3{font-size:18px}.tile .cap p{font-size:13px}}
+@media (max-width:760px){#hnav{padding:16px 18px}#hnav nav{display:none}#hnav .glass{margin-left:auto;padding:8px 14px;font-size:14px}#hero-content{left:18px;right:18px;bottom:96px}.hint{display:none}.tix{grid-template-columns:1fr;gap:8px;margin:22px 0}.tix div{display:flex;align-items:baseline;justify-content:space-between;text-align:left;padding:12px 16px}.tix small{margin:0}#section-2{border-radius:28px 28px 0 0}}
+@media (prefers-reduced-motion:reduce){.marq div{animation:none}}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -280,75 +341,66 @@ fbq('init','1653307293033637');fbq('track','PageView');
 </head>
 <body>
 
-<header class="bar">
+<header class="bar" id="topbar">
   <div class="wrap">
     <a class="logo" href="#">Paradise<span>.</span>Park</a>
     <nav aria-label="Розділи">
+      <a href="#zyma">Що тут є</a>
       <a href="#vykhidni">Програма</a>
-      <a href="#mykolai">Миколай</a>
+      <a href="/mykolai">Миколай</a>
       <a href="#tsiny">Ціни</a>
-      <a href="#hodyny">Години</a>
-      <a href="#shkoly">Школам</a>
       <a href="#doroha">Як доїхати</a>
     </nav>
-    <a class="tel" href="tel:+380668408135">066 840 81 35</a>
+    <a class="tel" href="/mykolai">Квитки −10%</a>
   </div>
 </header>
 
 <main>
-  <section id="hero" class="hero">
-    <svg class="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs>
-        <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F6C945" stop-opacity=".55"/><stop offset="1" stop-color="#F6C945" stop-opacity="0"/></radialGradient>
-        <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCE9EF"/><stop offset="1" stop-color="#F3F6F4"/></linearGradient>
-      </defs>
-      <circle cx="1220" cy="140" r="46" fill="#F7F3DF" opacity=".9"/>
-      <g fill="#fff" opacity=".7"><circle cx="160" cy="90" r="1.6"/><circle cx="420" cy="60" r="1.2"/><circle cx="690" cy="120" r="1.8"/><circle cx="980" cy="70" r="1.3"/><circle cx="1360" cy="260" r="1.4"/><circle cx="560" cy="210" r="1.1"/><circle cx="1080" cy="230" r="1.5"/><circle cx="260" cy="250" r="1.2"/></g>
-      <g fill="#0A1810">
-        <path d="M0 760 L60 560 L120 760Z"/><path d="M70 770 L150 500 L230 770Z"/><path d="M200 770 L260 600 L320 770Z"/>
-        <path d="M1150 770 L1220 540 L1290 770Z"/><path d="M1260 770 L1340 480 L1420 770Z"/><path d="M1380 770 L1440 580 L1500 770Z"/>
-      </g>
-      <ellipse cx="1010" cy="560" rx="260" ry="260" fill="url(#glow)"/>
-      <g fill="#1B4530">
-        <path d="M1010 250 L1100 420 L1060 420 L1150 560 L1100 560 L1200 720 L820 720 L920 560 L870 560 L960 420 L920 420Z"/>
-      </g>
-      <g fill="none" stroke="#F6C945" stroke-width="2" opacity=".55">
-        <path d="M955 410 Q1010 440 1065 405"/><path d="M915 545 Q1010 590 1105 540"/><path d="M860 700 Q1010 760 1160 700"/>
-      </g>
-      <g>
-        <circle class="twinkle" cx="975" cy="420" r="6" fill="#F6C945"/><circle class="twinkle" cx="1010" cy="428" r="6" fill="#EF7F1A"/><circle class="twinkle" cx="1045" cy="418" r="6" fill="#C4DCE8"/>
-        <circle class="twinkle" cx="940" cy="560" r="7" fill="#EF7F1A"/><circle class="twinkle" cx="985" cy="574" r="7" fill="#F6C945"/><circle class="twinkle" cx="1035" cy="574" r="7" fill="#C4DCE8"/><circle class="twinkle" cx="1080" cy="560" r="7" fill="#F6C945"/>
-        <circle class="twinkle" cx="890" cy="716" r="8" fill="#C4DCE8"/><circle class="twinkle" cx="950" cy="734" r="8" fill="#F6C945"/><circle class="twinkle" cx="1010" cy="740" r="8" fill="#EF7F1A"/><circle class="twinkle" cx="1070" cy="734" r="8" fill="#F6C945"/><circle class="twinkle" cx="1130" cy="716" r="8" fill="#C4DCE8"/>
-        <path d="M1010 222 l9 20 22 2 -17 14 6 21 -20 -12 -20 12 6 -21 -17 -14 22 -2Z" fill="#F6C945"/>
-      </g>
-      <g fill="#0A1810">
-        <path d="M560 780 L620 610 L680 780Z"/><path d="M640 780 L710 560 L780 780Z"/>
-      </g>
-      <g fill="#F6C945" opacity=".9"><circle class="twinkle" cx="620" cy="690" r="3.5"/><circle class="twinkle" cx="700" cy="650" r="3.5"/><circle class="twinkle" cx="730" cy="720" r="3.5"/><circle class="twinkle" cx="140" cy="640" r="3.5"/><circle class="twinkle" cx="1340" cy="600" r="3.5"/><circle class="twinkle" cx="1220" cy="680" r="3.5"/></g>
-      <path d="M0 760 Q360 700 720 750 T1440 740 L1440 900 L0 900Z" fill="url(#ground)"/>
-    </svg>
-    <div class="snow"></div><div class="snow far"></div>
-    <div class="wrap hero-in">
-      <a class="now" href="#vidkryttia"><i></i>11 грудня · відкриття сезону · 12–13 грудня перші вихідні</a>
-      <h1>Райська <em>зима</em></h1>
-      <p class="lead">Тисячі вогнів, хатинка Миколая, тюбінгова гірка «Сніжка» і снігопад-шоу щовечора у вихідні. 15 км від Ужгорода.</p>
-      <p class="hprice"><span><b>350</b>грн дорослий у будні</span><span><b>450</b>грн у вихідні</span><span>до 120 см — безкоштовно</span></p>
-      <div class="hero-actions">
-        <a class="btn main" href="https://www.google.com/maps/search/?api=1&query=Paradise+Park+%D0%A2%D0%B8%D0%B9%D0%B3%D0%BB%D0%B0%D1%88" target="_blank" rel="noopener">Прокласти маршрут</a>
-        <a class="btn ghost" href="#vykhidni">Програма вихідних</a>
+  <div id="scroll-container">
+    <section id="vhero" aria-label="Райська зима">
+      <video id="bg-video" muted playsinline preload="auto" poster="/video/z/hero_h.jpg"></video>
+      <div id="hnav">
+        <a class="logo" href="#">Paradise<span>.</span>Park</a>
+        <nav aria-label="Розділи">
+          <a href="#zyma">Що тут є</a>
+          <a href="#vykhidni">Програма</a>
+          <a href="/mykolai">Миколай</a>
+          <a href="#tsiny">Ціни</a>
+          <a href="#doroha">Як доїхати</a>
+        </nav>
+        <a class="glass" href="/mykolai">Квитки −10%</a>
       </div>
-    </div>
-  </section>
-  <div class="wrap hero-wrap-facts">
-    <div class="facts">
-      <div><b>з 11.12</b><small>до 28 лютого, щодня</small></div>
-      <div><b>16:30</b><small>у вихідні Зайчик запалює вогні</small></div>
-      <div><b>17 · 18 · 19</b><small>снігопад-шоу біля великої ялинки</small></div>
-      <div><b>15 км</b><small>від Ужгорода, траса М06</small></div>
-    </div>
+      <div id="hero-content">
+        <a class="pill" href="/mykolai"><i></i>18–20 грудня · Миколай за записом</a>
+        <h1>Райська <em>зима</em></h1>
+        <p class="sub">Сяюча лаванда, жирафи з вогнів, Миколай у хатинці й глінтвейн біля вогню. За 15 хвилин від Ужгорода.</p>
+        <div class="hero-actions">
+          <a class="btn main" href="/mykolai">Квитки онлайн −10%</a>
+          <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Paradise+Park+%D0%A2%D0%B8%D0%B9%D0%B3%D0%BB%D0%B0%D1%88" target="_blank" rel="noopener">Маршрут</a>
+        </div>
+      </div>
+      <div class="hint"><span>гортайте</span><b></b></div>
+      <div id="hero-overlay"><small>Paradise Park · Тийглаш</small><p>Сідайте в сани —<br><em>їдемо в Рай</em></p></div>
+    </section>
+    <section id="section-2" aria-label="Квитки онлайн">
+      <div class="s2in">
+        <span class="tag">Квитки онлайн</span>
+        <h2>На 10% дешевше, ніж на касі — <em>і Миколай у ціні</em></h2>
+        <div class="tix">
+          <div><b>315 <s>350</s></b><small>дорослий у будні</small></div>
+          <div><b>405 <s>450</s></b><small>дорослий у вихідні</small></div>
+          <div><b>0 грн</b><small>діти до 120 см</small></div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn main" href="/mykolai">Купити квитки</a>
+          <a class="btn ghost" href="#tsiny">Усі ціни</a>
+        </div>
+      </div>
+    </section>
   </div>
+  <div class="marq" aria-hidden="true"><div><span>Сяюча лаванда</span><span>✦</span><span>Жирафи з вогнів</span><span>✦</span><span>Миколай за записом</span><span>✦</span><span>Глінтвейн біля вогню</span><span>✦</span><span>Верби, що міняють колір</span><span>✦</span><span>Будиночок з вогнів</span><span>✦</span><span>15 хв від Ужгорода</span><span>✦</span><span>Сяюча лаванда</span><span>✦</span><span>Жирафи з вогнів</span><span>✦</span><span>Миколай за записом</span><span>✦</span><span>Глінтвейн біля вогню</span><span>✦</span><span>Верби, що міняють колір</span><span>✦</span><span>Будиночок з вогнів</span><span>✦</span><span>15 хв від Ужгорода</span><span>✦</span></div></div>
 
-  <section id="vidkryttia" class="opening" style="margin-top:72px">
+<section id="vidkryttia" class="opening">
     <div class="wrap op-grid">
       <div>
         <p class="kicker">Відкриття 11 грудня · перші вихідні 12–13 грудня</p>
@@ -374,21 +426,12 @@ fbq('init','1653307293033637');fbq('track','PageView');
       <div class="head-row">
         <div>
           <p class="kicker">Що в парку взимку</p>
-          <h2>Сад, у якому <em>горять вогні</em></h2>
+          <h2>Ось що <em>на вас чекає</em></h2>
         </div>
-        <p class="lead">Територія велика: діти катаються й бігають, дорослі гріються біля вогню з чашкою чогось гарячого.</p>
+        <p class="lead">Справжні кадри з парку — без фільтрів і графіки. Територія велика: діти бігають від жирафів до оленів, дорослі гріються біля вогню.</p>
       </div>
-      <span class="swipe">Гортайте →</span>
-      <div class="spots">
-        <article class="spot"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="170" fill="#0E1F16"/><path d="M150 20 L200 150 L100 150Z" fill="#123222"/><g fill="#F6C945"><circle class="twinkle" cx="135" cy="80" r="4"/><circle class="twinkle" cx="160" cy="95" r="4"/><circle class="twinkle" cx="125" cy="120" r="4"/><circle class="twinkle" cx="175" cy="125" r="4"/><circle class="twinkle" cx="150" cy="60" r="4"/></g><g fill="#C4DCE8"><circle class="twinkle" cx="60" cy="110" r="3"/><circle class="twinkle" cx="240" cy="100" r="3"/><circle class="twinkle" cx="255" cy="130" r="3"/><circle class="twinkle" cx="45" cy="140" r="3"/></g><rect y="150" width="300" height="20" fill="#DCE9EF"/></svg></div><div class="t"><h3>Світлові фігури й велика ялинка</h3><p>Олені, гігантські іграшки й тисячі вогнів по всьому парку. Найгарніше після 16:30.</p></div></article>
-        <article class="spot"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="170" fill="#C4DCE8"/><path d="M90 150 V85 L150 40 L210 85 V150Z" fill="#8B5A3C"/><path d="M78 92 L150 32 L222 92" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><rect x="132" y="105" width="36" height="45" rx="4" fill="#F6C945"/><rect x="100" y="98" width="22" height="22" fill="#F6C945"/><rect x="178" y="98" width="22" height="22" fill="#F6C945"/><rect y="150" width="300" height="20" fill="#fff"/></svg></div><div class="t"><h3>Хатинка Миколая</h3><p>У теплиці, де тепло. Зустріч і фото на свій телефон — у вартості квитка.</p><span class="tag">у квитку</span></div></article>
-        <article class="spot"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="170" fill="#E6F0F5"/><path d="M0 60 Q120 70 300 160 L0 170Z" fill="#fff"/><path d="M0 60 Q120 70 300 160" fill="none" stroke="#C4DCE8" stroke-width="4"/><ellipse cx="170" cy="100" rx="26" ry="12" fill="#EF7F1A" transform="rotate(24 170 100)"/><circle cx="170" cy="88" r="9" fill="#17301F"/><ellipse cx="90" cy="70" rx="20" ry="9" fill="#3E5A47" transform="rotate(10 90 70)"/></svg></div><div class="t"><h3>Сніжка — тюбінгова гірка</h3><p>Сідаєш на тюб — і вниз. Платите за спуск прямо на старті.</p><span class="tag">50 грн за спуск</span></div></article>
-        <article class="spot"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="170" fill="#17301F"/><ellipse cx="150" cy="125" rx="140" ry="36" fill="#C4DCE8"/><ellipse cx="150" cy="125" rx="110" ry="24" fill="#E6F0F5"/><path d="M110 120 q20 -10 40 0" stroke="#3E5A47" stroke-width="3" fill="none"/><g fill="#F6C945"><circle class="twinkle" cx="20" cy="40" r="3"/><circle class="twinkle" cx="70" cy="30" r="3"/><circle class="twinkle" cx="120" cy="38" r="3"/><circle class="twinkle" cx="170" cy="30" r="3"/><circle class="twinkle" cx="220" cy="38" r="3"/><circle class="twinkle" cx="270" cy="30" r="3"/></g><path d="M0 34 Q35 50 70 30 T140 36 T210 30 T300 34" stroke="#F6C945" stroke-width="1" fill="none" opacity=".5"/></svg></div><div class="t"><h3>Ковзанка</h3><p>Синтетичний лід, працює за будь-якої погоди. Ковзани видаємо на місці.</p><span class="tag">у вихідні · 100 грн / 30 хв</span></div></article>
-        <article class="spot"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="170" fill="#0E1F16"/><g fill="#123222"><path d="M20 160 L50 50 L80 160Z"/><path d="M70 160 L105 30 L140 160Z"/><path d="M160 160 L195 30 L230 160Z"/><path d="M220 160 L250 50 L280 160Z"/></g><path d="M100 170 Q150 120 150 100 Q150 120 200 170Z" fill="#DCE9EF" opacity=".5"/><g fill="#F6C945"><circle class="twinkle" cx="120" cy="140" r="3"/><circle class="twinkle" cx="135" cy="125" r="3"/><circle class="twinkle" cx="165" cy="125" r="3"/><circle class="twinkle" cx="180" cy="140" r="3"/><circle class="twinkle" cx="150" cy="110" r="3"/></g></svg></div><div class="t"><h3>Ялинковий ліс</h3><p>Ялинки, яким понад 13 років, і стежка з ліхтариками. Тут казка Зайчиків і ліхтарикова хода.</p></div></article>
-        <article class="spot"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="170" fill="#17301F"/><path d="M110 150 q40 -110 40 -80 q0 -40 40 80Z" fill="#EF7F1A"/><path d="M130 150 q20 -70 20 -40 q10 -20 20 40Z" fill="#F6C945"/><path d="M90 150 h120 l-20 18 h-80Z" fill="#3a3a3a"/></svg></div><div class="t"><h3>Вогняні чаші</h3><p>Біля будиночків, на Сніжці і в лісі. Можна погрітися й підсмажити зефір.</p></div></article>
-        <article class="spot"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="170" fill="#E6F0F5"/><path d="M110 70 h80 l-10 80 h-60Z" fill="#fff" stroke="#8B5A3C" stroke-width="4"/><path d="M190 90 q30 0 26 25 q-4 18 -30 14" fill="none" stroke="#8B5A3C" stroke-width="6"/><rect x="112" y="72" width="76" height="14" fill="#8B5A3C"/><path d="M135 55 q-8 -14 0 -26 M155 55 q-8 -14 0 -26 M175 55 q-8 -14 0 -26" stroke="#C4DCE8" stroke-width="4" fill="none" stroke-linecap="round"/></svg></div><div class="t"><h3>П'ять гарячих будиночків</h3><p>Глінтвейн, какао, кюртошкалач, ковбаски на грилі, горіхи в цукрі з корицею.</p></div></article>
-        <article class="spot"><div class="art"><svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="170" fill="#C4DCE8"/><path d="M40 160 V70 Q150 0 260 70 V160Z" fill="#fff" opacity=".7" stroke="#3E5A47" stroke-width="3"/><path d="M150 25 V160 M95 45 V160 M205 45 V160" stroke="#3E5A47" stroke-width="2"/><rect x="80" y="120" width="40" height="30" fill="#8B5A3C"/><rect x="180" y="120" width="40" height="30" fill="#8B5A3C"/><g fill="#F6C945"><circle cx="100" cy="112" r="5"/><circle cx="200" cy="112" r="5"/></g></svg></div><div class="t"><h3>Екокафе в теплі</h3><p>Сісти й зігрітися. У вихідні бограч, шашлик і печена картопля.</p></div></article>
-      </div>
+      <div class="tiles"><article class="tile"><video muted loop playsinline preload="none" poster="/video/z/t_lavanda.jpg" data-src="/video/z/t_lavanda.mp4"></video><div class="cap"><h3>Сяюча лаванда</h3><p>Поле вогнів аж до горизонту</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z/t_hoidalky.jpg" data-src="/video/z/t_hoidalky.mp4"></video><div class="cap"><h3>Гойдалки в лаванді</h3><p>Найкраще місце для фото</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z/t_zhyrafy.jpg" data-src="/video/z/t_zhyrafy.mp4"></video><div class="cap"><h3>Жирафи з вогнів</h3><p>Діти біжать до них першими</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z/t_verby.jpg" data-src="/video/z/t_verby.mp4"></video><div class="cap"><h3>Верби, що міняють колір</h3><p>Фіолетові, зелені, бірюзові</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z/t_budynochok.jpg" data-src="/video/z/t_budynochok.mp4"></video><div class="cap"><h3>Будиночок з вогнів</h3><p>Можна зайти всередину</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z/t_vedmid.jpg" data-src="/video/z/t_vedmid.mp4"></video><div class="cap"><h3>Ведмідь у подарунку</h3><p>Фото просто в коробці</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z/t_potiah.jpg" data-src="/video/z/t_potiah.mp4"></video><div class="cap"><h3>Паровозик</h3><p>Червоно-зелений, у вогнях</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z/t_oleni.jpg" data-src="/video/z/t_oleni.mp4"></video><div class="cap"><h3>Олені й сани</h3><p>Світна стежка між ними</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z/t_misiats.jpg" data-src="/video/z/t_misiats.mp4"></video><div class="cap"><h3>Золотий місяць</h3><p>У теплій теплиці</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z/t_santa.jpg" data-src="/video/z/t_santa.mp4"></video><div class="cap"><h3>Санта з саксофоном</h3><p>Теплиця, повна подарунків</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z/t_vohon.jpg" data-src="/video/z/t_vohon.mp4"></video><div class="cap"><h3>Живий вогонь</h3><p>Погріти руки з глінтвейном</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z/t_derevo.jpg" data-src="/video/z/t_derevo.mp4"></video><div class="cap"><h3>Білі дерева</h3><p>Світяться, як іній</p></div></article></div>
+      <div class="also"><span><b>Сніжка</b> · тюбінг 50 грн</span><span><b>Ковзанка</b> у вихідні</span><span><b>5 будиночків</b> · глінтвейн, какао, кюртошкалач</span><span><b>Екокафе</b> в теплі</span><span><b>Хатинка Миколая</b></span></div>
     </div>
   </section>
 
@@ -608,6 +651,51 @@ fbq('init','1653307293033637');fbq('track','PageView');
   <a class="btn dark" href="tel:+380668408135">Подзвонити</a>
   <a class="btn price" href="#tsiny">Ціни</a>
 </div>
+
+<script>
+(function(){
+  function setVh(){var h=window.visualViewport?window.visualViewport.height:window.innerHeight;document.documentElement.style.setProperty('--vh',h+'px');}
+  setVh();var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(setVh,150)});
+  var v=document.getElementById('bg-video'),hc=document.getElementById('hero-content'),ov=document.getElementById('hero-overlay'),s2=document.getElementById('section-2'),sc=document.getElementById('scroll-container'),bar=document.getElementById('topbar');
+  var portrait=window.matchMedia('(max-aspect-ratio: 1/1)').matches;
+  v.poster=portrait?'/video/z/hero_v.jpg':'/video/z/hero_h.jpg';
+  v.src=portrait?'/video/z/hero_v.mp4':'/video/z/hero_h.mp4';
+  var ready=false,target=0,cur=0,lock=false;
+  v.addEventListener('loadedmetadata',function(){ready=true;tick();});
+  v.load();
+  var p0=v.play&&v.play();if(p0&&p0.then)p0.then(function(){v.pause()}).catch(function(){});
+  function seek(){if(!ready||!v.duration)return;if(Math.abs(target-cur)<0.04){lock=false;return;}lock=true;cur=target;
+    if('requestVideoFrameCallback' in v){v.requestVideoFrameCallback(function(){lock=false;seek();});}else{v.addEventListener('seeked',function(){lock=false;seek();},{once:true});}
+    v.currentTime=cur;}
+  var e=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
+  var smooth=0,last=-1;
+  function tick(){
+    var track=sc.offsetHeight-window.innerHeight;if(track<=0)return;
+    var goal=Math.max(0,Math.min(1,window.scrollY/track));
+    smooth+= (goal-smooth)*0.18; if(Math.abs(goal-smooth)<0.0005)smooth=goal;
+    var p=smooth;
+    if(Math.abs(p-last)>0.0002){last=p;
+      if(ready&&v.duration){target=Math.min(1,p/0.62)*(v.duration-0.05);if(!lock)seek();}
+      var t=e(Math.min(1,p/0.28));hc.style.transform='translateY('+(-90*t)+'px)';hc.style.opacity=(1-t).toFixed(3);
+      var i=e(Math.max(0,Math.min(1,(p-.30)/.14))),o=e(Math.max(0,Math.min(1,(p-.50)/.12)));
+      ov.style.opacity=(i*(1-o)).toFixed(3);ov.style.transform='translateY('+((1-i)*30-o*30)+'px)';
+      var s=e(Math.max(0,Math.min(1,(p-.56)/.44)));var vh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vh'))||window.innerHeight;
+      s2.style.transform='translateY('+((1-s)*vh)+'px)';
+    }
+    if(goal!==smooth)requestAnimationFrame(tick);
+  }
+  window.addEventListener('scroll',function(){requestAnimationFrame(tick);bar.classList.toggle('on',window.scrollY>sc.offsetHeight-80);},{passive:true});
+  tick();
+  // відео-плитки: вантажимо й граємо лише видимі
+  var tiles=document.querySelectorAll('.tile');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(x){var tv=x.target.querySelector('video');
+      if(x.isIntersecting){x.target.classList.add('in');if(!tv.src){tv.src=tv.dataset.src;}var pp=tv.play();if(pp&&pp.catch)pp.catch(function(){});}
+      else{tv.pause();}});},{threshold:.25,rootMargin:'100px 0px'});
+    tiles.forEach(function(t,k){t.style.transitionDelay=(k%4)*0.08+'s';io.observe(t);});
+  } else tiles.forEach(function(t){t.classList.add('in')});
+})();
+</script>
 <!-- Mixpanel (EU) -->
 <script type="text/javascript">
 (function(f,b){if(!b.__SV){var e,g,i,h;window.mixpanel=b;b._i=[];b.init=function(e,f,c){function g(a,d){var b=d.split(".");2==b.length&&(a=a[b[0]],d=b[1]);a[d]=function(){a.push([d].concat(Array.prototype.slice.call(arguments,0)))}}var a=b;"undefined"!==typeof c?a=b[c]=[]:c="mixpanel";a.people=a.people||[];a.toString=function(a){var d="mixpanel";"mixpanel"!==c&&(d+="."+c);a||(d+=" (stub)");return d};a.people.toString=function(){return a.toString(1)+".people (stub)"};i="disable time_event track track_pageview track_links track_forms track_with_groups add_group set_group remove_group register register_once alias unregister identify name_tag set_config reset opt_in_tracking opt_out_tracking has_opted_in_tracking has_opted_out_tracking clear_opt_in_out_tracking start_batch_senders start_session_recording stop_session_recording people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user people.remove".split(" ");for(h=0;h<i.length;h++)g(a,i[h]);var j="set set_once union unset remove delete".split(" ");a.get_group=function(){function b(c){d[c]=function(){call2_args=arguments;call2=[c].concat(Array.prototype.slice.call(call2_args,0));a.push([e,call2])}}for(var d={},e=["get_group"].concat(Array.prototype.slice.call(arguments,0)),c=0;c<j.length;c++)b(j[c]);return d};b._i.push([e,f,c])};b.__SV=1.2;e=f.createElement("script");e.type="text/javascript";e.async=!0;e.src="https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js";g=f.getElementsByTagName("script")[0];g.parentNode.insertBefore(e,g)}})(document,window.mixpanel||[]);
