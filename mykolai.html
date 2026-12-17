@@ -218,7 +218,11 @@ mixpanel.init("c41c1dcff5cba9cc97cb7d909ecb5eec",{api_host:"https://api-eu.mixpa
     if(!inv){dn.innerHTML='<div class="card"><h2>Дякуємо!</h2><p>Якщо оплата пройшла, покажіть на касі код <b>'+q.get('ref').split('-').pop().toUpperCase()+'</b> і назвіть телефон.</p></div>';return true;}
     dn.innerHTML='<div class="card"><h2>Перевіряємо оплату…</h2></div>';var tries=0;
     (function poll(){fetch('/api/status?id='+encodeURIComponent(inv)).then(function(r){return r.json()}).then(function(s){
-      if(s.status==='success'){var t={ref:s.reference,destination:s.destination};var all=saved().filter(function(x){return x.ref!==t.ref});all.unshift(t);try{localStorage.setItem('pp_tickets',JSON.stringify(all.slice(0,5)))}catch(e){}
+      if(s.status==='success'&&s.mail){
+        dn.innerHTML='<div class="card" style="text-align:center"><h2 style="justify-content:center">Оплачено ✓</h2><p style="font-size:18px;margin:10px 0">Квитки з QR-кодами надіслали на <b>'+(s.email||'вашу пошту')+'</b></p><p class="hint">Кожна людина — свій QR. Лист прийде за хвилину; якщо немає — перевірте «Спам» або подзвоніть 066 840 81 35.</p></div><p style="text-align:center;margin-top:18px"><a href="/">← на сайт парку</a></p>';
+        try{localStorage.removeItem('pp_tickets')}catch(e){}
+        track('Квитки: оплачено',{amount:s.amount/100});fb('track','Purchase',{value:s.amount/100,currency:'UAH'});
+      }else if(s.status==='success'){var t={ref:s.reference,destination:s.destination};var all=saved().filter(function(x){return x.ref!==t.ref});all.unshift(t);try{localStorage.setItem('pp_tickets',JSON.stringify(all.slice(0,5)))}catch(e){}
         dn.innerHTML='<div class="card" style="text-align:center"><h2 style="justify-content:center">Оплачено ✓</h2><p class="hint">Квиток надіслали на вашу пошту і зберегли на цьому телефоні. Перевірте «Спам», якщо листа немає.</p></div>'+ticketHTML(t)+'<p style="text-align:center;margin-top:18px"><a href="/">← на сайт парку</a></p>';drawQR(dn);
         track('Квитки: оплачено',{amount:s.amount/100});fb('track','Purchase',{value:s.amount/100,currency:'UAH'});
       }else if(['processing','created','hold'].indexOf(s.status)>=0&&tries++<12){setTimeout(poll,2500);}
