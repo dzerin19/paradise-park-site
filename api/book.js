@@ -10,10 +10,15 @@ module.exports = async (req, res) => {
   const n = (v, mx) => Math.max(0, Math.min(mx, parseInt(v, 10) || 0));
   const adults = n(b.adults, L.MAX.adults), kids = n(b.kids, L.MAX.kids), small = n(b.small, L.MAX.small);
   const name = clean(b.name, 40), child = clean(b.child, 60);
+  const email = String(b.email || '').trim().toLowerCase().slice(0, 80);
+  const gifts = n(b.gifts, 6);
   const phone = String(b.phone || '').replace(/[^\d+]/g, '').slice(0, 15);
   if (!day) return res.status(400).json({ error: 'Оберіть день' });
   if (adults < 1) return res.status(400).json({ error: 'Потрібен щонайменше один дорослий квиток' });
   if (name.length < 2 || phone.replace(/\D/g, '').length < 9) return res.status(400).json({ error: 'Вкажіть ім’я і телефон' });
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(email)) return res.status(400).json({ error: 'Вкажіть пошту — надішлемо туди квиток' });
+  if (gifts && !time) return res.status(400).json({ error: 'Подарунок з мішка — під час зустрічі з Миколаєм: оберіть час' });
+  if (gifts > kids + small) return res.status(400).json({ error: 'Подарунків не може бути більше, ніж дітей' });
   if (Date.parse(`${day.date}T21:00:00+02:00`) < Date.now()) return res.status(400).json({ error: 'Цей день уже минув' });
   if (time) {
     if (!L.slotsOf(day).includes(time)) return res.status(400).json({ error: 'Оберіть час у Миколая' });
@@ -28,11 +33,12 @@ module.exports = async (req, res) => {
     const ref = (time ? 'MK-' : 'TK-') + L.key(day.date, time) + '-' + crypto.randomBytes(3).toString('hex');
     const dd = day.date.slice(8) + '.' + day.date.slice(5, 7);
     const P = L.pricesFor(day.date);
-    const total = adults * P.adult + kids * P.child;
-    const who = `${adults} дор.` + (kids ? ` + ${kids} діт.` : '') + (small ? ` + ${small} до 120 см` : '');
-    const dest = clean(`Квитки ${dd}${time ? ' · Миколай о ' + time : ''} · ${who} · ${name} ${phone}${child ? ' · ' + child : ''}`, 250);
+    const total = adults * P.adult + kids * P.child + gifts * L.GIFT;
+    const who = `${adults} дор.` + (kids ? ` + ${kids} діт.` : '') + (small ? ` + ${small} до 120 см` : '') + (gifts ? ` · Подарунок з мішка ×${gifts}` : '');
+    const dest = clean(`Квитки ${dd}${time ? ' · Миколай о ' + time : ''} · ${who} · ${name} ${phone} ${email}${child ? ' · ' + child : ''}`, 250);
     const basket = [{ name: `Вхід дорослий ${dd} (−10% онлайн)`, qty: adults, sum: P.adult * 100, total: adults * P.adult * 100, code: 'ADULT', unit: 'шт.' }];
     if (kids) basket.push({ name: `Вхід дитячий ${dd} (−10% онлайн)`, qty: kids, sum: P.child * 100, total: kids * P.child * 100, code: 'CHILD', unit: 'шт.' });
+    if (gifts) basket.push({ name: 'Подарунок з мішка Миколая', qty: gifts, sum: L.GIFT * 100, total: gifts * L.GIFT * 100, code: 'GIFT', unit: 'шт.' });
     const host = req.headers['x-forwarded-host'] || req.headers.host || 'parkparadise.com.ua';
     const inv = await L.mono('/invoice/create', {
       method: 'POST',
@@ -40,6 +46,7 @@ module.exports = async (req, res) => {
         amount: total * 100, ccy: 980, validity: 900,
         merchantPaymInfo: { reference: ref, destination: dest, basketOrder: basket },
         redirectUrl: `https://${host}/mykolai?ref=${ref}`,
+        webHookUrl: `https://${host}/api/hook`,
       }),
     });
     res.status(200).json({ pageUrl: inv.pageUrl, invoiceId: inv.invoiceId, ref });

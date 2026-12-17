@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AmusementPark","name":"Ландшафтний парк «Paradise» — Райська зима","url":"https://parkparadise.com.ua","image":"https://parkparadise.com.ua/photos/hero.jpg","telephone":["+380668408135","+380506715853"],"email":"parkmyparadise@gmail.com","address":{"@type":"PostalAddress","streetAddress":"траса М06 Київ – Чоп","addressLocality":"Тийглаш","addressRegion":"Закарпатська область","postalCode":"89439","addressCountry":"UA"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"12:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"16:00","closes":"21:00"}],"priceRange":"0–450 грн","petsAllowed":true,"sameAs":["https://www.instagram.com/paradise.park.uzh","https://www.facebook.com/paradise.park.uzh"],"event":{"@type":"Event","name":"Райська зима: відкриття сезону","startDate":"2026-12-11T16:00+02:00","endDate":"2026-12-13T21:00+02:00","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Paradise Park","address":"траса М06, Тийглаш, Закарпатська область"}}}
+{"@context":"https://schema.org","@type":"AmusementPark","name":"Ландшафтний парк «Paradise» — Райська зима","url":"https://parkparadise.com.ua","image":"https://parkparadise.com.ua/photos/hero.jpg","telephone":["+380668408135","+380506715853"],"email":"parkmyparadise@gmail.com","address":{"@type":"PostalAddress","streetAddress":"траса М06 Київ – Чоп","addressLocality":"Тийглаш","addressRegion":"Закарпатська область","postalCode":"89439","addressCountry":"UA"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"16:00","closes":"21:00"}],"priceRange":"0–450 грн","petsAllowed":true,"sameAs":["https://www.instagram.com/paradise.park.uzh","https://www.facebook.com/paradise.park.uzh"],"event":{"@type":"Event","name":"Райська зима: відкриття сезону","startDate":"2026-12-11T16:00+02:00","endDate":"2026-12-13T21:00+02:00","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"Paradise Park","address":"траса М06, Тийглаш, Закарпатська область"}}}
 </script>
 <style>
 :root{
@@ -70,7 +70,7 @@ section{padding:96px 0;scroll-margin-top:60px}
 .bar nav{display:flex;gap:22px;margin-left:auto}
 .bar nav a{text-decoration:none;font-weight:500;font-size:17px;opacity:.9}
 .bar nav a:hover{color:var(--gold);opacity:1}
-.bar .tel{font-weight:700;text-decoration:none}
+.bar .tel{font-weight:700;text-decoration:none}.bar .cart{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;flex:none;background:var(--gold);color:var(--pine);border-radius:999px;padding:9px 16px;font:700 15px var(--head)}
 @media (max-width:980px){.bar nav{display:none}.bar .tel{margin-left:auto}}
 
 /* hero */
@@ -169,11 +169,11 @@ section{padding:96px 0;scroll-margin-top:60px}
 .ubd{margin-top:16px;display:inline-block;background:var(--night2);color:#fff;border-radius:999px;padding:10px 22px;font-weight:700}
 @media (max-width:760px){.tariffs{grid-template-columns:1fr}.tf{padding:20px 18px 8px}}
 /* food */
-.food{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:40px}
+.food{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:40px}
 .house{background:var(--card);border-radius:var(--r);padding:22px 20px;border-top:6px solid var(--ember)}
 .house:nth-child(2){border-color:#8B5A3C}.house:nth-child(3){border-color:var(--gold)}.house:nth-child(4){border-color:var(--green)}.house:nth-child(5){border-color:var(--frost)}
 .house h3{font-size:20px}
-.house p{color:var(--pine-soft);font-size:16px;margin-top:8px}
+.house p{color:var(--pine-soft);font-size:16px;margin-top:8px}.house.menu ul{list-style:none;margin:10px 0 0;padding:0}.house.menu li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid rgba(0,0,0,.07);font-size:15px}.house.menu li b{white-space:nowrap;font:700 14px var(--head)}.house.menu{grid-column:span 2}
 .house b{display:block;margin-top:12px;font-size:17px}
 @media (max-width:1000px){.food{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -307,10 +307,10 @@ footer b{color:var(--pine);font:700 22px var(--serif)}
 .s2in h2{font-size:clamp(34px,5vw,64px);color:#fff}
 .s2in h2 em{color:var(--gold)}
 .tix{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:32px 0}
-.tix div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px 12px}
+.tix a{display:block;color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1.5px solid rgba(246,201,69,.45);border-radius:20px;padding:16px 14px;transition:transform .15s,background .15s}.tix a:hover,.tix a:active{background:rgba(246,201,69,.16);transform:translateY(-2px)}.tix a span{display:inline-block;margin-top:10px;font:700 14px var(--head);background:var(--gold);color:var(--pine);border-radius:999px;padding:6px 12px}
 .tix b{display:block;font:700 30px/1 var(--head);color:var(--gold)}
 .tix s{opacity:.5;font-size:15px}
-.tix small{display:block;margin-top:6px;opacity:.8;font-size:14px}
+.tix small{display:block;margin-bottom:6px;opacity:.85;font:600 15px var(--serif)}
 .s2in .hero-actions{justify-content:center}
 .marq{overflow:hidden;background:var(--gold);color:var(--night);padding:14px 0;white-space:nowrap}
 .marq div{display:inline-block;animation:mq 28s linear infinite;font:700 20px var(--serif)}
@@ -329,7 +329,7 @@ footer b{color:var(--pine);font:700 22px var(--serif)}
 .also span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:16px}
 .also b{color:var(--ember)}
 @media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr);gap:10px}.tile .cap h3{font-size:18px}.tile .cap p{font-size:13px}}
-@media (max-width:760px){#hnav{padding:16px 18px}#hnav nav{display:none}#hnav .glass{margin-left:auto;padding:8px 14px;font-size:14px}#hero-content{left:18px;right:18px;bottom:96px}.hint{display:none}.tix{grid-template-columns:1fr;gap:8px;margin:22px 0}.tix div{display:flex;align-items:baseline;justify-content:space-between;text-align:left;padding:12px 16px}.tix small{margin:0}#section-2{border-radius:28px 28px 0 0}}
+@media (max-width:760px){#hnav{padding:16px 18px}#hnav nav{display:none}#hnav .glass{margin-left:auto;padding:8px 14px;font-size:14px}#hero-content{left:18px;right:18px;bottom:96px}.hint{display:none}.tix{grid-template-columns:1fr;gap:8px;margin:22px 0}.tix a{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:12px 14px}.tix small{margin:0;min-width:64px}.tix a span{margin:0}#section-2{border-radius:28px 28px 0 0}}
 @media (prefers-reduced-motion:reduce){.marq div{animation:none}}
 </style>
 <!-- Meta Pixel -->
@@ -351,14 +351,14 @@ fbq('init','1653307293033637');fbq('track','PageView');
       <a href="#tsiny">Ціни</a>
       <a href="#doroha">Як доїхати</a>
     </nav>
-    <a class="tel" href="/mykolai">Квитки −10%</a>
+    <a class="tel cart" href="/mykolai" aria-label="Купити квитки"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L21 7.5H6"/></svg>Квитки −10%</a>
   </div>
 </header>
 
 <main>
   <div id="scroll-container">
     <section id="vhero" aria-label="Райська зима">
-      <video id="bg-video" muted playsinline preload="auto" poster="/video/z2/hero_h.jpg"></video>
+      <video id="bg-video" muted playsinline preload="auto"></video>
       <div id="hnav">
         <a class="logo" href="#">Paradise<span>.</span>Park</a>
         <nav aria-label="Розділи">
@@ -388,10 +388,11 @@ fbq('init','1653307293033637');fbq('track','PageView');
         <h2>На 10% дешевше, ніж на касі — <em>і Миколай у ціні</em></h2>
         <p style="margin:14px 0 0;opacity:.85">Знижка діє лише на квитки на 18, 19 і 20 грудня, куплені на сайті.</p>
         <div class="tix">
-          <div><b>315 <s>350</s></b><small>дорослий · пт 18.12</small></div>
-          <div><b>405 <s>450</s></b><small>дорослий · сб–нд 19–20.12</small></div>
-          <div><b>0 грн</b><small>діти до 120 см</small></div>
+          <a href="/mykolai?day=2026-12-18"><small>Пт 18.12</small><b>315 <s>350</s></b><span>Обрати →</span></a>
+          <a href="/mykolai?day=2026-12-19"><small>Сб 19.12</small><b>405 <s>450</s></b><span>Обрати →</span></a>
+          <a href="/mykolai?day=2026-12-20"><small>Нд 20.12</small><b>405 <s>450</s></b><span>Обрати →</span></a>
         </div>
+        <p style="margin:-14px 0 22px;opacity:.75;font-size:15px">Ціна дорослого квитка. Діти до 120 см — безкоштовно.</p>
         <div class="hero-actions">
           <a class="btn main" href="/mykolai">Купити зі знижкою</a>
           <a class="btn ghost" href="#tsiny">Усі ціни</a>
@@ -404,20 +405,20 @@ fbq('init','1653307293033637');fbq('track','PageView');
 <section id="vidkryttia" class="opening">
     <div class="wrap op-grid">
       <div>
-        <p class="kicker">Відкриття 11 грудня · перші вихідні 12–13 грудня</p>
-        <h2>Зайчик <em>будить парк</em></h2>
-        <p class="lead">Узимку Зайчик парку Paradise запалює вогні, а навесні будить тюльпани. Йому допомагають Зайчики: грають з дітьми й збирають дитячі бажання. У хатинці чекає Миколай.</p>
+        <p class="kicker">Як проходить вечір</p>
+        <h2>Відчиняємось о 16:00 — <em>і запалюємо вогні</em></h2>
+        <p class="lead">Приїжджайте до сутінків: о пів на п'яту парк спалахує, і далі можна гуляти, кататися й грітися до 21:00. Один квиток — на весь вечір.</p>
         <div class="hero-actions">
-          <a class="btn main" href="https://www.google.com/maps/search/?api=1&query=Paradise+Park+%D0%A2%D0%B8%D0%B9%D0%B3%D0%BB%D0%B0%D1%88" target="_blank" rel="noopener">Прокласти маршрут</a>
-          <a class="btn ghost" href="#mykolai">Подарунок від Миколая</a>
+          <a class="btn main" href="/mykolai">Купити квитки −10%</a>
+          <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Paradise+Park+%D0%A2%D0%B8%D0%B9%D0%B3%D0%BB%D0%B0%D1%88" target="_blank" rel="noopener">Прокласти маршрут</a>
         </div>
       </div>
       <ul class="tl">
-        <li><time>12:00</time><div><strong>Парк відкритий, Миколай у хатинці</strong><p>Зустріч, фото на свій телефон і віршик Миколаю — безкоштовно. Дерево бажань на вході: дитина чіпляє листівку зі своїм бажанням.</p></div></li>
-        <li><time>15:00</time><div><strong>Казка Зайчиків у Ялинковому лісі</strong><p>Година казки й ігор для дітей на стежці серед ялинок.</p></div></li>
-        <li><time>16:30</time><div><strong>Зайчик запалює вогні</strong><p>Рахуємо разом до трьох, і весь парк спалахує. Потім ліхтарикова хода.</p></div></li>
-        <li><time>17 · 18 · 19</time><div><strong>Снігопад-шоу біля великої ялинки</strong><p>Щогодини сніг падає просто на гостей, навіть коли надворі відлига.</p></div></li>
-        <li><time>Весь день</time><div><strong>Сніжка, ковзанка й гарячі будиночки</strong><p>Спуск на тюбі, ковзанка на синтетичному льоду, какао, глінтвейн і кюртошкалач біля вогняних чаш.</p></div></li>
+        <li><time>16:00</time><div><strong>Відчиняємось</strong><p>Каса, мангал і гарячі будиночки вже працюють. Ще видно — встигнете зробити денні фото.</p></div></li>
+        <li><time>≈16:30</time><div><strong>Спалахують вогні</strong><p>Сяюча лаванда, жирафи, олені з санями, верби, золотий місяць — весь парк світиться.</p></div></li>
+        <li><time>16:00–20:00</time><div><strong>Миколай у хатинці</strong><p>10 хвилин лише для вашої родини — за записом онлайн. Можна принести свій подарунок або дитина обере з мішка Миколая.</p></div></li>
+        <li><time>Весь вечір</time><div><strong>Сніжка, гойдалки й мангал</strong><p>Спуск на тюбі, гойдалки в лаванді, глінтвейн і какао біля вогню, бограч і шашлик з мангалу.</p></div></li>
+        <li><time>21:00</time><div><strong>Закриваємось</strong><p>Останній вхід — до 20:00.</p></div></li>
       </ul>
     </div>
   </section>
@@ -431,8 +432,8 @@ fbq('init','1653307293033637');fbq('track','PageView');
         </div>
         <p class="lead">Справжні кадри з парку — без фільтрів і графіки. Територія велика: діти бігають від жирафів до оленів, дорослі гріються біля вогню.</p>
       </div>
-      <div class="tiles"><article class="tile"><video muted loop playsinline preload="none" poster="/video/z2/t_lavanda.jpg" data-src="/video/z2/t_lavanda.mp4"></video><div class="cap"><h3>Сяюча лаванда</h3><p>Поле вогнів аж до горизонту</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z2/t_hoidalky.jpg" data-src="/video/z2/t_hoidalky.mp4"></video><div class="cap"><h3>Гойдалки в лаванді</h3><p>Найкраще місце для фото</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z2/t_zhyrafy.jpg" data-src="/video/z2/t_zhyrafy.mp4"></video><div class="cap"><h3>Жирафи з вогнів</h3><p>Діти біжать до них першими</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z2/t_verby.jpg" data-src="/video/z2/t_verby.mp4"></video><div class="cap"><h3>Верби, що міняють колір</h3><p>Фіолетові, зелені, бірюзові</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z2/t_budynochok.jpg" data-src="/video/z2/t_budynochok.mp4"></video><div class="cap"><h3>Будиночок з вогнів</h3><p>Можна зайти всередину</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z2/t_vedmid.jpg" data-src="/video/z2/t_vedmid.mp4"></video><div class="cap"><h3>Ведмідь у подарунку</h3><p>Фото просто в коробці</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z2/t_potiah.jpg" data-src="/video/z2/t_potiah.mp4"></video><div class="cap"><h3>Паровозик</h3><p>Червоно-зелений, у вогнях</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z2/t_oleni.jpg" data-src="/video/z2/t_oleni.mp4"></video><div class="cap"><h3>Олені й сани</h3><p>Світна стежка між ними</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z2/t_misiats.jpg" data-src="/video/z2/t_misiats.mp4"></video><div class="cap"><h3>Золотий місяць</h3><p>У теплій теплиці</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z2/t_santa.jpg" data-src="/video/z2/t_santa.mp4"></video><div class="cap"><h3>Санта з саксофоном</h3><p>Теплиця, повна подарунків</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z2/t_vohon.jpg" data-src="/video/z2/t_vohon.mp4"></video><div class="cap"><h3>Живий вогонь</h3><p>Погріти руки з глінтвейном</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z2/t_derevo.jpg" data-src="/video/z2/t_derevo.mp4"></video><div class="cap"><h3>Білі дерева</h3><p>Світяться, як іній</p></div></article></div>
-      <div class="also"><span><b>Сніжка</b> · тюбінг 50 грн</span><span><b>Ковзанка</b> у вихідні</span><span><b>5 будиночків</b> · глінтвейн, какао, кюртошкалач</span><span><b>Екокафе</b> в теплі</span><span><b>Хатинка Миколая</b></span></div>
+      <div class="tiles"><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_lavanda.jpg" data-src="/video/z3/t_lavanda.mp4"></video><div class="cap"><h3>Сяюча лаванда</h3><p>Поле вогнів аж до горизонту</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_hoidalky.jpg" data-src="/video/z3/t_hoidalky.mp4"></video><div class="cap"><h3>Гойдалки в лаванді</h3><p>Найкраще місце для фото</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_zhyrafy.jpg" data-src="/video/z3/t_zhyrafy.mp4"></video><div class="cap"><h3>Жирафи з вогнів</h3><p>Діти біжать до них першими</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_verby.jpg" data-src="/video/z3/t_verby.mp4"></video><div class="cap"><h3>Верби, що міняють колір</h3><p>Фіолетові, зелені, бірюзові</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_budynochok.jpg" data-src="/video/z3/t_budynochok.mp4"></video><div class="cap"><h3>Будиночок з вогнів</h3><p>Можна зайти всередину</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_vedmid.jpg" data-src="/video/z3/t_vedmid.mp4"></video><div class="cap"><h3>Ведмідь у подарунку</h3><p>Фото просто в коробці</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_potiah.jpg" data-src="/video/z3/t_potiah.mp4"></video><div class="cap"><h3>Паровозик</h3><p>Червоно-зелений, у вогнях</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_oleni.jpg" data-src="/video/z3/t_oleni.mp4"></video><div class="cap"><h3>Олені й сани</h3><p>Світна стежка між ними</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_misiats.jpg" data-src="/video/z3/t_misiats.mp4"></video><div class="cap"><h3>Золотий місяць</h3><p>У теплій теплиці</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_santa.jpg" data-src="/video/z3/t_santa.mp4"></video><div class="cap"><h3>Санта з саксофоном</h3><p>Теплиця, повна подарунків</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_vohon.jpg" data-src="/video/z3/t_vohon.mp4"></video><div class="cap"><h3>Живий вогонь</h3><p>Погріти руки з глінтвейном</p></div></article><article class="tile"><video muted loop playsinline preload="none" poster="/video/z3/t_derevo.jpg" data-src="/video/z3/t_derevo.mp4"></video><div class="cap"><h3>Білі дерева</h3><p>Світяться, як іній</p></div></article></div>
+      <div class="also"><span><b>Сніжка</b> · тюбінг 50 грн</span><span><b>Мангал</b> · бограч, шашлик</span><span><b>5 будиночків</b> · глінтвейн, какао, кюртошкалач</span><span><b>Екокафе</b> в теплі</span><span><b>Хатинка Миколая</b></span></div>
     </div>
   </section>
 
@@ -440,17 +441,15 @@ fbq('init','1653307293033637');fbq('track','PageView');
     <div class="wrap">
       <p class="kicker">Програма</p>
       <h2>Щовихідних — <em>своя казка</em></h2>
-      <p class="lead" style="margin-top:18px">Кожен вихідний: 15:00 казка Зайчиків, 16:30 запалення вогнів і ліхтарикова хода, о 17:00, 18:00 і 19:00 снігопад-шоу. А ще в кожних вихідних своя тема.</p>
+      <p class="lead" style="margin-top:18px">Парк працює щодня з 16:00 до 21:00. А в кожних вихідних — своя тема.</p>
       <ul class="cal">
-        <li><time datetime="2026-12-11">11 грудня</time><div><h3>Відкриття сезону <span class="soon">відкриття</span></h3><p>Перше запалення вогнів. Діти чіпляють бажання на Дерево бажань.</p></div></li>
-        <li><time datetime="2026-12-12">12–13 грудня</time><div><h3>«Луца в Раю» — перші вихідні</h3><p>Старі закарпатські звичаї, гадання, майстер-клас з вінків, казка Зайчиків у Ялинковому лісі, Миколай у хатинці.</p></div></li>
-        <li><time datetime="2026-12-19">19–20 грудня</time><div><h3>«Миколай у Раю»</h3><p>Миколай чекає дітей у хатинці. Зайчики передають Миколаю подарунки від батьків.</p></div></li>
-        <li><time datetime="2026-12-24">24 грудня – 11 січня</time><div><h3>«Різдвяні вогні Раю»</h3><p>Колядники й вертеп, ватра, казка й ліхтарикова хода щодня на канікулах.</p></div></li>
+        <li><time datetime="2026-12-19">19–20 грудня</time><div><h3>«Миколай у Раю»</h3><p>Миколай у хатинці за записом онлайн: 10 хвилин лише для вашої родини. Квитки на сайті на 10% дешевше.</p></div></li>
+        <li><time datetime="2026-12-24">24 грудня – 11 січня</time><div><h3>«Різдвяні вогні Раю»</h3><p>Колядники й вертеп, ватра і вогні щодня на канікулах.</p></div></li>
         <li><time datetime="2027-01-16">16–17 січня</time><div><h3>«Щедрий Василь»</h3><p>Щедрівки й посівальники.</p></div></li>
         <li><time datetime="2027-01-23">23–24 та 30–31 січня</time><div><h3>«Снігові вихідні на Сніжці»</h3><p>Тюбінг-змагання для дітей і конкурс сніговиків. Якщо снігу не буде — снігопад-шоу.</p></div></li>
-        <li><time datetime="2027-02-06">6–7 лютого</time><div><h3>«Фаршанг у Раю»</h3><p>Маски, костюми й танці. Дитина в костюмі отримує подарунок від Зайчиків.</p></div></li>
+        <li><time datetime="2027-02-06">6–7 лютого</time><div><h3>«Фаршанг у Раю»</h3><p>Маски, костюми й танці.</p></div></li>
         <li><time datetime="2027-02-13">13–14 лютого</time><div><h3>«Сад закоханих»</h3><p>Вечір для пар і фотозона-серце.</p></div></li>
-        <li><time datetime="2027-02-27">27–28 лютого</time><div><h3>«Зайчик засинає» — закриття</h3><p>Проводи зими, спалювання опудала й перші новини про тюльпанову весну.</p></div></li>
+        <li><time datetime="2027-02-27">27–28 лютого</time><div><h3>Закриття зими</h3><p>Проводи зими, спалювання опудала й перші новини про тюльпанову весну.</p></div></li>
       </ul>
       <p class="small">Програма може змінюватися через погоду. Анонс вихідних — щочетверга в <a href="https://www.instagram.com/paradise.park.uzh" target="_blank" rel="noopener">Instagram</a>.</p>
     </div>
@@ -459,16 +458,16 @@ fbq('init','1653307293033637');fbq('track','PageView');
   <section id="mykolai" class="myk">
     <div class="wrap myk-grid">
       <div>
-        <p class="kicker">Миколай у Саду</p>
+        <p class="kicker">Миколай у Раю</p>
         <h2>Подарунок <em>з мішка Миколая</em></h2>
-        <p class="lead" style="margin-top:18px">Миколай чекає в теплій хатинці. Зустріч і фото на свій телефон уже в квитку, а якщо дитина розкаже Миколаю віршик — це теж безкоштовно.</p>
+        <p class="lead" style="margin-top:18px">Миколай чекає в теплій хатинці. Записуєтесь онлайн на свій час — і 10 хвилин він тільки ваш: поговорить з дитиною на ім'я, вислухає віршик, сфотографуєтесь на свій телефон. Зустріч уже в ціні квитка.</p>
         <div class="offers">
-          <div class="offer"><div><strong>Особистий подарунок від Миколая</strong><p>Дитина сама обирає подарунок з мішка Миколая.</p></div><b>500 грн</b></div>
-          <div class="offer"><div><strong>Ваш подарунок — з рук Миколая</strong><p>Купіть квитки онлайн (−10%) і оберіть час. Залиште пакунок з ім'ям дитини на касі — Зайчик передасть його Миколаю, і той вручить як від себе.</p></div><b>у ціні квитка</b></div>
+          <div class="offer gift"><div><strong>🎁 Подарунок з мішка Миколая</strong><p>Дитина сама засуне руку в мішок і обере подарунок. Нічого не треба везти й ховати — додайте при покупці квитка.</p></div><b>500 грн</b></div>
+          <div class="offer"><div><strong>Ваш подарунок — з рук Миколая</strong><p>Купіть квитки онлайн (−10%) і оберіть час. Залиште пакунок з ім'ям дитини на касі — Миколай вручить його як від себе.</p></div><b>у ціні квитка</b></div>
           <div class="offer"><div><strong>Віршик для Миколая</strong><p>Дитина може розказати Миколаю віршик.</p></div><b>безкоштовно</b></div>
         </div>
         <div class="hero-actions">
-          <a class="btn dark" href="/mykolai">Записатися онлайн · 18–20 грудня</a>
+          <a class="btn dark" href="/mykolai">Записатися і обрати подарунок</a>
           <a class="btn line" href="tel:+380668408135">066 840 81 35</a>
           </div>
       </div>
@@ -503,15 +502,15 @@ fbq('init','1653307293033637');fbq('track','PageView');
             <li><span>Сім'ї загиблих воїнів<small>за посвідченням</small></span><b>безкоштовно</b></li>
             <li><span>Фотозйомка з професійним обладнанням<small>до вартості входу</small></span><b>+500 грн</b></li>
           </ul>
-          <p class="small">Оплата на касі біля входу — готівкою або за QR-кодом.</p>
+          <p class="small">Онлайн на сайті — на 10% дешевше (18–20 грудня). На касі — готівкою або за QR-кодом.</p>
         </div>
         <div>
           <h3>Розваги</h3>
           <ul class="plist">
             <li><span>Сніжка: спуск на тюбі</span><b>50 грн</b></li>
             <li><span>Ковзанка з ковзанами<small>30 хв, у вихідні</small></span><b>100 грн</b></li>
-            <li><span>Особистий подарунок від Миколая<small>дитина обирає з мішка</small></span><b>500 грн</b></li>
-            <li><span>Вручення вашого подарунка Миколаєм</span><b>250 грн</b></li>
+            <li><span>Подарунок з мішка Миколая<small>дитина обирає сама, при покупці онлайн</small></span><b>500 грн</b></li>
+            <li><span>Зустріч з Миколаєм за записом<small>вручить і ваш подарунок</small></span><b>у ціні квитка</b></li>
             <li><span>Розказати Миколаю віршик</span><b>безкоштовно</b></li>
           </ul>
         </div>
@@ -528,10 +527,16 @@ fbq('init','1653307293033637');fbq('track','PageView');
         <div class="house"><h3>Гарячі напої</h3><p>Глінтвейн, дитячий глінтвейн без алкоголю, гарячий сидр, чай з карпатськими травами.</p><b>50–120 грн</b></div>
         <div class="house"><h3>Какао на Сніжці</h3><p>Какао, гарячий шоколад і кава просто біля гірки.</p><b>50–90 грн</b></div>
         <div class="house"><h3>Солодкий будиночок</h3><p>Кюртошкалач, гарячі вафлі на паличці, млинці з нутелою.</p><b>80–150 грн</b></div>
-        <div class="house"><h3>Гриль</h3><p>Ковбаска на грилі в булці, хот-дог.</p><b>80–120 грн</b></div>
+        <div class="house menu"><h3>Мангал</h3><ul>
+          <li><span>Бограч</span><b>250 грн / порція</b></li>
+          <li><span>Шашлик</span><b>150 грн / 100 г</b></li>
+          <li><span>Картопля по-селянськи</span><b>100 грн / 100 г</b></li>
+          <li><span>Капуста</span><b>50 грн / 100 г</b></li>
+          <li><span>Хот-доги, картопля фрі</span><b>на місці</b></li>
+        </ul></div>
         <div class="house"><h3>Біля ватри</h3><p>Смажені каштани, горіхи в цукрі з корицею, печені яблука, зефір на паличці.</p><b>50–80 грн</b></div>
       </div>
-      <p class="small">Комбо «глінтвейн + какао + кюртош» — 250 грн замість 300. Екокафе в теплиці працює щодня, у вихідні — бограч, шашлик і печена картопля з мангалу.</p>
+      <p class="small">Екокафе в теплиці — можна сісти й поїсти в теплі.</p>
     </div>
   </section>
 
@@ -540,9 +545,8 @@ fbq('init','1653307293033637');fbq('track','PageView');
       <p class="kicker">Коли приїжджати</p>
       <h2>Найкраще — <em>коли темніє</em></h2>
       <div class="hours">
-        <div class="hr"><b>12:00–21:00</b><span>Субота, неділя, свята й канікули</span><p>Працює все: Миколай, Сніжка, ковзанка, будиночки, програма й снігопад-шоу. Зимові канікули 24.12–11.01 — щодня як вихідні.</p></div>
-        <div class="hr alt"><b>16:00–21:00</b><span>Будні ввечері</span><p>Вогні, екокафе й гарячі будиночки. Ковзанка — лише у вихідні.</p></div>
-        <div class="hr alt"><b>10:00–15:00</b><span>Будні вдень</span><p>Шкільні групи за записом: «В гості до Миколая».</p></div>
+        <div class="hr"><b>16:00–21:00</b><span>Щодня</span><p>Вогні запалюються з сутінками, близько 16:30. Останній вхід о 20:00. У вихідні — Миколай за записом, Сніжка й мангал.</p></div>
+                <div class="hr alt"><b>10:00–15:00</b><span>Будні вдень</span><p>Шкільні групи за записом: «В гості до Миколая».</p></div>
       </div>
     </div>
   </section>
@@ -575,7 +579,7 @@ fbq('init','1653307293033637');fbq('track','PageView');
       <h2>Приїжджайте <em>знову</em> — парк щоразу інший</h2>
       <span class="swipe">Гортайте →</span>
       <div class="seasons">
-        <article class="season s4"><div class="ph" style="position:relative;background:#0E1F16 url('/video/z2/t_budynochok.jpg') center/cover"><video muted loop playsinline autoplay preload="none" poster="/video/z2/t_budynochok.jpg" data-src="/video/z2/t_budynochok.mp4" class="lazyv" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div><div class="t"><span class="when">11 грудня – 28 лютого · зараз</span><h3>Райська зима</h3><p>Вогні, Миколай, Сніжка й снігопад-шоу.</p></div></article>
+        <article class="season s4"><div class="ph" style="position:relative;background:#0E1F16 url('/video/z3/t_budynochok.jpg') center/cover"><video muted loop playsinline autoplay preload="none" poster="/video/z3/t_budynochok.jpg" data-src="/video/z3/t_budynochok.mp4" class="lazyv" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video></div><div class="t"><span class="when">11 грудня – 28 лютого · зараз</span><h3>Райська зима</h3><p>Вогні, Миколай, Сніжка й мангал.</p></div></article>
         <article class="season s1"><div class="ph" style="background-image:url('photos/t_field.jpg')"></div><div class="t"><span class="when">квітень – травень</span><h3>Тюльпани</h3><p>Сотні тисяч тюльпанів з Нідерландів і зріз власноруч наприкінці сезону.</p></div></article>
         <article class="season s2"><div class="ph" style="background-image:url('photos/n_family.jpg')"></div><div class="t"><span class="when">червень – липень</span><h3>Лаванда</h3><p>Лавандове поле, гойдалки й фотозони.</p></div></article>
         <article class="season s3"><div class="ph" style="background-image:url('photos/n_pyramid.jpg')"></div><div class="t"><span class="when">жовтень – листопад</span><h3>Осінь</h3><p>Гарбузи, солом'яні фігури, бограч у вихідні.</p></div></article>
@@ -599,13 +603,13 @@ fbq('init','1653307293033637');fbq('track','PageView');
       <p class="kicker">Питання</p>
       <h2 style="margin-bottom:24px">Перед поїздкою</h2>
       <div class="faq">
-        <details><summary>Коли краще приїхати?</summary><p>У вихідні до 15:00, щоб встигнути на казку Зайчиків, а о 16:30 побачити, як Зайчик запалює вогні. Снігопад-шоу — о 17:00, 18:00 і 19:00.</p></details>
-        <details><summary>А якщо немає снігу?</summary><p>Вогні, Миколай, ковзанка на синтетичному льоду й снігопад-шоу працюють за будь-якої погоди. Про роботу Сніжки в день приїзду можна дізнатися за телефоном 066 840 81 35.</p></details>
+        <details><summary>Коли краще приїхати?</summary><p>До 16:30 — щоб побачити, як спалахують вогні. Парк працює до 21:00, останній вхід о 20:00.</p></details>
+        <details><summary>А якщо немає снігу?</summary><p>Вогні, Миколай, гарячі будиночки й мангал працюють за будь-якої погоди. Про роботу Сніжки в день приїзду можна дізнатися за телефоном 066 840 81 35.</p></details>
         <details><summary>Що вдягнути?</summary><p>Теплий одяг і взуття, яке не промокає, рукавички для дітей. Погрітися можна біля вогняних чаш, у теплиці з Миколаєм та в екокафе.</p></details>
-        <details><summary>Як записатися на подарунок від Миколая?</summary><p>Подзвоніть 066 840 81 35 або напишіть в Instagram ім'я дитини й день приїзду. Особистий подарунок, який дитина обирає з мішка, — 500 грн. Вручення вашого подарунка — 250 грн. Віршик Миколаю — безкоштовно.</p></details>
-        <details><summary>Чи можна поїсти в парку?</summary><p>Так. На вулиці п'ять будиночків з гарячим, а в теплиці екокафе, де можна сісти. У вихідні — бограч, шашлик і печена картопля.</p></details>
+        <details><summary>Як записатися на подарунок від Миколая?</summary><p>Онлайн на сторінці <a href="/mykolai">квитків</a>: оберіть день, час у Миколая і за бажанням «Подарунок з мішка» (500 грн, дитина обирає сама). Свій подарунок з ім'ям дитини можна залишити на касі — Миколай вручить його в ціні квитка.</p></details>
+        <details><summary>Чи можна поїсти в парку?</summary><p>Так. Мангал: бограч 250 грн, шашлик 150 грн/100 г, картопля по-селянськи 100 грн/100 г, капуста 50 грн/100 г, хот-доги й картопля фрі. Плюс будиночки з глінтвейном і какао та екокафе в теплі.</p></details>
         <details><summary>Чи можна з собакою?</summary><p>Так, з тваринами на повідку.</p></details>
-        <details><summary>Як оплатити вхід?</summary><p>На касі біля входу — готівкою або за QR-кодом.</p></details>
+        <details><summary>Як оплатити вхід?</summary><p>Онлайн на сайті — на 10% дешевше, квиток з QR прийде на пошту. Або на касі — готівкою чи за QR-кодом.</p></details>
       </div>
     </div>
   </section>
@@ -643,7 +647,7 @@ fbq('init','1653307293033637');fbq('track','PageView');
 <footer>
   <div class="wrap">
     <div><b>Paradise Park</b><br>Ландшафтний парк «Paradise» · Райська зима<br>Траса М06 Київ – Чоп, за селом Тийглаш</div>
-    <div>Сб, Нд, свята: 12:00–21:00 · будні: 16:00–21:00<br>Шкільні групи: <a href="tel:+380506715853">050 671 58 53</a></div>
+    <div>Щодня 16:00–21:00 · останній вхід 20:00<br>Шкільні групи: <a href="tel:+380506715853">050 671 58 53</a></div>
   </div>
 </footer>
 
@@ -659,8 +663,8 @@ fbq('init','1653307293033637');fbq('track','PageView');
   setVh();var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(setVh,150)});
   var v=document.getElementById('bg-video'),hc=document.getElementById('hero-content'),ov=document.getElementById('hero-overlay'),s2=document.getElementById('section-2'),sc=document.getElementById('scroll-container'),bar=document.getElementById('topbar');
   var portrait=window.matchMedia('(max-aspect-ratio: 1/1)').matches;
-  v.poster=portrait?'/video/z2/hero_v.jpg':'/video/z2/hero_h.jpg';
-  v.src=portrait?'/video/z2/hero_v.mp4':'/video/z2/hero_h.mp4';
+  v.poster=portrait?'/video/z3/hero_v.jpg':'/video/z3/hero_h.jpg';
+  v.src=portrait?'/video/z3/hero_v.mp4':'/video/z3/hero_h.mp4';
   var ready=false,target=0,cur=0,lock=false;
   v.addEventListener('loadedmetadata',function(){ready=true;tick();});
   v.load();

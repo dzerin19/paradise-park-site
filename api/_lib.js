@@ -53,4 +53,5 @@ function countBySlot(list) {
   for (const x of list) { const r = String(x.reference); if (!r.startsWith('MK-')) continue; const k = r.split('-').slice(1, 3).join('-'); c[k] = (c[k] || 0) + 1; }
   return c;
 }
-module.exports = { DAYS, STEP, CAP, pricesFor, MAX, slotsOf, slotStart, key, mono, paidOrders, countBySlot };
+const GIFT = 500;
+module.exports = { GIFT, DAYS, STEP, CAP, pricesFor, MAX, slotsOf, slotStart, key, mono, paidOrders, countBySlot };

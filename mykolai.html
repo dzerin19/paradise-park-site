@@ -56,13 +56,13 @@ input:checked+.sw{background:var(--night)}input:checked+.sw::after{transform:tra
 .tog input{position:absolute;opacity:0;pointer-events:none}
 .myk{display:none;margin-top:16px}.myk.on{display:block}
 .slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.slot{border:2px solid var(--line);border-radius:12px;background:#fff;padding:9px 0;font:800 15px var(--sans);color:var(--ink);cursor:pointer}
+.gift{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}.slot{border:2px solid var(--line);border-radius:12px;background:#fff;padding:9px 0;font:800 15px var(--sans);color:var(--ink);cursor:pointer}
 .slot[aria-pressed=true]{border-color:var(--ember);background:#FFF1E2;color:#B4530A}
 .slot:disabled{background:#F1EFE8;color:#B3B8B0;border-color:transparent;text-decoration:line-through;cursor:not-allowed}
 .hr{font-size:12px;font-weight:800;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin:12px 0 6px}
 .left{font-size:13px;color:var(--ember);font-weight:800;margin-top:10px}
 label{display:block;font-weight:700;font-size:14px;margin:12px 0 6px;color:var(--mute)}
-input[type=text],input[type=tel]{width:100%;font:600 17px var(--sans);padding:14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+input[type=text],input[type=tel],input[type=email]{width:100%;font:600 17px var(--sans);padding:14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
 input:focus{border-color:var(--night);outline:none}
 .err{color:#B3261E;font-weight:700;font-size:14px;min-height:0;margin-top:10px}
 .small{color:var(--mute);font-size:13px;margin-top:12px}
@@ -97,12 +97,12 @@ fbq('init','1653307293033637');fbq('track','PageView');
 </head>
 <body>
 <header class="top">
-  <video autoplay muted loop playsinline poster="/video/z2/t_verby.jpg" src="/video/z2/t_verby.mp4"></video>
+  <video autoplay muted loop playsinline poster="/video/z3/t_verby.jpg" src="/video/z3/t_verby.mp4"></video>
   <div class="wrap in">
     <div class="nav"><a class="logo" href="/">Paradise<span>.</span>Park</a><a class="b" href="/">← на сайт</a></div>
     <span class="badge"><i></i>−10% онлайн · лише 18–20 грудня</span>
     <h1>Квитки <em>і Миколай</em></h1>
-    <p>Купіть квитки онлайн дешевше, ніж на касі. А за бажанням — 10 хвилин з Миколаєм тільки для вашої родини: він вручить дитині ваш подарунок.</p>
+    <p>Купіть квитки онлайн дешевше, ніж на касі. А за бажанням — 10 хвилин з Миколаєм тільки для вашої родини. Квиток прийде на пошту.</p>
   </div>
 </header>
 
@@ -126,9 +126,10 @@ fbq('init','1653307293033637');fbq('track','PageView');
   <section class="card" id="c3">
     <h2 style="margin-bottom:12px"><b>3</b>Миколай</h2><label class="tog" style="margin:0;color:inherit"><span class="t"><b>Записатися до Миколая</b><small>10 хвилин лише для вашої родини · у ціні квитка</small></span><input type="checkbox" id="wantM"><span class="sw"></span></label>
     <div class="myk" id="myk">
-      <p class="hint" style="margin:10px 0 0">Принесіть подарунок з ім’ям дитини і залиште на касі — Зайчик передасть його Миколаю.</p>
+      <p class="hint" style="margin:10px 0 0">Принесіть свій подарунок з ім’ям дитини і залиште на касі — Миколай вручить його сам.</p>
       <div id="slots"></div>
       <div class="left" id="left"></div>
+      <div class="row gift"><div class="t"><b>🎁 Подарунок з мішка Миколая</b><small>Дитина сама обирає подарунок · 500 грн</small></div><div class="step" data-k="gifts"><button type="button" aria-label="Менше">−</button><output>0</output><button type="button" aria-label="Більше">+</button></div></div>
       <label for="child">Ім’я дитини — Миколай звернеться на ім’я</label>
       <input type="text" id="child" placeholder="напр. Марійка">
     </div>
@@ -138,6 +139,7 @@ fbq('init','1653307293033637');fbq('track','PageView');
     <h2><b>4</b>Куди надіслати квиток</h2>
     <label for="name">Ім’я</label><input type="text" id="name" autocomplete="name" placeholder="Олена">
     <label for="phone">Телефон</label><input type="tel" id="phone" autocomplete="tel" placeholder="+380 __ ___ __ __">
+    <label for="email">Пошта — надішлемо квиток з QR</label><input type="email" id="email" autocomplete="email" inputmode="email" placeholder="olena@gmail.com">
     <div class="err" id="err" role="alert"></div>
     <div class="trust"><span>Apple Pay</span><span>Google Pay</span><span>будь-яка картка</span><span>оплата через monobank</span></div>
     <p class="small">Після оплати ви отримаєте квиток з QR-кодом — на касі його скануємо, і ви проходите. Пільги (УБД, пенсіонери) — на касі за документом.</p>
@@ -158,24 +160,25 @@ mixpanel.init("c41c1dcff5cba9cc97cb7d909ecb5eec",{api_host:"https://api-eu.mixpa
 
 (function(){
   var $=function(id){return document.getElementById(id)};
-  var S={data:null,day:null,time:null,q:{adults:2,kids:1,small:0}};
+  var S={data:null,day:null,time:null,q:{adults:2,kids:1,small:0,gifts:0}};
   var fb=window.fbq||function(){};
   function track(n,p){try{mixpanel.track(n,p||{})}catch(e){}}
-  var MAX={adults:8,kids:6,small:6};
+  var MAX={adults:8,kids:6,small:6,gifts:6};
   function day(){return S.data&&S.data.days.filter(function(d){return d.date===S.day})[0]}
   function render(){
     var d=S.data;if(!d)return;var D=day();
     $('days').innerHTML=d.days.map(function(x){var fr=x.slots.filter(function(s){return s.free}).length;
       return '<button type="button" class="day" data-d="'+x.date+'" aria-pressed="'+(x.date===S.day)+'"><b>'+x.short+'</b><small>'+x.prices.adult+' грн</small></button>'}).join('');
     if(D){$('pa').textContent=D.prices.adult;$('pab').textContent=D.prices.adultBase;$('pc').textContent=D.prices.child;$('pcb').textContent=D.prices.childBase;}
-    document.querySelectorAll('.step').forEach(function(st){var k=st.dataset.k,v=S.q[k];st.querySelector('output').textContent=v;var b=st.querySelectorAll('button');b[0].disabled=v<=(k==='adults'?1:0);b[1].disabled=v>=MAX[k];});
-    var on=$('wantM').checked;$('myk').classList.toggle('on',on);
+    document.querySelectorAll('.step').forEach(function(st){var k=st.dataset.k,v=S.q[k];st.querySelector('output').textContent=v;var b=st.querySelectorAll('button');b[0].disabled=v<=(k==='adults'?1:0);b[1].disabled=v>=(k==='gifts'?Math.max(1,S.q.kids+S.q.small):MAX[k]);});
+    var on=$('wantM').checked;if(!on)S.q.gifts=0;if(S.q.gifts>S.q.kids+S.q.small)S.q.gifts=S.q.kids+S.q.small;$('myk').classList.toggle('on',on);
     if(on&&D){var hrs={};D.slots.forEach(function(s){(hrs[s.t.slice(0,2)]=hrs[s.t.slice(0,2)]||[]).push(s)});
       $('slots').innerHTML=Object.keys(hrs).map(function(h){return '<div class="hr">'+h+':00</div><div class="slots">'+hrs[h].map(function(s){return '<button type="button" class="slot" data-t="'+s.t+'" aria-pressed="'+(S.time===s.t)+'"'+(s.free?'':' disabled')+'>'+s.t+'</button>'}).join('')+'</div>'}).join('');
       var fr=D.slots.filter(function(s){return s.free}).length;$('left').textContent=fr?('Вільно '+fr+' з '+D.slots.length+' зустрічей на цей день'):'На цей день усі зустрічі зайняті — оберіть інший день';}
-    if(D){var P=D.prices,tot=S.q.adults*P.adult+S.q.kids*P.child,base=S.q.adults*P.adultBase+S.q.kids*P.childBase;$('total').textContent=tot+' грн';$('save').textContent='економія '+(base-tot)+' грн · '+D.short+(on&&S.time?' · Миколай '+S.time:'');}
+    if(D){var P=D.prices,tot=S.q.adults*P.adult+S.q.kids*P.child+S.q.gifts*500,base=S.q.adults*P.adultBase+S.q.kids*P.childBase+S.q.gifts*500;$('total').textContent=tot+' грн';$('save').textContent='економія '+(base-tot)+' грн · '+D.short+(on&&S.time?' · Миколай '+S.time:'');}
   }
   function load(){fetch('/api/slots').then(function(r){return r.json()}).then(function(d){S.data=d;
+    var qd=new URLSearchParams(location.search).get('day');if(qd&&d.days.some(function(x){return x.date===qd}))S.day=qd;
     if(!S.day){var now=Date.now();var f=d.days.filter(function(x){return Date.parse(x.date+'T21:00:00+02:00')>now})[0];S.day=(f||d.days[0]).date;}
     if(!d.online)$('err').textContent='Онлайн-оплата ще підключається. Поки що квитки — на касі, запис до Миколая за телефоном 066 840 81 35.';
     render();}).catch(function(){$('err').textContent='Не вдалося завантажити. Подзвоніть 066 840 81 35.'});}
@@ -189,7 +192,8 @@ mixpanel.init("c41c1dcff5cba9cc97cb7d909ecb5eec",{api_host:"https://api-eu.mixpa
     if(m&&!S.time){$('err').textContent='Оберіть час у Миколая або вимкніть зустріч';$('c3').scrollIntoView({behavior:'smooth',block:'center'});return;}
     if(m&&S.q.kids+S.q.small<1){$('err').textContent='До Миколая — з дітьми: додайте дитину';return;}
     if($('name').value.trim().length<2||$('phone').value.replace(/\D/g,'').length<9){$('err').textContent='Вкажіть ім’я і телефон';$('c4').scrollIntoView({behavior:'smooth',block:'center'});$('name').focus();return;}
-    var body={date:S.day,time:m?S.time:'',adults:S.q.adults,kids:S.q.kids,small:S.q.small,name:$('name').value,phone:$('phone').value,child:$('child').value};
+    if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test($('email').value.trim())){$('err').textContent='Вкажіть пошту — туди прийде квиток';$('c4').scrollIntoView({behavior:'smooth',block:'center'});$('email').focus();return;}
+    var body={date:S.day,time:m?S.time:'',adults:S.q.adults,kids:S.q.kids,small:S.q.small,name:$('name').value,phone:$('phone').value,email:$('email').value,gifts:m?S.q.gifts:0,child:$('child').value};
     var tot=parseInt($('total').textContent,10)||0;
     $('pay').disabled=true;$('pay').innerHTML='Зачекайте…';
     track('Квитки: оплата старт',{day:S.day,mykolai:m,value:tot});fb('track','InitiateCheckout',{value:tot,currency:'UAH'});
@@ -202,8 +206,8 @@ mixpanel.init("c41c1dcff5cba9cc97cb7d909ecb5eec",{api_host:"https://api-eu.mixpa
   // ---- квиток ----
   function saved(){try{return JSON.parse(localStorage.getItem('pp_tickets')||'[]')}catch(e){return[]}}
   function ticketHTML(t){var p=t.ref.split('-'),code=p[3].toUpperCase(),dd=p[1].slice(2)+'.'+p[1].slice(0,2),mk=p[0]==='MK';
-    var who=String(t.destination||'').split(' · ').filter(function(s){return /дор\./.test(s)})[0]||'';
-    return '<div class="ticket"><div class="k">Paradise Park · квиток</div><h3>'+dd+' грудня'+(mk?' · Миколай о '+p[2].slice(0,2)+':'+p[2].slice(2):'')+'</h3><div class="who">'+who+'</div><div class="qr" data-qr="PP:'+t.ref+'"></div><div class="code">'+code+'</div><div class="dash"></div><p>Покажіть QR на касі — його відскануємо, і ви проходите. Один QR — один вхід для всієї вашої групи.'+(mk?' Подарунок з ім’ям дитини залиште на касі.':'')+'</p></div>'}
+    var who=String(t.destination||'').split(' · ').filter(function(s){return /дор\.|Подарунок/.test(s)}).join(' · ');
+    return '<div class="ticket"><div class="k">Paradise Park · квиток</div><h3>'+(+p[1].slice(2))+' грудня'+(mk?' · Миколай о '+p[2].slice(0,2)+':'+p[2].slice(2):'')+'</h3><div class="who">'+who+'</div><div class="qr" data-qr="PP:'+t.ref+'"></div><div class="code">'+code+'</div><div class="dash"></div><p>Покажіть QR на касі — його відскануємо, і ви проходите. Один QR — один вхід для всієї вашої групи.'+(mk?' Свій подарунок з ім’ям дитини залиште на касі.':'')+'</p></div>'}
   function drawQR(root){root.querySelectorAll('[data-qr]').forEach(function(el){if(el.firstChild)return;try{var q=qrcode(0,'M');q.addData(el.dataset.qr);q.make();el.innerHTML=q.createSvgTag({cellSize:5,margin:0,scalable:true});var sv=el.querySelector('svg');sv.setAttribute('width','180');sv.setAttribute('height','180');}catch(e){el.textContent=el.dataset.qr}})}
   function showMine(){var t=saved();if(!t.length)return;$('mine').innerHTML='<div class="card"><h2>Ваші квитки</h2><p class="hint">Збережені на цьому телефоні.</p>'+t.map(ticketHTML).join('')+'</div>';drawQR($('mine'));}
   function checkReturn(){var q=new URLSearchParams(location.search);if(!q.get('ref'))return false;
@@ -213,7 +217,7 @@ mixpanel.init("c41c1dcff5cba9cc97cb7d909ecb5eec",{api_host:"https://api-eu.mixpa
     dn.innerHTML='<div class="card"><h2>Перевіряємо оплату…</h2></div>';var tries=0;
     (function poll(){fetch('/api/status?id='+encodeURIComponent(inv)).then(function(r){return r.json()}).then(function(s){
       if(s.status==='success'){var t={ref:s.reference,destination:s.destination};var all=saved().filter(function(x){return x.ref!==t.ref});all.unshift(t);try{localStorage.setItem('pp_tickets',JSON.stringify(all.slice(0,5)))}catch(e){}
-        dn.innerHTML='<div class="card" style="text-align:center"><h2 style="justify-content:center">Оплачено ✓</h2><p class="hint">Зробіть скріншот або відкрийте цю сторінку на касі — квиток збережено.</p></div>'+ticketHTML(t)+'<p style="text-align:center;margin-top:18px"><a href="/">← на сайт парку</a></p>';drawQR(dn);
+        dn.innerHTML='<div class="card" style="text-align:center"><h2 style="justify-content:center">Оплачено ✓</h2><p class="hint">Квиток надіслали на вашу пошту і зберегли на цьому телефоні. Перевірте «Спам», якщо листа немає.</p></div>'+ticketHTML(t)+'<p style="text-align:center;margin-top:18px"><a href="/">← на сайт парку</a></p>';drawQR(dn);
         track('Квитки: оплачено',{amount:s.amount/100});fb('track','Purchase',{value:s.amount/100,currency:'UAH'});
       }else if(['processing','created','hold'].indexOf(s.status)>=0&&tries++<12){setTimeout(poll,2500);}
       else{dn.innerHTML='<div class="card"><h2>Оплата не пройшла</h2><p>Нічого не списано, місце не заброньоване.</p><p><a href="/mykolai">Спробувати ще раз</a></p></div>';}
