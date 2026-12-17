@@ -25,8 +25,8 @@ module.exports = async (req, res) => {
     const total = adults * P.adult + kids * P.child;
     const who = `${adults} дор.` + (kids ? ` + ${kids} діт.` : '') + (small ? ` + ${small} до 120 см` : '');
     const dest = clean(`Квитки ${dd} · Миколай о ${time} · ${who} · ${name} ${phone}${child ? ' · ' + child : ''}`, 250);
-    const basket = [{ name: `Вхід дорослий ${dd}`, qty: adults, sum: P.adult * 100, total: adults * P.adult * 100, code: 'ADULT', unit: 'шт.' }];
-    if (kids) basket.push({ name: `Вхід дитячий ${dd}`, qty: kids, sum: P.child * 100, total: kids * P.child * 100, code: 'CHILD', unit: 'шт.' });
+    const basket = [{ name: `Вхід дорослий ${dd} (−10% онлайн)`, qty: adults, sum: P.adult * 100, total: adults * P.adult * 100, code: 'ADULT', unit: 'шт.' }];
+    if (kids) basket.push({ name: `Вхід дитячий ${dd} (−10% онлайн)`, qty: kids, sum: P.child * 100, total: kids * P.child * 100, code: 'CHILD', unit: 'шт.' });
     const host = req.headers['x-forwarded-host'] || req.headers.host || 'parkparadise.com.ua';
     const inv = await L.mono('/invoice/create', {
       method: 'POST',

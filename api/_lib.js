@@ -9,7 +9,13 @@ const CAP = 5;             // родин на слот
 // Вхідні квитки (Миколай і вручення подарунка — у ціні квитка)
 const WEEKDAY = { adult: 350, child: 250 };
 const WEEKEND = { adult: 450, child: 300 };
-function pricesFor(date) { const d = new Date(date + 'T12:00:00+02:00').getUTCDay(); return (d === 0 || d === 6) ? WEEKEND : WEEKDAY; }
+const DISCOUNT = 0.10;    // знижка за онлайн-оплату
+function pricesFor(date) {
+  const d = new Date(date + 'T12:00:00+02:00').getUTCDay();
+  const base = (d === 0 || d === 6) ? WEEKEND : WEEKDAY;
+  const on = v => Math.round(v * (1 - DISCOUNT));
+  return { adult: on(base.adult), child: on(base.child), adultBase: base.adult, childBase: base.child, discount: DISCOUNT };
+}
 const MAX = { adults: 8, kids: 6, small: 6 };
 const API = 'https://api.monobank.ua/api/merchant';
 const FROM_TS = Math.floor(Date.parse('2026-12-15T00:00:00+02:00') / 1000);
