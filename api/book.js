@@ -6,25 +6,31 @@ module.exports = async (req, res) => {
   let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } }
   b = b || {};
   const day = L.DAYS.find(d => d.date === b.date);
-  const time = String(b.time || '');
+  const time = b.time ? String(b.time) : '';
   const n = (v, mx) => Math.max(0, Math.min(mx, parseInt(v, 10) || 0));
   const adults = n(b.adults, L.MAX.adults), kids = n(b.kids, L.MAX.kids), small = n(b.small, L.MAX.small);
   const name = clean(b.name, 40), child = clean(b.child, 60);
   const phone = String(b.phone || '').replace(/[^\d+]/g, '').slice(0, 15);
-  if (!day || !L.slotsOf(day).includes(time)) return res.status(400).json({ error: 'Оберіть день і час' });
-  if (name.length < 2 || phone.replace(/\D/g, '').length < 9) return res.status(400).json({ error: 'Вкажіть ім’я і телефон' });
+  if (!day) return res.status(400).json({ error: 'Оберіть день' });
   if (adults < 1) return res.status(400).json({ error: 'Потрібен щонайменше один дорослий квиток' });
-  if (kids + small < 1) return res.status(400).json({ error: 'Вкажіть, скільки дітей іде до Миколая' });
-  if (L.slotStart(day.date, time) - Date.now() < 10 * 60 * 1000) return res.status(400).json({ error: 'Цей час уже минув, оберіть інший' });
+  if (name.length < 2 || phone.replace(/\D/g, '').length < 9) return res.status(400).json({ error: 'Вкажіть ім’я і телефон' });
+  if (Date.parse(`${day.date}T21:00:00+02:00`) < Date.now()) return res.status(400).json({ error: 'Цей день уже минув' });
+  if (time) {
+    if (!L.slotsOf(day).includes(time)) return res.status(400).json({ error: 'Оберіть час у Миколая' });
+    if (kids + small < 1) return res.status(400).json({ error: 'До Миколая — з дітьми: вкажіть, скільки дітей' });
+    if (L.slotStart(day.date, time) - Date.now() < 10 * 60 * 1000) return res.status(400).json({ error: 'Цей час уже минув, оберіть інший' });
+  }
   try {
-    const counts = L.countBySlot(await L.paidBookings());
-    if ((counts[L.key(day.date, time)] || 0) >= L.CAP) return res.status(409).json({ error: 'На цей час місць уже немає — оберіть інший' });
-    const ref = 'MK-' + L.key(day.date, time) + '-' + crypto.randomBytes(3).toString('hex');
+    if (time) {
+      const counts = L.countBySlot(await L.paidOrders());
+      if ((counts[L.key(day.date, time)] || 0) >= L.CAP) return res.status(409).json({ error: 'Цей час у Миколая щойно зайняли — оберіть інший' });
+    }
+    const ref = (time ? 'MK-' : 'TK-') + L.key(day.date, time) + '-' + crypto.randomBytes(3).toString('hex');
     const dd = day.date.slice(8) + '.' + day.date.slice(5, 7);
     const P = L.pricesFor(day.date);
     const total = adults * P.adult + kids * P.child;
     const who = `${adults} дор.` + (kids ? ` + ${kids} діт.` : '') + (small ? ` + ${small} до 120 см` : '');
-    const dest = clean(`Квитки ${dd} · Миколай о ${time} · ${who} · ${name} ${phone}${child ? ' · ' + child : ''}`, 250);
+    const dest = clean(`Квитки ${dd}${time ? ' · Миколай о ' + time : ''} · ${who} · ${name} ${phone}${child ? ' · ' + child : ''}`, 250);
     const basket = [{ name: `Вхід дорослий ${dd} (−10% онлайн)`, qty: adults, sum: P.adult * 100, total: adults * P.adult * 100, code: 'ADULT', unit: 'шт.' }];
     if (kids) basket.push({ name: `Вхід дитячий ${dd} (−10% онлайн)`, qty: kids, sum: P.child * 100, total: kids * P.child * 100, code: 'CHILD', unit: 'шт.' });
     const host = req.headers['x-forwarded-host'] || req.headers.host || 'parkparadise.com.ua';
@@ -32,16 +38,13 @@ module.exports = async (req, res) => {
       method: 'POST',
       body: JSON.stringify({
         amount: total * 100, ccy: 980, validity: 900,
-        merchantPaymInfo: {
-          reference: ref, destination: dest,
-          basketOrder: basket,
-        },
+        merchantPaymInfo: { reference: ref, destination: dest, basketOrder: basket },
         redirectUrl: `https://${host}/mykolai?ref=${ref}`,
       }),
     });
     res.status(200).json({ pageUrl: inv.pageUrl, invoiceId: inv.invoiceId, ref });
   } catch (e) {
-    if (e.code === 'no_token') return res.status(503).json({ error: 'Онлайн-оплата ще підключається. Запишіться за телефоном 066 840 81 35.' });
+    if (e.code === 'no_token') return res.status(503).json({ error: 'Онлайн-оплата ще підключається. Подзвоніть 066 840 81 35.' });
     console.error('book', e.message, JSON.stringify(e.body || {}));
     res.status(502).json({ error: 'Не вдалося створити оплату. Спробуйте ще раз або подзвоніть 066 840 81 35.' });
   }

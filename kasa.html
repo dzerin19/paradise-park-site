@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Каса · сканер квитків</title>
+<style>
+body{margin:0;overflow-x:hidden;font:600 17px/1.4 system-ui,sans-serif;background:#0E1F16;color:#fff;text-align:center}
+.wrap{max-width:520px;margin:0 auto;padding:14px}
+h1{font-size:20px;margin:6px 0 12px;color:#F6C945}
+#reader{border-radius:18px;overflow:hidden;background:#000;width:100%;max-width:100%}
+#res{margin-top:14px;border-radius:20px;padding:22px 16px;min-height:120px}
+#res.ok{background:#1F8A4C}#res.bad{background:#B3261E}#res.used{background:#C76A00}#res.wait{background:#24382C}
+#res h2{font-size:30px;margin:0 0 6px}#res p{margin:6px 0;font-size:18px}
+button{font:800 18px system-ui;border:0;border-radius:14px;padding:16px 20px;margin:10px 4px 0;cursor:pointer}
+.go{background:#F6C945;color:#0E1F16;width:100%}.sec{background:#2f4a3a;color:#fff}
+.man{display:flex;gap:8px;margin-top:14px}.man input{flex:1;font:800 20px system-ui;text-transform:uppercase;letter-spacing:.15em;padding:12px;border-radius:12px;border:0;text-align:center}
+.man button{margin:0}
+.log{text-align:left;font-size:14px;opacity:.8;margin-top:16px}
+a{color:#F6C945}
+</style></head><body><div class="wrap">
+<h1>Сканер квитків · Paradise Park</h1>
+<div id="reader"></div>
+<div id="res" class="wait"><p>Наведіть камеру на QR-код гостя</p></div>
+<div class="man"><input id="code" maxlength="6" placeholder="КОД"><button class="sec" id="chk">Перевірити</button></div>
+<div class="log" id="log"></div>
+<p class="log"><a id="list" href="#">Список усіх оплачених →</a></p>
+</div>
+<script src="/js/html5-qrcode.min.js"></script>
+<script>
+var KEY=new URLSearchParams(location.search).get('key')||'';document.getElementById('list').href='/api/admin?key='+encodeURIComponent(KEY);
+var res=document.getElementById('res'),busy=false,lastRef='',lastAt=0;
+function used(){try{return JSON.parse(localStorage.getItem('pp_used')||'{}')}catch(e){return{}}}
+function setUsed(ref){var u=used();u[ref]=new Date().toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'});localStorage.setItem('pp_used',JSON.stringify(u));renderLog();}
+function renderLog(){var u=used(),k=Object.keys(u);document.getElementById('log').innerHTML=k.length?('Пройшли сьогодні: '+k.length+'<br>'+k.slice(-8).reverse().map(function(r){return r.split('-').pop().toUpperCase()+' — '+u[r]}).join('<br>')):'';}
+function show(cls,html){res.className=cls;res.innerHTML=html;}
+function check(ref){if(busy)return;var now=Date.now();if(ref===lastRef&&now-lastAt<4000)return;lastRef=ref;lastAt=now;busy=true;
+  show('wait','<p>Перевіряю…</p>');
+  fetch('/api/verify?key='+encodeURIComponent(KEY)+'&ref='+encodeURIComponent(ref)).then(function(r){return r.json()}).then(function(j){
+    if(j.error==='key'){show('bad','<h2>Немає доступу</h2><p>Відкрийте сторінку з правильним ключем</p>');return;}
+    if(!j.ok){show('bad','<h2>✗ НЕ ПУСКАТИ</h2><p>'+(j.reason||'Квиток не знайдено')+'</p>');if(navigator.vibrate)navigator.vibrate([200,100,200]);return;}
+    var u=used();var det=String(j.destination||'').split(' · ');
+    var info='<p><b>'+det.slice(0,3).join(' · ')+'</b></p><p>'+det.slice(3).join(' · ')+'</p><p>Код '+j.ref.split('-').pop().toUpperCase()+' · '+j.amount+' грн</p>';
+    if(u[j.ref]){show('used','<h2>⚠ ВЖЕ ПРОЙШЛИ</h2><p>о '+u[j.ref]+' — це повторний скан або скріншот</p>'+info);if(navigator.vibrate)navigator.vibrate([300,100,300]);return;}
+    var today=new Date();var dd=('0'+today.getDate()).slice(-2)+'.'+('0'+(today.getMonth()+1)).slice(-2);
+    var warn=j.day!==dd?'<p style="background:#0006;border-radius:10px;padding:6px">Увага: квиток на '+j.day+', сьогодні '+dd+'</p>':'';
+    show('ok','<h2>✓ ОПЛАЧЕНО</h2>'+warn+info+'<button class="go" id="pass">Пропустити групу</button>');
+    document.getElementById('pass').onclick=function(){setUsed(j.ref);show('wait','<p>Пройшли ✓ Наступний гість</p>');};
+  }).catch(function(){show('bad','<h2>Немає зв’язку</h2><p>Перевірте інтернет і скануйте ще раз</p>')}).then(function(){busy=false});}
+document.getElementById('chk').onclick=function(){var c=document.getElementById('code').value.trim().toLowerCase();if(c)check(c);};
+renderLog();
+try{var qr=new Html5Qrcode('reader');qr.start({facingMode:'environment'},{fps:10,qrbox:240},function(t){check(t.trim())}).catch(function(){document.getElementById('reader').innerHTML='<p style="padding:20px">Дозвольте доступ до камери або вводьте код вручну</p>'});}catch(e){}
+</script></body></html>
