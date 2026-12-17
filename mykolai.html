@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запис до Миколая · 18–20 грудня · Paradise Park</title>
+<meta name="description" content="Миколай у Paradise Park 18–20 грудня — тільки за записом. Принесіть свій подарунок, і Миколай вручить його дитині особисто. 5 родин на 15 хвилин, оплата онлайн 250 грн за дитину. 15 км від Ужгорода.">
+<meta property="og:title" content="Миколай у Paradise Park · запис на 18–20 грудня">
+<meta property="og:description" content="Ваш подарунок — з рук Миколая. Лише 5 родин на кожні 15 хвилин. Запис з оплатою онлайн.">
+<meta property="og:image" content="https://parkparadise.com.ua/photos/hero.jpg">
+<meta property="og:url" content="https://parkparadise.com.ua/mykolai">
+<link rel="canonical" href="https://parkparadise.com.ua/mykolai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Marck+Script&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0E1F16;--night2:#17301F;--pine:#17301F;--gold:#F6C945;--ember:#EF7F1A;--frost:#C4DCE8;--bg:#F3F6F4;--line:rgba(23,48,31,.14);--serif:"Playfair Display",Georgia,serif;--script:"Marck Script",cursive}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--pine);font:400 18px/1.55 var(--serif);-webkit-font-smoothing:antialiased}
+a{color:inherit}.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.bar{background:var(--night);color:#fff}.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font:900 22px var(--serif);text-decoration:none}.logo span{color:var(--gold)}.bar a.back{font-size:15px;opacity:.85;text-decoration:none}
+.hero{background:radial-gradient(120% 90% at 70% 0%,#1F4A3A 0%,var(--night) 62%);color:#fff;padding:48px 0 56px;position:relative;overflow:hidden}
+.hero .kick{display:inline-block;background:var(--gold);color:var(--night);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;margin-bottom:18px}
+h1,h2{font-family:var(--serif);font-weight:900;margin:0;line-height:1.05}
+h1{font-size:clamp(40px,8vw,68px)}h1 em,h2 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--gold);font-size:1.12em}
+.hero p{font-size:20px;max-width:560px;opacity:.92;margin:18px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.facts span{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:15px}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff8,transparent),radial-gradient(2px 2px at 70% 20%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff7,transparent),radial-gradient(2px 2px at 85% 60%,#fff5,transparent),radial-gradient(1.5px 1.5px at 10% 80%,#fff6,transparent)}
+section{padding:44px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}.step b{display:block;font:900 30px var(--serif);color:var(--ember)}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;margin-top:22px}
+.days{display:flex;gap:8px;flex-wrap:wrap}
+.day{flex:1;min-width:120px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;font:700 17px var(--serif);cursor:pointer;color:var(--pine)}
+.day[aria-pressed=true]{border-color:var(--night);background:var(--night);color:var(--gold)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:16px}
+.slot{border:2px solid var(--line);border-radius:12px;background:#fff;padding:8px 4px;text-align:center;cursor:pointer;font:700 18px var(--serif);color:var(--pine)}
+.slot small{display:block;font:400 13px var(--serif);opacity:.7}
+.slot[aria-pressed=true]{border-color:var(--ember);background:#FFF4E6}
+.slot:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.slot.few small{color:var(--ember);opacity:1;font-weight:700}
+label{display:block;font-weight:700;font-size:16px;margin:16px 0 6px}
+input,select{width:100%;font:400 18px var(--serif);padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--pine)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sum{display:flex;justify-content:space-between;align-items:center;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:18px}.sum b{font:900 28px var(--serif)}
+.btn{display:block;width:100%;margin-top:16px;border:0;border-radius:14px;padding:16px;font:700 19px var(--serif);background:var(--gold);color:var(--night);cursor:pointer}
+.btn:disabled{opacity:.5;cursor:wait}
+.err{color:#B3261E;font-weight:700;margin-top:12px;min-height:1em}
+.note{font-size:15px;opacity:.8;margin-top:12px}
+ul.rules{padding-left:20px}ul.rules li{margin:6px 0}
+.ticket{background:var(--night);color:#fff;border-radius:22px;padding:26px;margin-top:22px;text-align:center}
+.ticket .code{font:900 44px var(--serif);letter-spacing:.12em;color:var(--gold);margin:10px 0}
+.hide{display:none}
+footer{background:var(--night);color:#fff;padding:28px 0;font-size:15px}footer a{color:var(--gold)}
+@media(max-width:640px){.steps{grid-template-columns:1fr}.row{grid-template-columns:1fr}section{padding:34px 0}}
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1653307293033637');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1653307293033637&ev=PageView&noscript=1"></noscript>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a class="logo" href="/">Paradise<span>.</span>Park</a><a class="back" href="/">← Райська зима</a></div></header>
+
+<section class="hero" id="hero">
+  <div class="snow"></div>
+  <div class="wrap" style="position:relative">
+    <span class="kick">18 · 19 · 20 грудня</span>
+    <h1>Миколай <em>за записом</em></h1>
+    <p>Принесіть свій подарунок для дитини — і Миколай вручить його особисто, в теплій хатинці серед вогнів.</p>
+    <div class="facts"><span>5 родин на 15 хвилин</span><span>250 грн за дитину</span><span>15 км від Ужгорода · М06</span></div>
+  </div>
+</section>
+
+<section id="yak">
+  <div class="wrap">
+    <h2>Як це <em>працює</em></h2>
+    <div class="steps">
+      <div class="step"><b>1</b>Оберіть день і час. На кожні 15 хвилин — лише 5 родин, тож без черги й натовпу.</div>
+      <div class="step"><b>2</b>Оплатіть онлайн 250 грн за кожну дитину. Місце закріплюється тільки після оплати.</div>
+      <div class="step"><b>3</b>Прийдіть за 10 хвилин, залиште подарунок з ім’ям дитини на касі — Зайчик передасть його Миколаю.</div>
+    </div>
+  </div>
+</section>
+
+<section id="zapys" style="padding-top:0">
+  <div class="wrap">
+    <div class="card" id="formCard">
+      <h2 style="font-size:30px">Обрати <em>час</em></h2>
+      <div class="days" id="days" style="margin-top:16px"></div>
+      <div class="slots" id="slots"><p class="note">Завантажуємо вільні місця…</p></div>
+      <form id="f" novalidate>
+        <div class="row">
+          <div><label for="name">Ваше ім’я</label><input id="name" autocomplete="name" required></div>
+          <div><label for="phone">Телефон</label><input id="phone" type="tel" autocomplete="tel" placeholder="+380" required></div>
+        </div>
+        <div class="row">
+          <div><label for="child">Ім’я дитини (для Миколая)</label><input id="child" placeholder="напр. Марійка"></div>
+          <div><label for="kids">Скільки дітей</label><select id="kids"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+        </div>
+        <div class="sum"><span id="picked">Оберіть день і час</span><b id="total">250 грн</b></div>
+        <button class="btn" id="pay" type="submit">Оплатити і записатися</button>
+        <div class="err" id="err" role="alert"></div>
+        <p class="note">Оплата через monobank: картка будь-якого банку, Apple Pay, Google Pay. Вхід у парк оплачується окремо на касі, діти до 120 см — безкоштовно.</p>
+      </form>
+    </div>
+    <div class="ticket hide" id="ticket" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="vazhlyvo" style="padding-top:0">
+  <div class="wrap">
+    <h2>Що <em>важливо</em></h2>
+    <ul class="rules">
+      <li>Подарунок принесіть свій — підпишіть ім’я дитини і залиште на касі.</li>
+      <li>Віршик Миколаю — безкоштовно, діти дуже чекають цього моменту.</li>
+      <li>Покажіть на касі екран з кодом запису або назвіть ім’я й телефон.</li>
+      <li>Плани змінились? Подзвоніть: <a href="tel:+380668408135">066 840 81 35</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap">Paradise Park · с. Тийглаш, траса М06, 15 км від Ужгорода · <a href="tel:+380668408135">066 840 81 35</a> · <a href="https://www.instagram.com/paradise.park.uzh" target="_blank" rel="noopener">Instagram</a></div></footer>
+
+<!-- Mixpanel (EU) -->
+<script type="text/javascript">
+(function(f,b){if(!b.__SV){var e,g,i,h;window.mixpanel=b;b._i=[];b.init=function(e,f,c){function g(a,d){var b=d.split(".");2==b.length&&(a=a[b[0]],d=b[1]);a[d]=function(){a.push([d].concat(Array.prototype.slice.call(arguments,0)))}}var a=b;"undefined"!==typeof c?a=b[c]=[]:c="mixpanel";a.people=a.people||[];a.toString=function(a){var d="mixpanel";"mixpanel"!==c&&(d+="."+c);a||(d+=" (stub)");return d};a.people.toString=function(){return a.toString(1)+".people (stub)"};i="disable time_event track track_pageview track_links track_forms track_with_groups add_group set_group remove_group register register_once alias unregister identify name_tag set_config reset opt_in_tracking opt_out_tracking has_opted_in_tracking has_opted_out_tracking clear_opt_in_out_tracking start_batch_senders start_session_recording stop_session_recording people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user people.remove".split(" ");for(h=0;h<i.length;h++)g(a,i[h]);var j="set set_once union unset remove delete".split(" ");a.get_group=function(){function b(c){d[c]=function(){call2_args=arguments;call2=[c].concat(Array.prototype.slice.call(call2_args,0));a.push([e,call2])}}for(var d={},e=["get_group"].concat(Array.prototype.slice.call(arguments,0)),c=0;c<j.length;c++)b(j[c]);return d};b._i.push([e,f,c])};b.__SV=1.2;e=f.createElement("script");e.type="text/javascript";e.async=!0;e.src="https://cdn.mxpnl.com/libs/mixpanel-2-latest.min.js";g=f.getElementsByTagName("script")[0];g.parentNode.insertBefore(e,g)}})(document,window.mixpanel||[]);
+mixpanel.init("c41c1dcff5cba9cc97cb7d909ecb5eec",{api_host:"https://api-eu.mixpanel.com",track_pageview:"url-with-path",persistence:"localStorage",ip:true});
+
+(function(){
+  var S={day:null,time:null,data:null};
+  var $=function(id){return document.getElementById(id)};
+  var fb=window.fbq||function(){};
+  function track(n,p){try{mixpanel.track(n,p||{})}catch(e){}}
+  function render(){
+    var d=S.data; if(!d) return;
+    $('days').innerHTML=d.days.map(function(x){var free=x.slots.reduce(function(a,s){return a+s.left},0);
+      return '<button type="button" class="day" aria-pressed="'+(S.day===x.date)+'" data-d="'+x.date+'">'+x.label+'<br><small style="font-weight:400;font-size:13px">'+(free?('вільно '+free+' місць'):'місць немає')+'</small></button>'}).join('');
+    var day=d.days.filter(function(x){return x.date===S.day})[0];
+    $('slots').innerHTML=day?day.slots.map(function(s){var cls=s.left>0&&s.left<=2?' few':'';
+      return '<button type="button" class="slot'+cls+'" data-t="'+s.t+'" aria-pressed="'+(S.time===s.t)+'"'+(s.left<=0?' disabled':'')+'>'+s.t+'<small>'+(s.past?'минув':s.left<=0?'зайнято':('ще '+s.left))+'</small></button>'}).join(''):'';
+    var k=+$('kids').value; $('total').textContent=(k*d.price)+' грн';
+    $('picked').textContent=S.time?(day.label+' о '+S.time):'Оберіть день і час';
+  }
+  function load(){fetch('/api/slots').then(function(r){return r.json()}).then(function(d){S.data=d;
+    if(!S.day){var first=d.days.filter(function(x){return x.slots.some(function(s){return s.left>0})})[0];S.day=(first||d.days[0]).date;}
+    if(!d.online){$('err').textContent='Онлайн-оплата ще підключається. Поки що запишіться за телефоном 066 840 81 35.';}
+    render();}).catch(function(){$('slots').innerHTML='<p class="note">Не вдалося завантажити. Подзвоніть 066 840 81 35.</p>'});}
+  $('days').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;S.day=b.dataset.d;S.time=null;render();});
+  $('slots').addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b||b.disabled)return;S.time=b.dataset.t;render();track('Миколай: обрав час',{day:S.day,time:S.time});});
+  $('kids').addEventListener('change',render);
+  $('f').addEventListener('submit',function(e){e.preventDefault();$('err').textContent='';
+    if(!S.time){$('err').textContent='Оберіть день і час';return;}
+    var body={date:S.day,time:S.time,kids:$('kids').value,name:$('name').value,phone:$('phone').value,child:$('child').value};
+    $('pay').disabled=true;$('pay').textContent='Створюємо оплату…';
+    track('Миколай: оплата старт',{day:S.day,time:S.time,kids:+body.kids});fb('track','InitiateCheckout',{value:body.kids*S.data.price,currency:'UAH'});
+    fetch('/api/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
+      if(!x.ok||!x.j.pageUrl){throw new Error(x.j.error||'Помилка');}
+      try{localStorage.setItem('mk_inv',x.j.invoiceId);localStorage.setItem('mk_ref',x.j.ref);}catch(e){}
+      location.href=x.j.pageUrl;
+    }).catch(function(err){$('err').textContent=err.message;$('pay').disabled=false;$('pay').textContent='Оплатити і записатися';load();});
+  });
+  function checkReturn(){var q=new URLSearchParams(location.search);if(!q.get('ref'))return false;
+    var inv=null;try{inv=localStorage.getItem('mk_inv')}catch(e){}
+    var t=$('ticket');t.classList.remove('hide');$('formCard').classList.add('hide');
+    if(!inv){t.innerHTML='<h2>Дякуємо!</h2><p>Якщо оплата пройшла — ваш запис уже в списку Миколая. Код: <b>'+q.get('ref').split('-').pop().toUpperCase()+'</b></p>';return true;}
+    t.innerHTML='<p>Перевіряємо оплату…</p>';
+    var tries=0;(function poll(){fetch('/api/status?id='+encodeURIComponent(inv)).then(function(r){return r.json()}).then(function(s){
+      if(s.status==='success'){var code=String(s.reference||'').split('-').pop().toUpperCase();
+        t.innerHTML='<p style="margin:0;opacity:.8">Ви записані до Миколая</p><div class="code">'+code+'</div><p style="font-size:20px">'+String(s.destination||'').split(' · ').slice(0,2).join(' · ')+'</p><p class="note" style="color:#fff">Зробіть скріншот цього екрана і покажіть на касі. Подарунок з ім’ям дитини залиште на касі.</p><p><a href="/" style="color:var(--gold)">← на сайт парку</a></p>';
+        track('Миколай: оплачено',{amount:s.amount/100});fb('track','Purchase',{value:s.amount/100,currency:'UAH'});
+      } else if(['processing','created','hold'].indexOf(s.status)>=0 && tries++<10){setTimeout(poll,2500);}
+      else{t.innerHTML='<h2>Оплата не пройшла</h2><p>Місце не заброньоване. Спробуйте ще раз.</p><p><a href="/mykolai" style="color:var(--gold)">Обрати час знову</a></p>';}
+    }).catch(function(){t.innerHTML='<p>Не вдалося перевірити оплату. Подзвоніть 066 840 81 35.</p>'});})();
+    return true;}
+  if(!checkReturn()) load();
+})();
+</script>
+</body>
+</html>
