@@ -10,8 +10,9 @@ module.exports = async (req, res) => {
   const days = {};
   for (const x of list) {
     const p = String(x.reference).split('-'), d = p[1];
-    const D = days[d] || (days[d] = { orders: 0, sum: 0, a: 0, k: 0, s: 0, myk: [], plain: [] });
     const dest = String(x.destination || '');
+    if (/^ТЕСТ/.test(dest)) continue; // тестові покупки за 1 грн не рахуємо
+    const D = days[d] || (days[d] = { orders: 0, sum: 0, a: 0, k: 0, s: 0, myk: [], plain: [] });
     const o = { ref: p[3].toUpperCase(), time: p[2] === '0000' ? '' : p[2].slice(0, 2) + ':' + p[2].slice(2), dest, sum: x.amount / 100,
       a: num(dest, /(\d+) дор\./), k: num(dest, /(\d+) діт\./), s: num(dest, /(\d+) до 120/) };
     D.orders++; D.sum += o.sum; D.a += o.a; D.k += o.k; D.s += o.s;

@@ -645,11 +645,13 @@ fbq('init','1653307293033637');fbq('track','PageView');
   var v=document.getElementById('bg-video'),hc=document.getElementById('hero-content'),ov=document.getElementById('hero-overlay'),s2=document.getElementById('section-2'),sc=document.getElementById('scroll-container'),bar=document.getElementById('topbar');
   var portrait=window.matchMedia('(max-aspect-ratio: 1/1)').matches;
   v.poster=portrait?'/video/z3/hero_v.jpg':'/video/z3/hero_h.jpg';
-  v.src=portrait?'/video/z3/hero_v.mp4':'/video/z3/hero_h.mp4';
   var ready=false,target=0,cur=0,lock=false;
   v.addEventListener('loadedmetadata',function(){ready=true;tick();});
-  v.load();
-  var p0=v.play&&v.play();if(p0&&p0.then)p0.then(function(){v.pause()}).catch(function(){});
+  function startHero(){if(v.src)return;v.src=portrait?'/video/z3/hero_v.mp4':'/video/z3/hero_h.mp4';v.load();
+    var p0=v.play&&v.play();if(p0&&p0.then)p0.then(function(){v.pause()}).catch(function(){});}
+  // відео вантажимо після того, як сторінка вже показалась — сайт відкривається швидше
+  if(document.readyState==='complete')startHero();else window.addEventListener('load',startHero);
+  setTimeout(startHero,2500);
   function seek(){if(!ready||!v.duration)return;if(Math.abs(target-cur)<0.04){lock=false;return;}lock=true;cur=target;
     if('requestVideoFrameCallback' in v){v.requestVideoFrameCallback(function(){lock=false;seek();});}else{v.addEventListener('seeked',function(){lock=false;seek();},{once:true});}
     v.currentTime=cur;}
