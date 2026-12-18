@@ -175,7 +175,7 @@ mixpanel.init("c41c1dcff5cba9cc97cb7d909ecb5eec",{api_host:"https://api-eu.mixpa
     if(on&&D){var hrs={};D.slots.forEach(function(s){(hrs[s.t.slice(0,2)]=hrs[s.t.slice(0,2)]||[]).push(s)});
       $('slots').innerHTML=Object.keys(hrs).map(function(h){return '<div class="hr">'+h+':00</div><div class="slots">'+hrs[h].map(function(s){return '<button type="button" class="slot" data-t="'+s.t+'" aria-pressed="'+(S.time===s.t)+'"'+(s.free?'':' disabled')+'>'+s.t+'</button>'}).join('')+'</div>'}).join('');
       var fr=D.slots.filter(function(s){return s.free}).length;$('left').textContent=fr?('Вільно '+fr+' з '+D.slots.length+' зустрічей на цей день'):'На цей день усі зустрічі зайняті — оберіть інший день';}
-    if(D){var P=D.prices,tot=S.q.adults*P.adult+S.q.kids*P.child+S.q.gifts*500,base=S.q.adults*P.adultBase+S.q.kids*P.childBase+S.q.gifts*500;$('total').textContent=tot+' грн';$('save').textContent='економія '+(base-tot)+' грн · '+D.short+(on&&S.time?' · Миколай '+S.time:'');}
+    if(D){var P=D.prices,tot=S.q.adults*P.adult+S.q.kids*P.child+S.q.gifts*500,base=S.q.adults*P.adultBase+S.q.kids*P.childBase+S.q.gifts*500;$('total').textContent=tot+' грн';$('save').textContent='економія '+(base-tot)+' грн · '+D.short+(on&&S.time?' · Миколай '+S.time:'');if(new URLSearchParams(location.search).get('test')){$('total').textContent='1 грн';$('save').textContent='ТЕСТ · замість '+tot+' грн · '+D.short;}}
   }
   function load(){fetch('/api/slots').then(function(r){return r.json()}).then(function(d){S.data=d;
     var qd=new URLSearchParams(location.search).get('day');if(qd&&d.days.some(function(x){return x.date===qd}))S.day=qd;
