@@ -138,7 +138,7 @@ fbq('init','1653307293033637');fbq('track','PageView');
   <section class="card" id="c4">
     <h2><b>4</b>Куди надіслати квиток</h2>
     <label for="name">Ім’я</label><input type="text" id="name" autocomplete="name" placeholder="Олена">
-    <label for="phone">Телефон</label><input type="tel" id="phone" autocomplete="tel" placeholder="+380 __ ___ __ __">
+    <label for="phone">Телефон</label><input type="tel" id="phone" autocomplete="tel" value="+380 " placeholder="+380 __ ___ __ __">
     <label for="email">Пошта — надішлемо туди квитки з QR</label><input type="email" id="email" autocomplete="email" inputmode="email" placeholder="olena@gmail.com">
     <div class="err" id="err" role="alert"></div>
     <div class="trust"><span>Apple Pay</span><span>Google Pay</span><span>будь-яка картка</span><span>оплата через monobank</span></div>
@@ -191,7 +191,8 @@ mixpanel.init("c41c1dcff5cba9cc97cb7d909ecb5eec",{api_host:"https://api-eu.mixpa
     var m=$('wantM').checked;
     if(m&&!S.time){$('err').textContent='Оберіть час у Миколая або вимкніть зустріч';$('c3').scrollIntoView({behavior:'smooth',block:'center'});return;}
     if(m&&S.q.kids+S.q.small<1){$('err').textContent='До Миколая — з дітьми: додайте дитину';return;}
-    if($('name').value.trim().length<2||$('phone').value.replace(/\D/g,'').length<9){$('err').textContent='Вкажіть ім’я і телефон';$('c4').scrollIntoView({behavior:'smooth',block:'center'});$('name').focus();return;}
+    var ph=$('phone');ph.value=ph.value.replace(/^\+380\s*0(\d{9})$/,'+380$1').replace(/^\+380\s*\+?380/,'+380');
+    if($('name').value.trim().length<2||ph.value.replace(/\D/g,'').length<10){$('err').textContent='Вкажіть ім’я і телефон';$('c4').scrollIntoView({behavior:'smooth',block:'center'});$('name').focus();return;}
     if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test($('email').value.trim())){$('err').textContent='Вкажіть пошту — туди прийде квиток';$('c4').scrollIntoView({behavior:'smooth',block:'center'});$('email').focus();return;}
     var body={date:S.day,time:m?S.time:'',adults:S.q.adults,kids:S.q.kids,small:S.q.small,name:$('name').value,phone:$('phone').value,email:$('email').value,gifts:m?S.q.gifts:0,child:$('child').value};
     var tot=parseInt($('total').textContent,10)||0;
