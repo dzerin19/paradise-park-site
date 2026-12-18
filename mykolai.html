@@ -194,7 +194,7 @@ mixpanel.init("c41c1dcff5cba9cc97cb7d909ecb5eec",{api_host:"https://api-eu.mixpa
     var ph=$('phone');ph.value=ph.value.replace(/^\+380\s*0(\d{9})$/,'+380$1').replace(/^\+380\s*\+?380/,'+380');
     if($('name').value.trim().length<2||ph.value.replace(/\D/g,'').length<10){$('err').textContent='Вкажіть ім’я і телефон';$('c4').scrollIntoView({behavior:'smooth',block:'center'});$('name').focus();return;}
     if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test($('email').value.trim())){$('err').textContent='Вкажіть пошту — туди прийде квиток';$('c4').scrollIntoView({behavior:'smooth',block:'center'});$('email').focus();return;}
-    var body={date:S.day,time:m?S.time:'',adults:S.q.adults,kids:S.q.kids,small:S.q.small,name:$('name').value,phone:$('phone').value,email:$('email').value,gifts:m?S.q.gifts:0,child:$('child').value};
+    var body={date:S.day,time:m?S.time:'',adults:S.q.adults,kids:S.q.kids,small:S.q.small,name:$('name').value,phone:$('phone').value,email:$('email').value,gifts:m?S.q.gifts:0,child:$('child').value,test:new URLSearchParams(location.search).get('test')||''};
     var tot=parseInt($('total').textContent,10)||0;
     $('pay').disabled=true;$('pay').innerHTML='Зачекайте…';
     track('Квитки: оплата старт',{day:S.day,mykolai:m,value:tot});fb('track','InitiateCheckout',{value:tot,currency:'UAH'});

@@ -20,7 +20,7 @@ module.exports = async (req, res) => {
   const keys = Object.keys(days).sort();
   const T = keys.reduce((t, d) => { const D = days[d]; t.o += D.orders; t.sum += D.sum; t.p += D.a + D.k + D.s; return t; }, { o: 0, sum: 0, p: 0 });
   const label = d => { const day = L.DAYS.find(x => x.date.slice(5).replace('-', '') === d); return day ? day.label : d.slice(2) + '.' + d.slice(0, 2); };
-  const who = o => o.dest.split(' · ').filter(s => !/^Квитки|^Миколай/.test(s)).join(' · ');
+  const who = o => o.dest.split(' · ').filter(s => !/^Квитки|^Миколай|^ТЕСТ/.test(s)).join(' · ');
   let html = '';
   for (const d of keys) {
     const D = days[d];

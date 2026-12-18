@@ -33,12 +33,14 @@ module.exports = async (req, res) => {
     const ref = (time ? 'MK-' : 'TK-') + L.key(day.date, time) + '-' + crypto.randomBytes(3).toString('hex');
     const dd = day.date.slice(8) + '.' + day.date.slice(5, 7);
     const P = L.pricesFor(day.date);
-    const total = adults * P.adult + kids * P.child + gifts * L.GIFT;
+    const test = !!process.env.ADMIN_KEY && String(b.test || '') === process.env.ADMIN_KEY;
+    const total = test ? 1 : adults * P.adult + kids * P.child + gifts * L.GIFT;
     const who = `${adults} дор.` + (kids ? ` + ${kids} діт.` : '') + (small ? ` + ${small} до 120 см` : '') + (gifts ? ` · Подарунок з мішка ×${gifts}` : '');
-    const dest = clean(`Квитки ${dd}${time ? ' · Миколай о ' + time : ''} · ${who} · ${name} ${phone} ${email}${child ? ' · ' + child : ''}`, 250);
+    const dest = clean(`${test ? 'ТЕСТ 1 грн · ' : ''}Квитки ${dd}${time ? ' · Миколай о ' + time : ''} · ${who} · ${name} ${phone} ${email}${child ? ' · ' + child : ''}`, 250);
     const basket = [{ name: `Вхід дорослий ${dd} (−10% онлайн)`, qty: adults, sum: P.adult * 100, total: adults * P.adult * 100, code: 'ADULT', unit: 'шт.' }];
     if (kids) basket.push({ name: `Вхід дитячий ${dd} (−10% онлайн)`, qty: kids, sum: P.child * 100, total: kids * P.child * 100, code: 'CHILD', unit: 'шт.' });
     if (gifts) basket.push({ name: 'Подарунок з мішка Миколая', qty: gifts, sum: L.GIFT * 100, total: gifts * L.GIFT * 100, code: 'GIFT', unit: 'шт.' });
+    if (test) basket.splice(0, basket.length, { name: 'Тестовий квиток', qty: 1, sum: 100, total: 100, code: 'TEST', unit: 'шт.' });
     const host = req.headers['x-forwarded-host'] || req.headers.host || 'parkparadise.com.ua';
     const inv = await L.mono('/invoice/create', {
       method: 'POST',
