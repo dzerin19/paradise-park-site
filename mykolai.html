@@ -88,6 +88,10 @@ input:focus{border-color:var(--night);outline:none}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:24px 0}
 footer a{color:var(--ink);font-weight:700}
 .logo .lg{position:static!important;inset:auto!important;opacity:1!important;object-fit:cover;width:34px!important;height:34px!important;border-radius:50%;margin-right:10px;flex:none;box-shadow:0 0 0 2px rgba(246,201,69,.55)}@media(max-width:420px){.logo .lg{width:30px!important;height:30px!important;margin-right:7px}#hnav .logo,.bar .logo{font-size:19px}}
+.scta,.prebar{display:flex;gap:10px}.scta{margin-top:20px}.g,.m{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:16px;font-weight:800;font-size:17px;text-decoration:none}.g{background:var(--gold);color:var(--night);flex:1.5}.m{border:2px solid currentColor;flex:1}.scta{max-width:460px}
+.bar.off{visibility:hidden}.bar .prebar{display:none}.bar.pre .prebar{display:flex}.bar.pre .wrap:not(.prebar){display:none}.seg .nav{margin-bottom:40px}.segc h2{margin-bottom:14px;font-size:22px}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sg figure{margin:0}.sg img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:var(--night)}.sg b{display:block;font-weight:800;font-size:15px;line-height:1.25;margin-top:8px}.sg small{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-top:2px}
+.sq{margin-top:16px;background:#F1EFE8;border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.45}.sq b{display:block;font-weight:800}.sq span{color:var(--mute)}#c1{scroll-margin-top:12px}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -98,22 +102,33 @@ fbq('init','1653307293033637');fbq('track','PageView');
 </head>
 <body>
 <script>
-/* Лендінги під ролики: /mykolai?s=sviato|dity|kumy|tato|hlopets|podruhy|babusi|hosti */
+/* Лендінги під ролики: /kvytky?s=sviato|dity|kumy|tato|hlopets|podruhy|babusi|hosti */
 window.SEG=(function(){var M={
-sviato:{v:'misiats',b:'Свято, яке ти пропустив',h:'Новий рік на роботі? <em>Зроби собі свято</em>',p:'Вечір серед вогнів, музика, глінтвейн біля вогню і фотки, яких у тебе ще немає. 15 хвилин від Ужгорода, з 16:00 до 21:00.',q:{adults:2,kids:0}},
-dity:{v:'zhyrafy',b:'Замість телефона — казка',h:'Діти третій день у телефонах? <em>Поїхали в казку</em>',p:'Тюбінг на Сніжці (50 грн за спуск), дитячий простір, олені, жирафи й потяг серед вогнів. Діти гасають, а ви — з гарячими вафлями.',q:{adults:2,kids:2}},
-kumy:{v:'vohon',b:'Збирай своїх',h:'До вас чи до нас? <em>У Paradise Park</em>',p:'Шашлик, бограч, глінтвейн біля вогню, музика — а діти на тюбінгу. Вечір з кумами, і ніхто не миє посуд.',q:{adults:4,kids:2}},
-tato:{v:'potiah',b:'Обіцяв — виконуй',h:'Обіцяв дітям свято? <em>Ще встигаєш</em>',p:'Тюбінг, фотозони, величезна територія у вогнях. Дітям — захват, вам — глінтвейн і гарячі вафлі. 15 хвилин від Ужгорода.',q:{adults:2,kids:2}},
-hlopets:{v:'hoidalky',b:'Готовий план побачення',h:'Здивуй її <em>вечором серед вогнів</em>',p:'Гойдалки в сяючій лаванді, золотий місяць, глінтвейн біля вогню і спуск на тюбінгу удвох. Вона буде в захваті.',q:{adults:2,kids:0}},
-podruhy:{v:'lavanda',b:'Фотки, яких ще нема',h:'Дівчата, <em>їдемо по фотки</em>',p:'Сяюча лаванда, гойдалки, місяць, арки з вогнів — купа фотозон. А ще глінтвейн, музика і танці. Хто плюсує?',q:{adults:3,kids:0}},
-babusi:{v:'oleni',b:'Пенсійний квиток — 270 грн',h:'Онуки в гостях? <em>Везіть у казку</em>',p:'Онуки — на тюбінгу й біля оленів, а ви неспішно гуляєте серед вогнів і пригощаєтеся гарячими вафлями. Пенсійний квиток — зі знижкою.',q:{adults:0,kids:2,pens:2}},
-hosti:{v:'verby',b:'Вечір на Закарпатті',h:'Замок бачили? <em>А тепер — вечір у вогнях</em>',p:'Paradise Park — 15 хвилин від Ужгорода по М06. Вогні, сяюча лаванда, фотозони, бограч на вогні і глінтвейн. З 16:00 до 21:00.',q:{adults:2,kids:0}}
+sviato:{v:'misiats',b:'Свято ще попереду',h:'Новий рік минув на роботі? <em>Зроби собі свято</em>',p:'Один вечір у колі друзів: вогні, музика, глінтвейн. 15 хвилин від Ужгорода, щодня з 16:00 до 21:00.',t:'Твоє свято',i:[['misiats','Золотий місяць','фотозона в теплиці'],['vohon','Глінтвейн біля вогню','погрітися й видихнути'],['santa','Санта із саксофоном','музика й гарний кадр'],['lavanda','Сяюча лаванда','ціле поле вогнів']],f:['Не встигну після роботи?','Встигнеш: вхід до 20:00, вогні до 21:00.'],q:{adults:2,kids:0}},
+dity:{v:'zhyrafy',b:'Замість телефона — казка',h:'Діти третій день у телефонах? <em>Поїхали в казку</em>',p:'Вони катаються на тюбінгу, ви їсте шашлик з бограчем. 15 хвилин від Ужгорода, щодня з 16:00 до 21:00.',t:'Поки телефон у кишені',i:[['tub','Тюбінг на Сніжці','50 грн за спуск'],['zhyrafy','Жирафи й олені з вогнів','вищі за тата'],['potiah','Потяг, що світиться','перше, куди побіжать малі'],['bogr','Бограч і шашлик','поки діти катаються']],f:['А менші діти?','До 120 см вхід безкоштовний. Є теплиця, де можна погрітися.'],q:{adults:2,kids:2}},
+kumy:{v:'vohon',b:'Збирай своїх',h:'До вас чи до нас? <em>У Парадайз!</em>',p:'Мангал, бограч, музика, діти на тюбінгу — і ніхто не миє посуд. 15 хвилин від Ужгорода, щодня з 16:00 до 21:00.',t:'Кожному своє',i:[['gril','Кумам — мангал','шашлик і бограч'],['vohon','Усім — глінтвейн','біля живого вогню'],['misiats','Дівчатам — фотозони','місяць, арки, гойдалки'],['tub','Дітям — тюбінг','50 грн за спуск']],f:['Нас багато, як купити?','Одним замовленням на всіх. Кожному прийде свій QR. Діти до 120 см — безкоштовно.'],q:{adults:4,kids:2}},
+tato:{v:'potiah',b:'Обіцяв дітям?',h:'Обіцяв дітям? <em>Ще встигаєш</em>',p:'Бронювати нічого не треба: сідаєте в машину — і за 15 хвилин від Ужгорода ви в казці. Щодня з 16:00 до 21:00.',t:'План супер-тата',i:[['tub','Тюбінг','50 грн за спуск'],['vedmid','Ведмідь у подарунку','вищий за вас'],['zhyrafy','Велика територія','гуляйте скільки хочете'],['gril','Вам — шашлик','і глінтвейн для мами']],f:['Треба бронювати?','Ні. Квиток онлайн або на касі. Діти до 120 см — безкоштовно.'],q:{adults:2,kids:2}},
+hlopets:{v:'hoidalky',b:'Готовий план побачення',h:'Не кіно і не кафе. <em>Здивуй її</em>',p:'Забираєш о 17:00, кажеш «сюрприз» — і за 15 хвилин від Ужгорода ви серед вогнів. Парк працює до 21:00.',t:'План на вечір',i:[['lavanda','Гойдалки в лаванді','почніть звідси'],['misiats','Золотий місяць','її нове фото профілю'],['vohon','Глінтвейн удвох','біля вогню'],['tub','Тюбінг на десерт','спуск удвох, 50 грн']],f:['Що їй сказати?','Одягнутися тепло. Решта — сюрприз.'],q:{adults:2,kids:0}},
+podruhy:{v:'lavanda',b:'Хто плюсує?',h:'Нема що викласти? <em>Їдемо по фотки</em>',p:'Лаванда світиться, гойдалки, місяць, арки — і глінтвейн з музикою. 15 хвилин від Ужгорода, щодня з 16:00 до 21:00.',t:'Ваші кадри',i:[['misiats','Золотий місяць','фотозона в теплиці'],['verba','Верба, що міняє колір','щохвилини нове фото'],['budynok','Будиночок з вогнів','можна зайти'],['arky','Арки з кулями','найкраще у повний зріст']],f:['Коли найкраще світло?','Після 17:00, коли стемніє. Одягайте світле — на вогнях виглядає найкраще.'],q:{adults:3,kids:0}},
+babusi:{v:'oleni',b:'Онуки до неділі',h:'Чим зайняти онуків? <em>Везіть у казку</em>',p:'Малі катаються, а ви неспішно гуляєте серед вогнів. Пенсійний квиток — 300 грн, онлайн ще дешевше. Щодня з 16:00 до 21:00.',t:'І малим, і вам',i:[['tub','Онукам — тюбінг','50 грн за спуск'],['potiah','Потяг, олені, ведмідь','усе світиться'],['waf','Гарячі вафлі','до чаю й розмови'],['santa','Теплиця з фігурами','є де погрітися біля вогню']],f:['Що взяти з собою?','Пенсійне посвідчення — покажете на вході. Онуки до 120 см — безкоштовно. Можна купити й на касі.'],q:{adults:0,kids:2,pens:2}},
+hosti:{v:'verby',b:'Вечір на Закарпатті',h:'Замок бачили? <em>Тепер — вечір у вогнях</em>',p:'Paradise Park: 15 хвилин від Ужгорода по трасі М06. Щодня з 16:00 до 21:00.',t:'Що побачите',i:[['lavanda','Сяюча лаванда','поле вогнів просто неба'],['verba','Верба, що міняє колір','від зеленого до фіолетового'],['bogr','Закарпатський бограч','на живому вогні'],['kulia','Куля, в яку можна зайти','фото на згадку']],f:['Як доїхати?','Траса М06, 15 км від Ужгорода. Тисніть «Маршрут» — навігатор доведе до входу.'],q:{adults:2,kids:0}}
 };var k=new URLSearchParams(location.search).get('s');var x=M[k];if(!x)return null;x.k=k;
+var MAP='https://www.google.com/maps/search/?api=1&query=Paradise+Park+%D0%A2%D0%B8%D0%B9%D0%B3%D0%BB%D0%B0%D1%88';
 document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('header.top');if(!t)return;
+document.body.classList.add('seg');
 var v=t.querySelector('video');if(v){v.poster='/video/z3/t_'+x.v+'.jpg';v.src='/video/z3/t_'+x.v+'.mp4';}
-var b=t.querySelector('.badge');if(b)b.innerHTML='<i></i>'+x.b+' · −10% онлайн';
-var h=t.querySelector('h1');if(h)h.innerHTML=x.h;
-var p=t.querySelector('.in > p');if(p)p.textContent=x.p+' Онлайн на 10% дешевше — і без черги на вході.';
+t.querySelector('.badge').innerHTML='<i></i>'+x.b;t.querySelector('h1').innerHTML=x.h;t.querySelector('.in > p').textContent=x.p;
+t.querySelector('.in').insertAdjacentHTML('beforeend','<div class="scta"><a href="#c1" class="g" data-go>Обрати квитки</a><a class="m" target="_blank" rel="noopener" data-map href="'+MAP+'">Маршрут</a></div>');
+var s=document.createElement('section');s.className='card segc';
+s.innerHTML='<h2>'+x.t+'</h2><div class="sg">'+x.i.map(function(i){return '<figure><img loading="lazy" width="560" height="420" alt="" src="/seg/'+i[0]+'.webp"><figcaption><b>'+i[1]+'</b><small>'+i[2]+'</small></figcaption></figure>'}).join('')+'</div><div class="sq"><b>'+x.f[0]+'</b><span>'+x.f[1]+'</span></div>';
+document.getElementById('c1').before(s);
+document.querySelector('#c2').insertAdjacentHTML('beforeend','<p class="small">Онлайн — на 10% дешевше і без черги на касі. Якщо зручніше, квитки є й на касі при вході.</p>');
+var bar=document.getElementById('bar');bar.classList.add('pre');
+var w=document.createElement('div');w.className='wrap prebar';w.innerHTML='<a class="g" href="#c1" data-go>Обрати квитки</a><a class="m" target="_blank" rel="noopener" data-map href="'+MAP+'">Маршрут</a>';bar.prepend(w);
+var c=document.getElementById('c1');var hc=t.querySelector('.scta');function upd(){bar.classList.toggle('pre',c.getBoundingClientRect().top>innerHeight*.62);bar.classList.toggle('off',hc.getBoundingClientRect().bottom>0)}addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+document.addEventListener('click',function(e){var g=e.target.closest('[data-go]'),m=e.target.closest('[data-map]');
+if(g){e.preventDefault();c.scrollIntoView({behavior:'smooth',block:'start'});try{mixpanel.track('Лендінг: обрати квитки',{segment:k})}catch(_){}}
+if(m){try{mixpanel.track('Маршрут',{segment:k,place:'landing'})}catch(_){}try{fbq('track','FindLocation',{content_category:k})}catch(_){}}});
 try{mixpanel.register({segment:k})}catch(e){}});return x;})();
 </script>
 <header class="top">
