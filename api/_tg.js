@@ -53,7 +53,7 @@ async function notifyPaid({ ref, destination, amount }) {
   if (!on() || !(await once(ref))) return;
   const t = sum([{ destination, amount: amount * 100 }]), seg = String(destination).split(' · ');
   const phoneAt = seg.find(s => /\+?\d{9,}/.test(s)) || '', name = phoneAt.replace(/\s*\+?\d{9,}.*$/, '');
-  let text = `${/^ТЕСТ/.test(destination) ? '🧪 Тестова оплата' : '✅ Нова оплата'} <b>${money(amount)}</b>\n${parts(t)}${name ? '\n' + esc(name) : ''}\nКод ${ref.split('-').pop().toUpperCase()}`;
+  let text = `${/^ТЕСТ/.test(destination) ? '🧪 Тестова оплата' : '✅ Нова оплата'} <b>${money(amount)}</b>\n${parts(t)}${/пн–пт/.test(destination) ? ' · будні' : ''}${name ? '\n' + esc(name) : ''}\nКод ${ref.split('-').pop().toUpperCase()}`;
   const day = await report('today').catch(() => '');
   if (day) text += '\n\n' + day;
   await Promise.all((await chats()).map(id => send(id, text)));

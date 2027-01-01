@@ -1,18 +1,24 @@
-// Загальний онлайн-квиток: один вхід у будь-який день роботи парку до кінця сезону (VALID_TO).
-// Продаж зі знижкою −10% — до SALE_END. Оплата — monobank acquiring. У номері TK-MMDD-… MMDD — день покупки.
-const SALE_END = Date.parse('2027-01-03T23:59:59+02:00');
+// Онлайн-квитки без дати: один вхід до кінця сезону (VALID_TO), ціна −10% від каси.
+// До 3 січня — один квиток за святковою ціною. З TWO_FROM — два: «Будь-який день» і дешевший «Будній» (пн–пт).
+// Номер TK-MMDD-0000-… (будь-який день) або TK-MMDD-0001-… (будній); MMDD — день покупки.
+const TWO_FROM = Date.parse('2027-01-04T00:00:00+02:00');
+const SALE_END = Date.parse('2027-02-28T20:00:00+02:00');
 const VALID_TO = Date.parse('2027-02-28T23:59:59+02:00');
-const VALID_TEXT = 'Будь-який день до 28 лютого';
+const isWeek = ref => /^TK-(?!12)\d{4}-0001-/.test(String(ref || ''));
+const validText = ref => isWeek(ref) ? 'Будній день (пн–пт) до 28 лютого' : 'Будь-який день до 28 лютого';
+const typesNow = () => Date.now() >= TWO_FROM ? ['week', 'any'] : ['any'];
+const isWeekend = (t = Date.now()) => ['Sat', 'Sun'].includes(new Date(t).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'Europe/Kyiv' }));
 const isOpen = ref => /^TK-(?!12)/.test(String(ref || '')); // грудневі квитки були на конкретний день
 const DAYS = [];
 const MYK = false;
 const STEP = 10;           // хвилин на родину (для Миколая)
 const CAP = 1;
 const BREAK_AT = 50;
-const BASE = { adult: 450, child: 300, pens: 300 }; // святкові дні
+const BASES = { any: { adult: 450, child: 300, pens: 300 }, week: { adult: 350, child: 250, pens: 250 } }; // каса: вихідні та святкові / будні
 const UBD_SHARE = 0.5;     // УБД −50% від дорослого, без додаткових −10%
 const DISCOUNT = 0.10;
-function pricesFor(date) {
+function pricesFor(type) {
+  const BASE = BASES[type] || BASES.any;
   const on = v => Math.round(v * (1 - DISCOUNT));
   return { adult: on(BASE.adult), child: on(BASE.child), pens: on(BASE.pens), ubd: Math.round(BASE.adult * UBD_SHARE),
     adultBase: BASE.adult, childBase: BASE.child, pensBase: BASE.pens, ubdBase: BASE.adult, discount: DISCOUNT };
@@ -69,4 +75,4 @@ function countBySlot(list) {
   return c;
 }
 const GIFT = 500;
-module.exports = { SALE_END, VALID_TO, VALID_TEXT, isOpen, GIFT, MYK, parseWho, dayName, DAYS, STEP, CAP, pricesFor, MAX, slotsOf, slotStart, key, mono, paidOrders, countBySlot };
+module.exports = { SALE_END, VALID_TO, validText, isWeek, isWeekend, typesNow, isOpen, GIFT, MYK, parseWho, dayName, DAYS, STEP, CAP, pricesFor, MAX, slotsOf, slotStart, key, mono, paidOrders, countBySlot };

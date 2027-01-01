@@ -5,9 +5,9 @@
 <link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Квитки −10% онлайн до 3 січня · Paradise Park</title>
-<meta name="description" content="Квитки в Paradise Park онлайн на 10% дешевше, якщо купити до 3 січня. Приходьте в будь-який день до 28 лютого: вечір серед вогнів з 16:00 до 21:00, 15 км від Ужгорода.">
-<meta property="og:title" content="Квитки −10% онлайн до 3 січня · Paradise Park">
+<title>Квитки −10% онлайн · Paradise Park</title>
+<meta name="description" content="Квитки в Paradise Park онлайн на 10% дешевше, ніж на касі. Дату обирати не треба, квиток діє до 28 лютого: вечір серед вогнів з 16:00 до 21:00, 15 км від Ужгорода.">
+<meta property="og:title" content="Квитки −10% онлайн · Paradise Park">
 <meta property="og:description" content="Онлайн на 10% дешевше. QR-квиток одразу на пошту.">
 <meta property="og:image" content="https://parkparadise.com.ua/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://parkparadise.com.ua/mykolai">
@@ -37,6 +37,7 @@ h1 em{font-style:italic;color:var(--gold)}
 .card h2 b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--night);color:var(--gold);font-size:13px}
 .hint{color:var(--mute);font-size:14px;margin:0 0 14px}
 .days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#types{grid-template-columns:1fr 1fr;margin:14px 0 12px}#types.hide{display:none}
 .day{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 6px;text-align:center;cursor:pointer;color:var(--ink);transition:.15s}
 .day b{display:block;font:800 18px var(--sans)}.day small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .day[aria-pressed=true]{border-color:var(--night);background:var(--night);color:#fff}.day[aria-pressed=true] small{color:var(--gold)}
@@ -135,9 +136,9 @@ try{mixpanel.register({segment:k})}catch(e){}});return x;})();
   <video autoplay muted loop playsinline poster="/video/z3/t_verby.jpg" src="/video/z3/t_verby.mp4"></video>
   <div class="wrap in">
     <div class="nav"><a class="logo" href="/" style="display:inline-flex;align-items:center"><img class="lg" src="/logo.webp" width="34" height="34" alt="">Paradise<span>.</span>Park</a><a class="b" href="/">← на сайт</a></div>
-    <span class="badge"><i></i>−10% онлайн · до 3 січня</span>
-    <h1>Вечір у Раю <em>у будь-який день</em></h1>
-    <p>Один квиток — увесь вечір серед вогнів, у будь-який день до 28 лютого, з 16:00 до 21:00. Онлайн на 10% дешевше, ніж на касі, і без черги: QR прийде на пошту за хвилину.</p>
+    <span class="badge"><i></i>−10% онлайн</span>
+    <h1>Вечір у Раю <em>серед вогнів</em></h1>
+    <p>Один квиток — увесь вечір серед вогнів, квиток діє до 28 лютого, з 16:00 до 21:00. Онлайн на 10% дешевше, ніж на касі, і без черги: QR прийде на пошту за хвилину.</p>
   </div>
 </header>
 
@@ -146,7 +147,8 @@ try{mixpanel.register({segment:k})}catch(e){}});return x;})();
 
   <section class="card" id="c1">
     <h2><b>1</b>Квитки</h2>
-    <p class="hint">Приходьте в будь-який день до 28 лютого, з 16:00 до 21:00. Один квиток — один вхід на весь вечір. Ціни вже зі знижкою 10%.</p>
+    <div class="days hide" id="types"></div>
+    <p class="hint" id="thint">Приходьте в будь-який день до 28 лютого, з 16:00 до 21:00. Один квиток — один вхід на весь вечір. Ціни вже зі знижкою 10%.</p>
     <div class="row"><div class="t"><b>Дорослий</b><small><span id="pa">—</span> грн<s id="pab"></s></small></div><div class="step" data-k="adults"><button type="button" aria-label="Менше">−</button><output>2</output><button type="button" aria-label="Більше">+</button></div></div>
     <div class="row"><div class="t"><b>Дитина від 120 см</b><small><span id="pc">—</span> грн<s id="pcb"></s></small></div><div class="step" data-k="kids"><button type="button" aria-label="Менше">−</button><output>1</output><button type="button" aria-label="Більше">+</button></div></div>
     <div class="row"><div class="t"><b>Пенсіонер</b><small><span id="pp">—</span> грн<s id="ppb"></s> · посвідчення на вході</small></div><div class="step" data-k="pens"><button type="button" aria-label="Менше">−</button><output>0</output><button type="button" aria-label="Більше">+</button></div></div>
@@ -186,27 +188,31 @@ mixpanel.init("c41c1dcff5cba9cc97cb7d909ecb5eec",{api_host:"https://api-eu.mixpa
   function track(n,p){try{mixpanel.track(n,p||{})}catch(e){}}
   var MAX={adults:8,kids:6,pens:8,ubd:8,small:6};
   function render(){
-    var P=S.data&&S.data.prices;if(!P)return;
+    var D=S.data;if(!D||!D.types)return;var X=D.types.filter(function(t){return t.id===S.type})[0]||D.types[0],P=X.prices;S.type=X.id;
+    $('types').classList.toggle('hide',D.types.length<2);
+    $('types').innerHTML=D.types.map(function(t){return '<button type="button" class="day" data-type="'+t.id+'" aria-pressed="'+(t.id===S.type)+'"><b>'+(t.id==='week'?'Будній':'Будь-який день')+'</b><small>'+(t.id==='week'?'пн–пт':'з вихідними')+' · '+t.prices.adult+' грн</small></button>'}).join('');
+    $('thint').textContent=(S.type==='week'?'Приходьте в будь-який будній день (пн–пт) до 28 лютого':'Приходьте в будь-який день до 28 лютого')+', з 16:00 до 21:00. Один квиток — один вхід на весь вечір. Ціни вже зі знижкою 10%.';
     $('pa').textContent=P.adult;$('pab').textContent=P.adultBase;$('pc').textContent=P.child;$('pcb').textContent=P.childBase;$('pp').textContent=P.pens;$('ppb').textContent=P.pensBase;$('pu').textContent=P.ubd;$('pub').textContent=P.ubdBase;
     document.querySelectorAll('.step').forEach(function(st){var k=st.dataset.k,v=S.q[k];st.querySelector('output').textContent=v;var b=st.querySelectorAll('button');b[0].disabled=v<=0;b[1].disabled=v>=MAX[k];});
     var tot=S.q.adults*P.adult+S.q.kids*P.child+S.q.pens*P.pens+S.q.ubd*P.ubd,base=S.q.adults*P.adultBase+S.q.kids*P.childBase+S.q.pens*P.pensBase+S.q.ubd*P.ubdBase;
     $('total').textContent=tot+' грн';$('save').textContent='економія '+(base-tot)+' грн';
     if(new URLSearchParams(location.search).get('test')){$('total').textContent='1 грн';$('save').textContent='ТЕСТ · замість '+tot+' грн';}
   }
-  function load(){fetch('/api/slots').then(function(r){return r.json()}).then(function(d){S.data=d;
+  function load(){fetch('/api/slots').then(function(r){return r.json()}).then(function(d){S.data=d;if(!S.type)S.type=d.types.length>1&&!d.weekend?'week':'any';
     if(!d.online)$('err').textContent='Онлайн-оплата тимчасово недоступна. Квитки — на касі, питання — 066 840 81 35.';
-    else if(!d.open){$('err').textContent='Онлайн-продаж зі знижкою завершився. Квитки — на касі парку, щодня з 16:00.';$('pay').disabled=true;}
+    else if(!d.open){$('err').textContent='Онлайн-продаж цього сезону завершився.';$('pay').disabled=true;}
     render();}).catch(function(){$('err').textContent='Не вдалося завантажити. Подзвоніть 066 840 81 35.'});}
   document.querySelectorAll('.step').forEach(function(st){var bs=st.querySelectorAll('button');bs[0].onclick=function(){S.q[st.dataset.k]--;render()};bs[1].onclick=function(){S.q[st.dataset.k]++;render()};});
+  $('types').addEventListener('click',function(e){var b=e.target.closest('[data-type]');if(!b)return;S.type=b.dataset.type;render();track('Квитки: вид',{type:S.type});});
   $('pay').addEventListener('click',function(){$('err').textContent='';
     if(S.q.adults+S.q.kids+S.q.pens+S.q.ubd<1){$('err').textContent='Додайте щонайменше один квиток';return;}
     var ph=$('phone');ph.value=ph.value.replace(/^\+380\s*0(\d{9})$/,'+380$1').replace(/^\+380\s*\+?380/,'+380');
     if($('name').value.trim().length<2||ph.value.replace(/\D/g,'').length<10){$('err').textContent='Вкажіть ім’я і телефон';$('c4').scrollIntoView({behavior:'smooth',block:'center'});$('name').focus();return;}
     if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test($('email').value.trim())){$('err').textContent='Вкажіть пошту — туди прийде квиток';$('c4').scrollIntoView({behavior:'smooth',block:'center'});$('email').focus();return;}
-    var body={adults:S.q.adults,kids:S.q.kids,pens:S.q.pens,ubd:S.q.ubd,small:S.q.small,name:$('name').value,phone:$('phone').value,email:$('email').value,test:new URLSearchParams(location.search).get('test')||''};
+    var body={type:S.type,adults:S.q.adults,kids:S.q.kids,pens:S.q.pens,ubd:S.q.ubd,small:S.q.small,name:$('name').value,phone:$('phone').value,email:$('email').value,test:new URLSearchParams(location.search).get('test')||''};
     var tot=parseInt($('total').textContent,10)||0;
     $('pay').disabled=true;$('pay').innerHTML='Зачекайте…';
-    track('Квитки: оплата старт',{value:tot});fb('track','InitiateCheckout',{value:tot,currency:'UAH'});
+    track('Квитки: оплата старт',{value:tot,type:S.type});fb('track','InitiateCheckout',{value:tot,currency:'UAH'});
     fetch('/api/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
       if(!x.ok||!x.j.pageUrl)throw new Error(x.j.error||'Помилка');
       try{localStorage.setItem('pp_inv',x.j.invoiceId);}catch(e){}
@@ -217,7 +223,7 @@ mixpanel.init("c41c1dcff5cba9cc97cb7d909ecb5eec",{api_host:"https://api-eu.mixpa
   function saved(){try{return JSON.parse(localStorage.getItem('pp_tickets')||'[]')}catch(e){return[]}}
   function guests(t){var d=String(t.destination||''),g=function(re){var m=d.match(re);return m?+m[1]:0},T=[];[[/(\d+) дор\./,'Дорослий'],[/(\d+) діт\./,'Дитина'],[/(\d+) пенс\./,'Пенсіонер'],[/(\d+) УБД/,'УБД']].forEach(function(r){for(var j=g(r[0]);j>0;j--)T.push(r[1])}),out=[];for(var i=1;i<=T.length;i++)out.push({i:i,n:T.length,type:T[i-1]});return {list:out,small:g(/(\d+) до 120/)};}
   function ticketHTML(t){var p=t.ref.split('-'),code=p[3].toUpperCase(),mk=p[0]==='MK',G=guests(t);
-    var MN=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];var head=!mk&&p[1].slice(0,2)!=='12'?'Будь-який день до 28 лютого':(+p[1].slice(2))+' '+MN[+p[1].slice(0,2)-1]+(mk?' · Миколай о '+p[2].slice(0,2)+':'+p[2].slice(2):'');
+    var MN=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];var head=!mk&&p[1].slice(0,2)!=='12'?(p[2]==='0001'?'Будній день (пн–пт) до 28 лютого':'Будь-який день до 28 лютого'):(+p[1].slice(2))+' '+MN[+p[1].slice(0,2)-1]+(mk?' · Миколай о '+p[2].slice(0,2)+':'+p[2].slice(2):'');
     var cards=G.list.map(function(x){return '<div class="ticket"><div class="k">Квиток '+x.i+' / '+x.n+'</div><h3>'+head+'</h3><div class="who">'+x.type+'</div><div class="qr" data-qr="PP:'+t.ref+'/'+x.i+'"></div><div class="code">'+code+'-'+x.i+'</div><div class="dash"></div><p>Один QR — одна людина. Можна переслати кожному його квиток.'+(mk&&x.i===1?' Свій подарунок з ім’ям дитини залиште на касі.':'')+'</p></div>'}).join('');
     return '<div class="tset"><p class="hint" style="margin:14px 0 0">'+head+' · '+G.list.length+' QR'+(G.small?' · малюки до 120 см проходять без квитка':'')+(G.list.length>1?' · гортайте →':'')+'</p><div class="tscroll">'+cards+'</div></div>'}
   function drawQR(root){root.querySelectorAll('[data-qr]').forEach(function(el){if(el.firstChild)return;try{var q=qrcode(0,'M');q.addData(el.dataset.qr);q.make();el.innerHTML=q.createSvgTag({cellSize:5,margin:0,scalable:true});var sv=el.querySelector('svg');sv.setAttribute('width','180');sv.setAttribute('height','180');}catch(e){el.textContent=el.dataset.qr}})}

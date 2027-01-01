@@ -24,6 +24,6 @@ module.exports = async (req, res) => {
     if (any && Date.now() > L.VALID_TO) return res.status(200).json({ ok: false, reason: 'Термін дії квитка минув 28 лютого' });
     const prev = i ? await U.info(ref, i) : null, passed = await U.countFor(ref).catch(() => null);
     if (q.use === '1' && i) { const m = await U.mark(ref, i); if (!m.ok) return res.status(200).json({ ok: false, used: true, at: m.at, reason: `Цей QR уже пройшов о ${m.at}` }); return res.status(200).json({ ok: true, marked: true, at: m.at, server: U.on() }); }
-    res.status(200).json({ ok: true, ref, i, n, type, used: !!prev, usedAt: prev ? prev.at : '', passed, server: U.on(), small: s, any, day: day.slice(2) + '.' + day.slice(0, 2), destination: dest, amount: x.amount / 100 });
+    res.status(200).json({ ok: true, ref, i, n, type, used: !!prev, usedAt: prev ? prev.at : '', passed, server: U.on(), small: s, any, week: L.isWeek(ref), weekendNow: L.isWeekend(), day: day.slice(2) + '.' + day.slice(0, 2), destination: dest, amount: x.amount / 100 });
   } catch (e) { res.status(502).json({ ok: false, reason: 'Немає зв’язку з monobank' }); }
 };

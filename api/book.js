@@ -5,6 +5,7 @@ module.exports = async (req, res) => {
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
   let b = req.body; if (typeof b === 'string') { try { b = JSON.parse(b); } catch { b = {}; } }
   b = b || {};
+  const type = L.typesNow().includes(b.type) ? b.type : 'any';
   const day = { date: new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Kyiv' }) }; // день покупки; квиток загальний
   const time = b.time ? String(b.time) : '';
   const n = (v, mx) => Math.max(0, Math.min(mx, parseInt(v, 10) || 0));
@@ -13,7 +14,7 @@ module.exports = async (req, res) => {
   const email = String(b.email || '').trim().toLowerCase().slice(0, 80);
   const gifts = n(b.gifts, 6);
   const phone = String(b.phone || '').replace(/[^\d+]/g, '').slice(0, 15);
-  if (Date.now() > L.SALE_END) return res.status(400).json({ error: 'Онлайн-продаж зі знижкою завершився. Квитки — на касі парку, щодня з 16:00.' });
+  if (Date.now() > L.SALE_END) return res.status(400).json({ error: 'Онлайн-продаж цього сезону завершився' });
   if (adults + kids + pens + ubd < 1) return res.status(400).json({ error: 'Додайте щонайменше один квиток' });
   if (!L.MYK && (time || gifts)) return res.status(400).json({ error: 'У ці дні запису до Миколая немає' });
   if (name.length < 2 || phone.replace(/\D/g, '').length < 9) return res.status(400).json({ error: 'Вкажіть ім’я і телефон' });
@@ -30,9 +31,9 @@ module.exports = async (req, res) => {
       const counts = L.countBySlot(await L.paidOrders());
       if ((counts[L.key(day.date, time)] || 0) >= L.CAP) return res.status(409).json({ error: 'Цей час у Миколая щойно зайняли — оберіть інший' });
     }
-    const ref = (time ? 'MK-' : 'TK-') + L.key(day.date, time) + '-' + crypto.randomBytes(3).toString('hex');
-    const dd = 'до 28.02, будь-який день';
-    const P = L.pricesFor(day.date);
+    const ref = (time ? 'MK-' : 'TK-') + (type === 'week' ? L.key(day.date, '00:01') : L.key(day.date, time)) + '-' + crypto.randomBytes(3).toString('hex');
+    const dd = type === 'week' ? 'до 28.02, будні пн–пт' : 'до 28.02, будь-який день';
+    const P = L.pricesFor(type);
     const test = !!process.env.ADMIN_KEY && String(b.test || '') === process.env.ADMIN_KEY;
     const total = test ? 1 : adults * P.adult + kids * P.child + pens * P.pens + ubd * P.ubd + gifts * L.GIFT;
     const who = [adults && `${adults} дор.`, kids && `${kids} діт.`, pens && `${pens} пенс.`, ubd && `${ubd} УБД`].filter(Boolean).join(' + ') + (small ? ` + ${small} до 120 см` : '') + (gifts ? ` · Подарунок з мішка ×${gifts}` : '');

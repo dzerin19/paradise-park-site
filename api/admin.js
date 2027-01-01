@@ -13,7 +13,7 @@ module.exports = async (req, res) => {
     const dest = String(x.destination || '');
     if (/^ТЕСТ/.test(dest)) continue; // тестові покупки за 1 грн не рахуємо
     const D = days[d] || (days[d] = { orders: 0, sum: 0, a: 0, k: 0, s: 0, myk: [], plain: [] });
-    const o = { ref: p[3].toUpperCase(), time: p[2] === '0000' ? '' : p[2].slice(0, 2) + ':' + p[2].slice(2), dest, sum: x.amount / 100,
+    const o = { ref: p[3].toUpperCase(), time: p[0] !== 'MK' ? '' : p[2].slice(0, 2) + ':' + p[2].slice(2), dest, sum: x.amount / 100,
       a: num(dest, /(\d+) дор\./), k: num(dest, /(\d+) діт\./) + num(dest, /(\d+) пенс\./) + num(dest, /(\d+) УБД/), s: num(dest, /(\d+) до 120/) };
     D.orders++; D.sum += o.sum; D.a += o.a; D.k += o.k; D.s += o.s;
     (o.time ? D.myk : D.plain).push(o);
@@ -28,7 +28,7 @@ module.exports = async (req, res) => {
     html += `<section><h2>${esc(label(d))}</h2>
 <div class="kpi"><div><b>${D.sum.toLocaleString('uk-UA')} грн</b><small>виручка</small></div><div><b>${D.a + D.k + D.s}</b><small>гостей (${D.a} дор. · ${D.k} пільг./діт. · ${D.s} до 120 см)</small></div><div><b>${D.myk.length}</b><small>з них записані до Миколая</small></div></div>`;
     const all = D.myk.concat(D.plain).sort((a, b) => (a.time || '99').localeCompare(b.time || '99'));
-    html += '<h3>Замовлення</h3><table>' + all.map(o => `<tr><td class="t">${o.time ? '🎅 ' + o.time : '<span class=n>без Миколая</span>'}</td><td>${esc(who(o))}<br><small>${o.sum} грн</small></td><td class="c">${o.ref}</td></tr>`).join('') + '</table>';
+    html += '<h3>Замовлення</h3><table>' + all.map(o => `<tr><td class="t">${o.time ? '🎅 ' + o.time : '<span class=n>' + (/пн–пт/.test(o.dest) ? 'будній' : 'квиток') + '</span>'}</td><td>${esc(who(o))}<br><small>${o.sum} грн</small></td><td class="c">${o.ref}</td></tr>`).join('') + '</table>';
     html += '</section>';
   }
   res.setHeader('Cache-Control', 'no-store');
