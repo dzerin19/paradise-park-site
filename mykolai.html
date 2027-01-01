@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Квитки −10% онлайн · 1–3 січня · Paradise Park</title>
-<meta name="description" content="Квитки в Paradise Park на 1, 2 і 3 січня онлайн на 10% дешевше: дорослий 405 грн, дитячий і пенсійний 270 грн, УБД 225 грн. Вечір серед вогнів з 16:00 до 21:00, 15 км від Ужгорода.">
+<meta name="description" content="Квитки в Paradise Park на 1, 2 і 3 січня онлайн на 10% дешевше. Вечір серед вогнів з 16:00 до 21:00, 15 км від Ужгорода.">
 <meta property="og:title" content="Квитки −10% онлайн · 1–3 січня · Paradise Park">
 <meta property="og:description" content="Онлайн на 10% дешевше. QR-квиток одразу на пошту.">
 <meta property="og:image" content="https://parkparadise.com.ua/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -192,7 +192,7 @@ mixpanel.init("c41c1dcff5cba9cc97cb7d909ecb5eec",{api_host:"https://api-eu.mixpa
   function render(){
     var d=S.data;if(!d)return;var D=day();
     $('days').innerHTML=d.days.map(function(x){var fr=x.slots.filter(function(s){return s.free}).length;
-      var past=Date.parse(x.date+'T20:00:00+02:00')<Date.now();return '<button type="button" class="day" data-d="'+x.date+'" aria-pressed="'+(x.date===S.day)+'"'+(past?' disabled style="opacity:.4"':'')+'><b>'+x.short+'</b><small>'+(past?'минув':x.prices.adult+' грн')+'</small></button>'}).join('');
+      var past=Date.parse(x.date+'T20:00:00+02:00')<Date.now();return '<button type="button" class="day" data-d="'+x.date+'" aria-pressed="'+(x.date===S.day)+'"'+(past?' disabled style="opacity:.4"':'')+'><b>'+x.short+'</b><small>'+(past?'минув':'16:00–21:00')+'</small></button>'}).join('');
     if(D){$('pa').textContent=D.prices.adult;$('pab').textContent=D.prices.adultBase;$('pc').textContent=D.prices.child;$('pcb').textContent=D.prices.childBase;$('pp').textContent=D.prices.pens;$('ppb').textContent=D.prices.pensBase;$('pu').textContent=D.prices.ubd;$('pub').textContent=D.prices.ubdBase;}
     document.querySelectorAll('.step').forEach(function(st){var k=st.dataset.k,v=S.q[k];st.querySelector('output').textContent=v;var b=st.querySelectorAll('button');b[0].disabled=v<=0;b[1].disabled=v>=(k==='gifts'?Math.max(1,S.q.kids+S.q.small):MAX[k]);});
     var on=$('wantM').checked;if(!on)S.q.gifts=0;if(S.q.gifts>S.q.kids+S.q.small)S.q.gifts=S.q.kids+S.q.small;$('myk').classList.toggle('on',on);
