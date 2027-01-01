@@ -1,22 +1,33 @@
-// Онлайн-квитки 18–20.12 (−10%) + запис до Миколая за бажанням. Оплата — monobank acquiring.
+// Онлайн-квитки 1–3 січня (−10%). Оплата — monobank acquiring. Миколая в січні немає (MYK=false).
 const DAYS = [
-  { date: '2026-12-18', label: 'Пт, 18 грудня', short: 'Пт 18', from: '17:00', to: '20:00' },
-  { date: '2026-12-19', label: 'Сб, 19 грудня', short: 'Сб 19', from: '16:00', to: '20:00' },
-  { date: '2026-12-20', label: 'Нд, 20 грудня', short: 'Нд 20', from: '16:00', to: '20:00' },
+  { date: '2027-01-01', label: 'Пт, 1 січня', short: 'Пт 1', from: '16:00', to: '20:00' },
+  { date: '2027-01-02', label: 'Сб, 2 січня', short: 'Сб 2', from: '16:00', to: '20:00' },
+  { date: '2027-01-03', label: 'Нд, 3 січня', short: 'Нд 3', from: '16:00', to: '20:00' },
 ];
-const STEP = 10;           // хвилин на родину
-const CAP = 1;             // одна родина за раз
-const BREAK_AT = 50;       // :50–:00 — перерва Миколая
-const WEEKDAY = { adult: 350, child: 250 };
-const WEEKEND = { adult: 450, child: 300 };
+const MYK = false;
+const STEP = 10;           // хвилин на родину (для Миколая)
+const CAP = 1;
+const BREAK_AT = 50;
+const BASE = { adult: 450, child: 300, pens: 300 }; // святкові дні
+const UBD_SHARE = 0.5;     // УБД −50% від дорослого, без додаткових −10%
 const DISCOUNT = 0.10;
 function pricesFor(date) {
-  const d = new Date(date + 'T12:00:00+02:00').getUTCDay();
-  const base = (d === 0 || d === 6) ? WEEKEND : WEEKDAY;
   const on = v => Math.round(v * (1 - DISCOUNT));
-  return { adult: on(base.adult), child: on(base.child), adultBase: base.adult, childBase: base.child, discount: DISCOUNT };
+  return { adult: on(BASE.adult), child: on(BASE.child), pens: on(BASE.pens), ubd: Math.round(BASE.adult * UBD_SHARE),
+    adultBase: BASE.adult, childBase: BASE.child, pensBase: BASE.pens, ubdBase: BASE.adult, discount: DISCOUNT };
 }
-const MAX = { adults: 8, kids: 6, small: 6 };
+// Склад замовлення з опису платежу: «2 дор. + 1 діт. + 1 пенс. + 1 УБД + 1 до 120 см»
+const TYPES = [['a', /(\d+) дор\./, 'Дорослий'], ['k', /(\d+) діт\./, 'Дитина'], ['p', /(\d+) пенс\./, 'Пенсіонер'], ['u', /(\d+) УБД/, 'УБД']];
+function parseWho(dest) {
+  const d = String(dest || ''), g = re => { const m = d.match(re); return m ? +m[1] : 0; };
+  const o = { s: g(/(\d+) до 120/), list: [] };
+  for (const [k, re, label] of TYPES) { o[k] = g(re); for (let i = 0; i < o[k]; i++) o.list.push(label); }
+  o.n = o.list.length;
+  return o;
+}
+const MONTHS = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
+const dayName = mmdd => (+mmdd.slice(2)) + ' ' + MONTHS[+mmdd.slice(0, 2) - 1]; // '0101' → '1 січня'
+const MAX = { adults: 8, kids: 6, small: 6, pens: 8, ubd: 8 };
 const API = 'https://api.monobank.ua/api/merchant';
 const FROM_TS = Math.floor(Date.parse('2026-12-15T00:00:00+02:00') / 1000);
 const pad = n => String(n).padStart(2, '0');
@@ -54,4 +65,4 @@ function countBySlot(list) {
   return c;
 }
 const GIFT = 500;
-module.exports = { GIFT, DAYS, STEP, CAP, pricesFor, MAX, slotsOf, slotStart, key, mono, paidOrders, countBySlot };
+module.exports = { GIFT, MYK, parseWho, dayName, DAYS, STEP, CAP, pricesFor, MAX, slotsOf, slotStart, key, mono, paidOrders, countBySlot };

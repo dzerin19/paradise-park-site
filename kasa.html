@@ -37,14 +37,14 @@ function check(ref){if(busy)return;var now=Date.now();if(ref===lastRef&&now-last
     if(j.error==='key'){show('bad','<h2>Немає доступу</h2><p>Відкрийте сторінку з правильним ключем</p>');return;}
     if(!j.ok){show('bad','<h2>✗ НЕ ПУСКАТИ</h2><p>'+(j.reason||'Квиток не знайдено')+'</p>');if(navigator.vibrate)navigator.vibrate([200,100,200]);return;}
     var u=used();var det=String(j.destination||'').split(' · ');var key=j.i?j.ref+'/'+j.i:j.ref;
-    var passed=Object.keys(u).filter(function(x){return x.indexOf(j.ref)===0}).length;
+    var passed=j.passed!=null?j.passed:Object.keys(u).filter(function(x){return x.indexOf(j.ref)===0}).length;
     var who=j.i?'<p style="font-size:22px"><b>'+j.type+' · квиток '+j.i+' з '+j.n+'</b></p>':'<p style="font-size:20px"><b>Старий квиток на всю групу</b></p>';
     var info=who+'<p>'+det.slice(0,3).join(' · ')+'</p><p>'+det.slice(3).join(' · ')+'</p><p>Код '+j.ref.split('-').pop().toUpperCase()+(j.i?'-'+j.i:'')+' · з цього замовлення вже пройшли: '+passed+(j.small?' · малюків до 120 см: '+j.small+' (без QR)':'')+'</p>';
-    if(u[key]){show('used','<h2>⚠ ВЖЕ ПРОЙШОВ</h2><p>о '+u[key]+' — цей QR уже сканували</p>'+info);if(navigator.vibrate)navigator.vibrate([300,100,300]);return;}
+    if(j.used||(!j.server&&u[key])){show('used','<h2>⚠ ВЖЕ ПРОЙШОВ</h2><p>о '+(j.usedAt||u[key])+' — цей QR уже пускали. НЕ ПУСКАТИ вдруге.</p>'+info);if(navigator.vibrate)navigator.vibrate([300,100,300]);return;}
     var today=new Date();var dd=('0'+today.getDate()).slice(-2)+'.'+('0'+(today.getMonth()+1)).slice(-2);
     var warn=j.day!==dd?'<p style="background:#0006;border-radius:10px;padding:6px">Увага: квиток на '+j.day+', сьогодні '+dd+'</p>':'';
-    show('ok','<h2>✓ ОПЛАЧЕНО</h2>'+warn+info+'<button class="go" id="pass">Пропустити</button>');
-    document.getElementById('pass').onclick=function(){setUsed(key);show('wait','<p>Пройшов ✓ Наступний</p>');};
+    show(warn?'used':'ok',(warn?'<h2>⚠ ІНШИЙ ДЕНЬ</h2>':'<h2>✓ ОПЛАЧЕНО</h2>')+warn+info+'<button class="go" id="pass">'+(warn?'Все одно пропустити':'Пропустити')+'</button>');
+    document.getElementById('pass').onclick=function(){if(!j.i){setUsed(key);show('wait','<p>Пройшов ✓ Наступний</p>');return;}show('wait','<p>Відмічаю…</p>');fetch('/api/verify?use=1&key='+encodeURIComponent(KEY)+'&ref='+encodeURIComponent(j.ref+'/'+j.i)).then(function(r){return r.json()}).then(function(m){if(m.ok){setUsed(key);show('wait','<p>Пройшов ✓ Наступний</p>'+(m.server?'':'<p style="font-size:13px">Увага: облік лише на цьому телефоні</p>'));}else{show('used','<h2>⚠ ВЖЕ ПРОЙШОВ</h2><p>'+(m.reason||'')+'</p>');if(navigator.vibrate)navigator.vibrate([300,100,300]);}}).catch(function(){show('bad','<h2>Немає зв’язку</h2><p>Скануйте ще раз</p>')});};
   }).catch(function(){show('bad','<h2>Немає зв’язку</h2><p>Перевірте інтернет і скануйте ще раз</p>')}).then(function(){busy=false});}
 document.getElementById('chk').onclick=function(){var c=document.getElementById('code').value.trim().toLowerCase();if(c)check(c);};
 renderLog();
