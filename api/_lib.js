@@ -1,9 +1,10 @@
-// Онлайн-квитки 1–3 січня (−10%). Оплата — monobank acquiring. Миколая в січні немає (MYK=false).
-const DAYS = [
-  { date: '2027-01-01', label: 'Пт, 1 січня', short: 'Пт 1', from: '16:00', to: '20:00' },
-  { date: '2027-01-02', label: 'Сб, 2 січня', short: 'Сб 2', from: '16:00', to: '20:00' },
-  { date: '2027-01-03', label: 'Нд, 3 січня', short: 'Нд 3', from: '16:00', to: '20:00' },
-];
+// Загальний онлайн-квиток: один вхід у будь-який день роботи парку до кінця сезону (VALID_TO).
+// Продаж зі знижкою −10% — до SALE_END. Оплата — monobank acquiring. У номері TK-MMDD-… MMDD — день покупки.
+const SALE_END = Date.parse('2027-01-03T23:59:59+02:00');
+const VALID_TO = Date.parse('2027-02-28T23:59:59+02:00');
+const VALID_TEXT = 'Будь-який день до 28 лютого';
+const isOpen = ref => /^TK-(?!12)/.test(String(ref || '')); // грудневі квитки були на конкретний день
+const DAYS = [];
 const MYK = false;
 const STEP = 10;           // хвилин на родину (для Миколая)
 const CAP = 1;
@@ -56,8 +57,11 @@ async function mono(path, opts = {}) {
 }
 // Оплачені замовлення з виписки monobank. Префікси: MK- з Миколаєм, TK- лише квитки.
 async function paidOrders() {
-  const j = await mono('/statement?from=' + FROM_TS);
-  return (j.list || []).filter(x => x.status === 'success' && /^(MK|TK)-/.test(String(x.reference || '')));
+  // monobank віддає виписку не більш як за 31 день — беремо частинами по 30
+  const now = Math.floor(Date.now() / 1000), W = 30 * 86400, parts = [];
+  for (let f = FROM_TS; f <= now; f += W) parts.push(mono(`/statement?from=${f}` + (f + W <= now ? `&to=${f + W - 1}` : '')));
+  const list = (await Promise.all(parts)).flatMap(j => j.list || []);
+  return list.filter(x => x.status === 'success' && /^(MK|TK)-/.test(String(x.reference || '')));
 }
 function countBySlot(list) {
   const c = {};
@@ -65,4 +69,4 @@ function countBySlot(list) {
   return c;
 }
 const GIFT = 500;
-module.exports = { GIFT, MYK, parseWho, dayName, DAYS, STEP, CAP, pricesFor, MAX, slotsOf, slotStart, key, mono, paidOrders, countBySlot };
+module.exports = { SALE_END, VALID_TO, VALID_TEXT, isOpen, GIFT, MYK, parseWho, dayName, DAYS, STEP, CAP, pricesFor, MAX, slotsOf, slotStart, key, mono, paidOrders, countBySlot };
