@@ -97,6 +97,25 @@ fbq('init','1653307293033637');fbq('track','PageView');
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1653307293033637&ev=PageView&noscript=1"></noscript>
 </head>
 <body>
+<script>
+/* Лендінги під ролики: /mykolai?s=sviato|dity|kumy|tato|hlopets|podruhy|babusi|hosti */
+window.SEG=(function(){var M={
+sviato:{v:'misiats',b:'Свято, яке ти пропустив',h:'Новий рік на роботі? <em>Зроби собі свято</em>',p:'Вечір серед вогнів, музика, глінтвейн біля вогню і фотки, яких у тебе ще немає. 15 хвилин від Ужгорода, з 16:00 до 21:00.',q:{adults:2,kids:0}},
+dity:{v:'zhyrafy',b:'Замість телефона — казка',h:'Діти третій день у телефонах? <em>Поїхали в казку</em>',p:'Тюбінг на Сніжці (50 грн за спуск), дитячий простір, олені, жирафи й потяг серед вогнів. Діти гасають, а ви — з гарячими вафлями.',q:{adults:2,kids:2}},
+kumy:{v:'vohon',b:'Збирай своїх',h:'До вас чи до нас? <em>У Paradise Park</em>',p:'Шашлик, бограч, глінтвейн біля вогню, музика — а діти на тюбінгу. Вечір з кумами, і ніхто не миє посуд.',q:{adults:4,kids:2}},
+tato:{v:'potiah',b:'Обіцяв — виконуй',h:'Обіцяв дітям свято? <em>Ще встигаєш</em>',p:'Тюбінг, фотозони, величезна територія у вогнях. Дітям — захват, вам — глінтвейн і гарячі вафлі. 15 хвилин від Ужгорода.',q:{adults:2,kids:2}},
+hlopets:{v:'hoidalky',b:'Готовий план побачення',h:'Здивуй її <em>вечором серед вогнів</em>',p:'Гойдалки в сяючій лаванді, золотий місяць, глінтвейн біля вогню і спуск на тюбінгу удвох. Вона буде в захваті.',q:{adults:2,kids:0}},
+podruhy:{v:'lavanda',b:'Фотки, яких ще нема',h:'Дівчата, <em>їдемо по фотки</em>',p:'Сяюча лаванда, гойдалки, місяць, арки з вогнів — купа фотозон. А ще глінтвейн, музика і танці. Хто плюсує?',q:{adults:3,kids:0}},
+babusi:{v:'oleni',b:'Пенсійний квиток — 270 грн',h:'Онуки в гостях? <em>Везіть у казку</em>',p:'Онуки — на тюбінгу й біля оленів, а ви неспішно гуляєте серед вогнів і пригощаєтеся гарячими вафлями. Пенсійний квиток — зі знижкою.',q:{adults:0,kids:2,pens:2}},
+hosti:{v:'verby',b:'Вечір на Закарпатті',h:'Замок бачили? <em>А тепер — вечір у вогнях</em>',p:'Paradise Park — 15 хвилин від Ужгорода по М06. Вогні, сяюча лаванда, фотозони, бограч на вогні і глінтвейн. З 16:00 до 21:00.',q:{adults:2,kids:0}}
+};var k=new URLSearchParams(location.search).get('s');var x=M[k];if(!x)return null;x.k=k;
+document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('header.top');if(!t)return;
+var v=t.querySelector('video');if(v){v.poster='/video/z3/t_'+x.v+'.jpg';v.src='/video/z3/t_'+x.v+'.mp4';}
+var b=t.querySelector('.badge');if(b)b.innerHTML='<i></i>'+x.b+' · −10% онлайн';
+var h=t.querySelector('h1');if(h)h.innerHTML=x.h;
+var p=t.querySelector('.in > p');if(p)p.textContent=x.p+' Онлайн на 10% дешевше — і без черги на вході.';
+try{mixpanel.register({segment:k})}catch(e){}});return x;})();
+</script>
 <header class="top">
   <video autoplay muted loop playsinline poster="/video/z3/t_verby.jpg" src="/video/z3/t_verby.mp4"></video>
   <div class="wrap in">
@@ -165,6 +184,7 @@ mixpanel.init("c41c1dcff5cba9cc97cb7d909ecb5eec",{api_host:"https://api-eu.mixpa
 (function(){
   var $=function(id){return document.getElementById(id)};
   var S={data:null,day:null,time:null,q:{adults:2,kids:1,pens:0,ubd:0,small:0,gifts:0}};
+  if(window.SEG&&SEG.q)for(var _k in SEG.q)S.q[_k]=SEG.q[_k];
   var fb=window.fbq||function(){};
   function track(n,p){try{mixpanel.track(n,p||{})}catch(e){}}
   var MAX={adults:8,kids:6,pens:8,ubd:8,small:6,gifts:6};
