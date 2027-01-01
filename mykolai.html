@@ -37,7 +37,7 @@ h1 em{font-style:italic;color:var(--gold)}
 .card h2 b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--night);color:var(--gold);font-size:13px}
 .hint{color:var(--mute);font-size:14px;margin:0 0 14px}
 .days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-#types{grid-template-columns:1fr 1fr;margin:14px 0 12px}#types.hide{display:none}
+#types .day b{font-size:16px;line-height:1.15}#types{grid-template-columns:1fr 1fr;margin:14px 0 12px}#types.hide{display:none}
 .day{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px 6px;text-align:center;cursor:pointer;color:var(--ink);transition:.15s}
 .day b{display:block;font:800 18px var(--sans)}.day small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .day[aria-pressed=true]{border-color:var(--night);background:var(--night);color:#fff}.day[aria-pressed=true] small{color:var(--gold)}
@@ -190,8 +190,8 @@ mixpanel.init("c41c1dcff5cba9cc97cb7d909ecb5eec",{api_host:"https://api-eu.mixpa
   function render(){
     var D=S.data;if(!D||!D.types)return;var X=D.types.filter(function(t){return t.id===S.type})[0]||D.types[0],P=X.prices;S.type=X.id;
     $('types').classList.toggle('hide',D.types.length<2);
-    $('types').innerHTML=D.types.map(function(t){return '<button type="button" class="day" data-type="'+t.id+'" aria-pressed="'+(t.id===S.type)+'"><b>'+(t.id==='week'?'Будній':'Будь-який день')+'</b><small>'+(t.id==='week'?'пн–пт':'з вихідними')+' · '+t.prices.adult+' грн</small></button>'}).join('');
-    $('thint').textContent=(S.type==='week'?'Приходьте в будь-який будній день (пн–пт) до 28 лютого':'Приходьте в будь-який день до 28 лютого')+', з 16:00 до 21:00. Один квиток — один вхід на весь вечір. Ціни вже зі знижкою 10%.';
+    $('types').innerHTML=D.types.map(function(t){return '<button type="button" class="day" data-type="'+t.id+'" aria-pressed="'+(t.id===S.type)+'"><b>'+(t.id==='week'?'Будній':'Вихідний і святковий')+'</b><small>'+(t.id==='week'?'пн–пт':'сб, нд, свята')+' · '+t.prices.adult+' грн</small></button>'}).join('');
+    $('thint').textContent=(S.type==='week'?'Приходьте в будь-який будній день (пн–пт) до 28 лютого':(D.types.length>1?'Приходьте у вихідний або свято до 28 лютого (у будні теж пустимо)':'Приходьте в будь-який день до 28 лютого'))+', з 16:00 до 21:00. Один квиток — один вхід на весь вечір. Ціни вже зі знижкою 10%.';
     $('pa').textContent=P.adult;$('pab').textContent=P.adultBase;$('pc').textContent=P.child;$('pcb').textContent=P.childBase;$('pp').textContent=P.pens;$('ppb').textContent=P.pensBase;$('pu').textContent=P.ubd;$('pub').textContent=P.ubdBase;
     document.querySelectorAll('.step').forEach(function(st){var k=st.dataset.k,v=S.q[k];st.querySelector('output').textContent=v;var b=st.querySelectorAll('button');b[0].disabled=v<=0;b[1].disabled=v>=MAX[k];});
     var tot=S.q.adults*P.adult+S.q.kids*P.child+S.q.pens*P.pens+S.q.ubd*P.ubd,base=S.q.adults*P.adultBase+S.q.kids*P.childBase+S.q.pens*P.pensBase+S.q.ubd*P.ubdBase;
