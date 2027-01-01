@@ -18,7 +18,7 @@ async function sendTicket({ to, ref, destination, amount, host }) {
   const html = `<!doctype html><html><body style="margin:0;background:#F4F2EC;font-family:Inter,Arial,sans-serif;color:#14231A">
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
 <table width="100%" style="max-width:460px;background:#fff;border-radius:20px;overflow:hidden" cellpadding="0" cellspacing="0">
-<tr><td style="background:#0E1F16;color:#fff;padding:22px 24px;font:700 20px Arial,sans-serif">Paradise<span style="color:#F6C945">.</span>Park · ваш квиток</td></tr>
+<tr><td style="background:#0E1F16;color:#fff;padding:18px 24px;font:700 20px Arial,sans-serif"><img src="${site}/logo.png" width="44" height="44" alt="" style="vertical-align:middle;border-radius:50%;margin-right:10px">Paradise<span style="color:#F6C945">.</span>Park · ваш квиток</td></tr>
 <tr><td style="padding:24px;text-align:center">
 <div style="font:700 26px Arial,sans-serif;margin-bottom:6px">${L.dayName(p[1])}${mk ? ' · Миколай о ' + time : ''}</div>
 <div style="color:#5C6B61;font-size:15px;margin-bottom:18px">${esc(who)} · ${amount} грн</div>
