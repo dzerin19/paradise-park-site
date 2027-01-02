@@ -14,6 +14,7 @@ module.exports = async (req, res) => {
   const email = String(b.email || '').trim().toLowerCase().slice(0, 80);
   const gifts = n(b.gifts, 6);
   const phone = String(b.phone || '').replace(/[^\d+]/g, '').slice(0, 15);
+  if (L.NOTICE) return res.status(400).json({ error: L.NOTICE });
   if (Date.now() > L.SALE_END) return res.status(400).json({ error: 'Онлайн-продаж цього сезону завершився' });
   if (adults + kids + pens + ubd < 1) return res.status(400).json({ error: 'Додайте щонайменше один квиток' });
   if (!L.MYK && (time || gifts)) return res.status(400).json({ error: 'У ці дні запису до Миколая немає' });

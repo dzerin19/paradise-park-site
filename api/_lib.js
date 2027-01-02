@@ -2,6 +2,8 @@
 // До 3 січня — один квиток за святковою ціною. З TWO_FROM — два: «Будь-який день» і дешевший «Будній» (пн–пт).
 // Номер TK-MMDD-0000-… (будь-який день) або TK-MMDD-0001-… (будній); MMDD — день покупки.
 const TWO_FROM = Date.parse('2027-01-04T00:00:00+02:00');
+// Оголошення на сайті: поки текст не порожній, він висить зверху, а онлайн-оплата на паузі
+const NOTICE = 'Через погоду парк не працює 2, 3 та 4 січня. Онлайн-продаж на паузі. Про відкриття повідомимо.';
 const SALE_END = Date.parse('2027-02-28T20:00:00+02:00');
 const VALID_TO = Date.parse('2027-02-28T23:59:59+02:00');
 const isWeek = ref => /^TK-(?!12)\d{4}-0001-/.test(String(ref || ''));
@@ -75,4 +77,4 @@ function countBySlot(list) {
   return c;
 }
 const GIFT = 500;
-module.exports = { SALE_END, VALID_TO, validText, isWeek, isWeekend, typesNow, isOpen, GIFT, MYK, parseWho, dayName, DAYS, STEP, CAP, pricesFor, MAX, slotsOf, slotStart, key, mono, paidOrders, countBySlot };
+module.exports = { NOTICE, SALE_END, VALID_TO, validText, isWeek, isWeekend, typesNow, isOpen, GIFT, MYK, parseWho, dayName, DAYS, STEP, CAP, pricesFor, MAX, slotsOf, slotStart, key, mono, paidOrders, countBySlot };

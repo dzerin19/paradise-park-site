@@ -200,7 +200,7 @@ mixpanel.init("c41c1dcff5cba9cc97cb7d909ecb5eec",{api_host:"https://api-eu.mixpa
   }
   function load(){fetch('/api/slots').then(function(r){return r.json()}).then(function(d){S.data=d;if(!S.type)S.type=d.types.length>1&&!d.weekend?'week':'any';
     if(!d.online)$('err').textContent='Онлайн-оплата тимчасово недоступна. Квитки — на касі, питання — 066 840 81 35.';
-    else if(!d.open){$('err').textContent='Онлайн-продаж цього сезону завершився.';$('pay').disabled=true;}
+    else if(!d.open){$('err').textContent=d.notice||'Онлайн-продаж цього сезону завершився.';$('pay').disabled=true;}
     render();}).catch(function(){$('err').textContent='Не вдалося завантажити. Подзвоніть 066 840 81 35.'});}
   document.querySelectorAll('.step').forEach(function(st){var bs=st.querySelectorAll('button');bs[0].onclick=function(){S.q[st.dataset.k]--;render()};bs[1].onclick=function(){S.q[st.dataset.k]++;render()};});
   $('types').addEventListener('click',function(e){var b=e.target.closest('[data-type]');if(!b)return;S.type=b.dataset.type;render();track('Квитки: вид',{type:S.type});});
@@ -248,5 +248,6 @@ mixpanel.init("c41c1dcff5cba9cc97cb7d909ecb5eec",{api_host:"https://api-eu.mixpa
   if(!checkReturn()){showMine();load();}
 })();
 </script>
+<script src="/js/notice.js" defer></script>
 </body>
 </html>
